@@ -86,7 +86,11 @@ pub fn index_base(app_data: PathBuf) -> PathBuf {
 pub fn index_dir(app_data: &Path, vault_root: &Path) -> PathBuf {
     let mut hasher = Sha256::new();
     hasher.update(vault_identity(vault_root).to_string_lossy().as_bytes());
-    let hex = format!("{:x}", hasher.finalize());
+    let hex: String = hasher
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
     app_data.join("index").join(&hex[..16])
 }
 

@@ -1,7 +1,7 @@
 Third-party licenses
 ====================
 
-This program includes the following 640 third-party packages.
+This program includes the following 632 third-party packages.
 
 ------------------------------------------------------------------------------
 adler2 2.0.1
@@ -1141,7 +1141,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-block-buffer 0.10.4
+block-buffer 0.12.1
 License: MIT OR Apache-2.0
 Upstream: https://github.com/RustCrypto/utils
 
@@ -1346,39 +1346,6 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-
-Copyright (c) 2018-2019 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
-block-buffer 0.12.1
-License: MIT OR Apache-2.0
-Upstream: https://github.com/RustCrypto/utils
-
-Same license text as block-buffer 0.10.4.
 
 Copyright (c) 2018-2025 The RustCrypto Project Developers
 
@@ -2166,7 +2133,7 @@ const-oid 0.10.3
 License: Apache-2.0 OR MIT
 Upstream: https://github.com/RustCrypto/formats
 
-Same license text as block-buffer 0.10.4.
+Same license text as block-buffer 0.12.1.
 
 Copyright (c) 2020-2026 The RustCrypto Project Developers
 
@@ -2803,44 +2770,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-cpufeatures 0.2.17
-License: MIT OR Apache-2.0
-Upstream: https://github.com/RustCrypto/utils
-
-Same license text as block-buffer 0.10.4.
-
-Copyright (c) 2020-2025 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
 cpufeatures 0.3.1
 License: MIT OR Apache-2.0
 Upstream: https://github.com/RustCrypto/utils
 
-Same license text as block-buffer 0.10.4.
+Same license text as block-buffer 0.12.1.
 
 Same license text as const-oid 0.10.3.
 
@@ -3557,44 +3491,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-crypto-common 0.1.7
-License: MIT OR Apache-2.0
-Upstream: https://github.com/RustCrypto/traits
-
-Same license text as block-buffer 0.10.4.
-
-Copyright (c) 2021 RustCrypto Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
 crypto-common 0.2.2
 License: MIT OR Apache-2.0
 Upstream: https://github.com/RustCrypto/traits
 
-Same license text as block-buffer 0.10.4.
+Same license text as block-buffer 0.12.1.
 
 Copyright (c) 2021-2026 RustCrypto Developers
 
@@ -4586,44 +4487,11 @@ Upstream: https://github.com/JelteF/derive_more
 Same license text as derive_more 2.1.1.
 
 ------------------------------------------------------------------------------
-digest 0.10.7
-License: MIT OR Apache-2.0
-Upstream: https://github.com/RustCrypto/traits
-
-Same license text as block-buffer 0.10.4.
-
-Copyright (c) 2017 Artyom Pavlov
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
 digest 0.11.3
 License: MIT OR Apache-2.0
 Upstream: https://github.com/RustCrypto/traits
 
-Same license text as block-buffer 0.10.4.
+Same license text as block-buffer 0.12.1.
 
 Copyright (c) 2017-2025 RustCrypto Developers
 Copyright (c) 2017 Artyom Pavlov
@@ -6261,33 +6129,6 @@ Same license text as futures-channel 0.3.34.
 Same license text as futures-channel 0.3.34.
 
 ------------------------------------------------------------------------------
-generic-array 0.14.7
-License: MIT
-Upstream: https://github.com/fizyk20/generic-array.git
-
-The MIT License (MIT)
-
-Copyright (c) 2015 Bartłomiej Kamiński
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-------------------------------------------------------------------------------
 getrandom 0.2.17
 License: MIT OR Apache-2.0
 Upstream: https://github.com/rust-random/getrandom
@@ -7036,7 +6877,7 @@ hybrid-array 0.4.15
 License: MIT OR Apache-2.0
 Upstream: https://github.com/RustCrypto/hybrid-array
 
-Same license text as block-buffer 0.10.4.
+Same license text as block-buffer 0.12.1.
 
 Same license text as cmov 0.5.4.
 
@@ -11843,46 +11684,11 @@ Same license text as arc-swap 1.9.5.
 Same license text as adler2 2.0.1.
 
 ------------------------------------------------------------------------------
-sha2 0.10.9
-License: MIT OR Apache-2.0
-Upstream: https://github.com/RustCrypto/hashes
-
-Same license text as block-buffer 0.10.4.
-
-Copyright (c) 2006-2009 Graydon Hoare
-Copyright (c) 2009-2013 Mozilla Foundation
-Copyright (c) 2016 Artyom Pavlov
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
 sha2 0.11.2
 License: MIT OR Apache-2.0
 Upstream: https://github.com/RustCrypto/hashes
 
-Same license text as block-buffer 0.10.4.
+Same license text as block-buffer 0.12.1.
 
 Copyright (c) 2016-2026 The RustCrypto Project Developers
 Copyright (c) 2016 Artyom Pavlov
@@ -13670,15 +13476,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-typed-path 0.12.4
-License: MIT OR Apache-2.0
-Upstream: https://github.com/chipsenkbeil/typed-path
-
-Same license text as allocator-api2 0.2.22.
-
-Same license text as adler2 2.0.1.
-
-------------------------------------------------------------------------------
 typed-path 0.13.0
 License: MIT OR Apache-2.0
 Upstream: https://github.com/chipsenkbeil/typed-path
@@ -15268,7 +15065,7 @@ Upstream: https://github.com/unicode-org/icu4x
 Same license text as icu_collections 2.4.0.
 
 ------------------------------------------------------------------------------
-zip 8.6.0
+zip 9.8.2
 License: MIT
 Upstream: https://github.com/zip-rs/zip2
 
@@ -15293,13 +15090,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-------------------------------------------------------------------------------
-zip 9.8.2
-License: MIT
-Upstream: https://github.com/zip-rs/zip2
-
-Same license text as zip 8.6.0.
 
 ------------------------------------------------------------------------------
 zlib-rs 0.6.9

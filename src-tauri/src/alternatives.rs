@@ -88,8 +88,7 @@ fn trailer<'m>(message: &'m str, key: &str) -> Option<&'m str> {
 
 fn random_id() -> Result<String, git2::Error> {
     let mut bytes = [0u8; 8];
-    getrandom::getrandom(&mut bytes)
-        .map_err(|e| error(format!("no randomness for a new id: {e}")))?;
+    getrandom::fill(&mut bytes).map_err(|e| error(format!("no randomness for a new id: {e}")))?;
     Ok(bytes.iter().map(|b| format!("{b:02x}")).collect())
 }
 

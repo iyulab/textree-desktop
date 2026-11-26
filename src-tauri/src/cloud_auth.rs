@@ -31,7 +31,7 @@ pub fn app_base() -> String {
 /// 32 bytes of OS randomness, base64url-nopad (43 chars, all unreserved — RFC 7636 verifier set).
 fn random_token() -> Result<String, String> {
     let mut buf = [0u8; 32];
-    getrandom::getrandom(&mut buf).map_err(|e| e.to_string())?;
+    getrandom::fill(&mut buf).map_err(|e| e.to_string())?;
     Ok(URL_SAFE_NO_PAD.encode(buf))
 }
 

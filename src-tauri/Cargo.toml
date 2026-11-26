@@ -35,14 +35,14 @@ tauri-kit-state = "0.35"
 # Changes other programs make to the notes folder, without the app's own writes.
 tauri-kit-watch = "0.35"
 # Pasted image attachments: decodes the binary that crosses IPC as a base64 string.
-base64 = "0.22"
+base64 = "0.23"
 # Full-text index over note bodies. An n-gram tokenizer gives partial matches in scripts
 # that do not separate words with spaces.
 tantivy = "0.26"
 # Hashes the vault root path into an index directory name, and builds the PKCE S256 challenge.
-sha2 = "0.10"
+sha2 = "0.11"
 # In-app web-publish auth (slice 2c): CSPRNG for the PKCE code_verifier + loopback state nonce.
-getrandom = "0.2"
+getrandom = "0.4"
 tauri-plugin-process = "2.3.1"
 # A second launch hands over to the first window instead of opening the same notes in a second
 # process, where the per-process write turns (`note_locks`) would not see each other.
@@ -65,7 +65,7 @@ tauri-plugin-log = "2"
 # Zip the locally-rendered canopy bundle before uploading it to api.textree.me/publish (slice 2b).
 # Deflate-only: we just Deflate-compress the bundle, so drop the default features (bzip2/lzma/zstd/aes,
 # some needing a native toolchain) to keep the supply-chain/attack surface minimal.
-zip = { version = "8", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 # Embedded git engine. The C library is vendored and statically linked into the executable;
 # it is never shipped as a separate artifact. The feature set is deliberately minimal — no
 # `https` and no `ssh` — so no TLS or SSH native libraries enter the binary. The
