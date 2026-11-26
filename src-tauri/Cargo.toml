@@ -38,7 +38,7 @@ tauri-kit-watch = "0.35"
 base64 = "0.23"
 # Full-text index over note bodies. An n-gram tokenizer gives partial matches in scripts
 # that do not separate words with spaces.
-tantivy = "0.26"
+tantivy = "0.27"
 # Hashes the vault root path into an index directory name, and builds the PKCE S256 challenge.
 sha2 = "0.11"
 # In-app web-publish auth (slice 2c): CSPRNG for the PKCE code_verifier + loopback state nonce.
