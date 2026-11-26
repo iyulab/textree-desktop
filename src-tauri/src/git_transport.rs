@@ -46,89 +46,24 @@ fn idle() -> Duration {
     IDLE
 }
 
-/// The HTTP client every exchange goes through: ureq's own connectors, with each wait for the
-/// server cut off at [`IDLE`].
+/// The HTTP client every exchange goes through. Its limits are set per request by [`bounded`].
 fn agent() -> &'static ureq::Agent {
-    use ureq::unversioned::resolver::DefaultResolver;
-    use ureq::unversioned::transport::{Connector, DefaultConnector};
     static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
-    AGENT.get_or_init(|| {
-        ureq::Agent::with_parts(
-            ureq::Agent::config_builder().build(),
-            DefaultConnector::new().chain(Idle),
-            DefaultResolver::default(),
-        )
-    })
+    AGENT.get_or_init(|| ureq::Agent::config_builder().build().new_agent())
 }
 
-/// Wraps the connection ureq makes so that no single wait on it outlasts [`IDLE`]. ureq bounds a
-/// whole phase (connecting, the response head, the body); this bounds the silence within one, so
-/// a body that keeps arriving is never cut, and one that stops is.
-///
-/// TODO(upstream: ureq has no limit on the silence within a phase — drop this wrapper, and the
-/// `unversioned` transport API it needs, when it grows one)
-#[derive(Debug)]
-struct Idle;
-
-impl ureq::unversioned::transport::Connector<Box<dyn ureq::unversioned::transport::Transport>>
-    for Idle
-{
-    type Out = IdleTransport;
-
-    fn connect(
-        &self,
-        _details: &ureq::unversioned::transport::ConnectionDetails,
-        chained: Option<Box<dyn ureq::unversioned::transport::Transport>>,
-    ) -> Result<Option<IdleTransport>, ureq::Error> {
-        Ok(chained.map(IdleTransport))
-    }
-}
-
-#[derive(Debug)]
-struct IdleTransport(Box<dyn ureq::unversioned::transport::Transport>);
-
-/// The phase's own deadline, or the silence allowed ([`idle`]) from now when that comes first.
-fn within_idle(
-    timeout: ureq::unversioned::transport::NextTimeout,
-) -> ureq::unversioned::transport::NextTimeout {
-    let idle = ureq::unversioned::transport::time::Duration::from(idle());
-    if timeout.after > idle {
-        ureq::unversioned::transport::NextTimeout {
-            after: idle,
-            reason: timeout.reason,
-        }
-    } else {
-        timeout
-    }
-}
-
-impl ureq::unversioned::transport::Transport for IdleTransport {
-    fn buffers(&mut self) -> &mut dyn ureq::unversioned::transport::Buffers {
-        self.0.buffers()
-    }
-
-    fn transmit_output(
-        &mut self,
-        amount: usize,
-        timeout: ureq::unversioned::transport::NextTimeout,
-    ) -> Result<(), ureq::Error> {
-        self.0.transmit_output(amount, within_idle(timeout))
-    }
-
-    fn await_input(
-        &mut self,
-        timeout: ureq::unversioned::transport::NextTimeout,
-    ) -> Result<bool, ureq::Error> {
-        self.0.await_input(within_idle(timeout))
-    }
-
-    fn is_open(&mut self) -> bool {
-        self.0.is_open()
-    }
-
-    fn is_tls(&self) -> bool {
-        self.0.is_tls()
-    }
+/// A request with the limits every exchange runs under: connecting and the start of the answer
+/// within [`WAIT`], and no single wait on the connection — a read or a write — beyond [`idle`].
+/// The silence is bounded per read rather than per phase, so a body that keeps arriving is never
+/// cut, and one that stops is.
+fn bounded<B>(req: ureq::RequestBuilder<B>) -> ureq::RequestBuilder<B> {
+    req.config()
+        .http_status_as_error(false)
+        .timeout_connect(Some(WAIT))
+        .timeout_recv_response(Some(WAIT))
+        .timeout_per_read(Some(idle()))
+        .timeout_per_write(Some(idle()))
+        .build()
 }
 
 /// The body of an answer, with a failure partway through said the way every other failure to reach
@@ -274,12 +209,7 @@ impl HttpStream {
                 if let Some(auth) = &authorization {
                     req = req.header("Authorization", auth);
                 }
-                req.config()
-                    .http_status_as_error(false)
-                    .timeout_connect(Some(WAIT))
-                    .timeout_recv_response(Some(WAIT))
-                    .build()
-                    .call()
+                bounded(req).call()
             }
             Some(body) => {
                 let url = format!("{}/{service}", self.base);
@@ -290,12 +220,7 @@ impl HttpStream {
                 if let Some(auth) = &authorization {
                     req = req.header("Authorization", auth);
                 }
-                req.config()
-                    .http_status_as_error(false)
-                    .timeout_connect(Some(WAIT))
-                    .timeout_recv_response(Some(WAIT))
-                    .build()
-                    .send(&body[..])
+                bounded(req).send(&body[..])
             }
         };
         let response =
@@ -592,8 +517,7 @@ mod tests {
             None,
         );
         let started = std::time::Instant::now();
-        let response = agent()
-            .get(&format!("http://127.0.0.1:{port}/"))
+        let response = bounded(agent().get(&format!("http://127.0.0.1:{port}/")))
             .call()
             .unwrap();
         let mut body = Vec::new();
@@ -621,8 +545,7 @@ mod tests {
             Some(Duration::from_secs(1)),
         );
         let started = std::time::Instant::now();
-        let response = agent()
-            .get(&format!("http://127.0.0.1:{port}/"))
+        let response = bounded(agent().get(&format!("http://127.0.0.1:{port}/")))
             .call()
             .unwrap();
         let mut body = String::new();
