@@ -1,8 +1,8 @@
 <script lang="ts">
-  import "$lib/styles/tokens.css";
+  import "#lib/styles/tokens.css";
   import { onMount } from "svelte";
-  import { theme } from "$lib/theme.svelte";
-  import { layout } from "$lib/layout.svelte";
+  import { theme } from "#lib/theme.svelte.ts";
+  import { layout } from "#lib/layout.svelte.ts";
 
   let { children } = $props();
 

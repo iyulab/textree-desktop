@@ -15,7 +15,7 @@ import { isStringList, isStringListMap } from "./settingsFile.helpers";
 import { RetryingWriter } from "./sidecarWriter.helpers";
 import { readVaultList, writeVaultList } from "./vaultLocal.helpers";
 
-// Re-export so components can import the order helper alongside from `$lib/nav.svelte`.
+// Re-export so components can import the order helper alongside from `#lib/nav.svelte.ts`.
 export { mergeOrder } from "./nav.helpers";
 
 export const RECENT_KEY = "textree-recent";

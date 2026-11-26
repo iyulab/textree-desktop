@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { RootId } from "$lib/ipc";
+  import type { RootId } from "#lib/ipc.ts";
   import { onDestroy } from 'svelte';
   import { chatStore } from './chatStore.svelte';
   import { getGenerationConsent, setGenerationConsent, setAiConsent } from './aiConsent';

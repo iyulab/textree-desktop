@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { UpdateInfo } from "$lib/updater";
-  import { applyUpdate } from "$lib/updater";
+  import type { UpdateInfo } from "#lib/updater.ts";
+  import { applyUpdate } from "#lib/updater.ts";
 
   let { info }: { info: UpdateInfo } = $props();
   let busy = $state(false);

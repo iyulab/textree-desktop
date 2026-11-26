@@ -55,72 +55,72 @@
     type TreeNode,
     type FolderHit,
     type MoveOut,
-  } from "$lib/ipc";
-  import { worthShowing } from "$lib/migrationNotice.helpers";
-  import { getAiConsent } from "$lib/aiConsent";
-  import { getByoConfig } from "$lib/byoConfig";
-  import { decideStartup, LAST_VAULT_KEY } from "$lib/startup.helpers";
-  import { toPublishTokens } from "$lib/publish.helpers";
-  import { cloudPublishNotice, cloudPublishErrorNotice } from "$lib/cloudPublish.helpers";
-  import tokensCssRaw from "$lib/styles/tokens.css?raw";
-  import { startSync } from "$lib/sync";
-  import { decideReopen } from "$lib/sync.helpers";
-  import { buildWikiResolver } from "$lib/wikilink.helpers";
-  import { folders, FolderState } from "$lib/folderState.svelte";
-  import { relatedNotes } from "$lib/relatedNotesStore.svelte";
-  import { theme } from "$lib/theme.svelte";
-  import { layout } from "$lib/layout.svelte";
-  import TreeView, { DRAG_MIME } from "$lib/TreeView.svelte";
-  import { decodePicked, NOT_ACROSS_FOLDERS } from "$lib/treeDrag.helpers";
-  import { inListOrder, isFolderNotFound, isNestingRefusal, movedRoot, sidebarName } from "$lib/workspace.helpers";
-  import { moveVaultLists } from "$lib/vaultLocal.helpers";
-  import { contentSearchFolders, type ContentScope } from "$lib/palette.helpers";
-  import RootMenu from "$lib/RootMenu.svelte";
-  import Editor from "$lib/Editor.svelte";
-  import Backlinks from "$lib/Backlinks.svelte";
-  import RelatedNotes from "$lib/RelatedNotes.svelte";
-  import ChatView from "$lib/ChatView.svelte";
-  import { chatStore, type ChatScope } from "$lib/chatStore.svelte";
-  import { aiHost } from "$lib/aiHost.svelte";
-  import { formatModelDownload } from "$lib/modelDownload.helpers";
-  import AddVersion from "$lib/AddVersion.svelte";
-  import VersionHistory from "$lib/VersionHistory.svelte";
-  import Alternatives from "$lib/Alternatives.svelte";
-  import { noticeFor } from "$lib/alternatives.helpers";
-  import { DraftWriter } from "$lib/alternativeDraft.helpers";
-  import DeletedNotes from "$lib/DeletedNotes.svelte";
-  import MigrationNotice from "$lib/MigrationNotice.svelte";
-  import Settings from "$lib/Settings.svelte";
-  import PublishConfirm from "$lib/PublishConfirm.svelte";
-  import type { PublishDestination } from "$lib/publishConfirm.helpers";
-  import PageHeader from "$lib/PageHeader.svelte";
-  import { parseFrontmatter, getField } from "$lib/frontmatter.helpers";
-  import { palette } from "$lib/paletteStore.svelte";
-  import Palette from "$lib/Palette.svelte";
-  import AppMenu from "$lib/AppMenu.svelte";
-  import TitleBar from "$lib/TitleBar.svelte";
-  import { contextLabel } from "$lib/titlebar.helpers";
-  import { buildCommands, activeCommands, type PaletteActions } from "$lib/commands";
-  import { matchKeybinding, isFormFieldTag } from "$lib/keybinding.helpers";
-  import { mergeOrder, RECENT_KEY } from "$lib/nav.svelte";
-  import { describeSettingsOnOpen } from "$lib/settingsFile.helpers";
-  import { moveInArray, findFirstOpenableNote } from "$lib/nav.helpers";
-  import { checkForUpdate, type UpdateInfo } from "$lib/updater";
-  import UpdateBanner from "$lib/UpdateBanner.svelte";
-  import { detectSyncConflicts } from "$lib/syncConflict.helpers";
-  import { leaveRefusal } from "$lib/leaveRefusal.helpers";
-  import { buildFolderTable, type FolderTable } from "$lib/folderTable.helpers";
-  import FolderTableView from "$lib/FolderTable.svelte";
-  import Icon from "$lib/Icon.svelte";
-  import { friendlyError, type FriendlyError } from "$lib/friendlyError.helpers";
-  import { extractFirstH1, isUnnamed, sanitizeForFilename } from "$lib/h1sync.helpers";
-  import { NO_VAULT_HINT, NO_VAULT_PROMPT, NO_NOTE_PROMPT } from "$lib/emptyState";
-  import { backupStatus, NOT_BACKED_UP } from "$lib/backupStatus.helpers";
-  import BackupDialog from "$lib/BackupDialog.svelte";
-  import { backupStore } from "$lib/remoteSync.svelte";
-  import { exchangeMessages, isNewFailure, needsAttention } from "$lib/remoteSync.helpers";
-  import { initialNoteSaveState, NoteSave, type LeaveOutcome, type Remap } from "$lib/noteSave";
-  import { COLLAPSE_KEY, tree as treeView } from "$lib/tree.svelte";
+  } from "#lib/ipc.ts";
+  import { worthShowing } from "#lib/migrationNotice.helpers.ts";
+  import { getAiConsent } from "#lib/aiConsent.ts";
+  import { getByoConfig } from "#lib/byoConfig.ts";
+  import { decideStartup, LAST_VAULT_KEY } from "#lib/startup.helpers.ts";
+  import { toPublishTokens } from "#lib/publish.helpers.ts";
+  import { cloudPublishNotice, cloudPublishErrorNotice } from "#lib/cloudPublish.helpers.ts";
+  import tokensCssRaw from "#lib/styles/tokens.css?raw";
+  import { startSync } from "#lib/sync.ts";
+  import { decideReopen } from "#lib/sync.helpers.ts";
+  import { buildWikiResolver } from "#lib/wikilink.helpers.ts";
+  import { folders, FolderState } from "#lib/folderState.svelte.ts";
+  import { relatedNotes } from "#lib/relatedNotesStore.svelte.ts";
+  import { theme } from "#lib/theme.svelte.ts";
+  import { layout } from "#lib/layout.svelte.ts";
+  import TreeView, { DRAG_MIME } from "#lib/TreeView.svelte";
+  import { decodePicked, NOT_ACROSS_FOLDERS } from "#lib/treeDrag.helpers.ts";
+  import { inListOrder, isFolderNotFound, isNestingRefusal, movedRoot, sidebarName } from "#lib/workspace.helpers.ts";
+  import { moveVaultLists } from "#lib/vaultLocal.helpers.ts";
+  import { contentSearchFolders, type ContentScope } from "#lib/palette.helpers.ts";
+  import RootMenu from "#lib/RootMenu.svelte";
+  import Editor from "#lib/Editor.svelte";
+  import Backlinks from "#lib/Backlinks.svelte";
+  import RelatedNotes from "#lib/RelatedNotes.svelte";
+  import ChatView from "#lib/ChatView.svelte";
+  import { chatStore, type ChatScope } from "#lib/chatStore.svelte.ts";
+  import { aiHost } from "#lib/aiHost.svelte.ts";
+  import { formatModelDownload } from "#lib/modelDownload.helpers.ts";
+  import AddVersion from "#lib/AddVersion.svelte";
+  import VersionHistory from "#lib/VersionHistory.svelte";
+  import Alternatives from "#lib/Alternatives.svelte";
+  import { noticeFor } from "#lib/alternatives.helpers.ts";
+  import { DraftWriter } from "#lib/alternativeDraft.helpers.ts";
+  import DeletedNotes from "#lib/DeletedNotes.svelte";
+  import MigrationNotice from "#lib/MigrationNotice.svelte";
+  import Settings from "#lib/Settings.svelte";
+  import PublishConfirm from "#lib/PublishConfirm.svelte";
+  import type { PublishDestination } from "#lib/publishConfirm.helpers.ts";
+  import PageHeader from "#lib/PageHeader.svelte";
+  import { parseFrontmatter, getField } from "#lib/frontmatter.helpers.ts";
+  import { palette } from "#lib/paletteStore.svelte.ts";
+  import Palette from "#lib/Palette.svelte";
+  import AppMenu from "#lib/AppMenu.svelte";
+  import TitleBar from "#lib/TitleBar.svelte";
+  import { contextLabel } from "#lib/titlebar.helpers.ts";
+  import { buildCommands, activeCommands, type PaletteActions } from "#lib/commands.ts";
+  import { matchKeybinding, isFormFieldTag } from "#lib/keybinding.helpers.ts";
+  import { mergeOrder, RECENT_KEY } from "#lib/nav.svelte.ts";
+  import { describeSettingsOnOpen } from "#lib/settingsFile.helpers.ts";
+  import { moveInArray, findFirstOpenableNote } from "#lib/nav.helpers.ts";
+  import { checkForUpdate, type UpdateInfo } from "#lib/updater.ts";
+  import UpdateBanner from "#lib/UpdateBanner.svelte";
+  import { detectSyncConflicts } from "#lib/syncConflict.helpers.ts";
+  import { leaveRefusal } from "#lib/leaveRefusal.helpers.ts";
+  import { buildFolderTable, type FolderTable } from "#lib/folderTable.helpers.ts";
+  import FolderTableView from "#lib/FolderTable.svelte";
+  import Icon from "#lib/Icon.svelte";
+  import { friendlyError, type FriendlyError } from "#lib/friendlyError.helpers.ts";
+  import { extractFirstH1, isUnnamed, sanitizeForFilename } from "#lib/h1sync.helpers.ts";
+  import { NO_VAULT_HINT, NO_VAULT_PROMPT, NO_NOTE_PROMPT } from "#lib/emptyState.ts";
+  import { backupStatus, NOT_BACKED_UP } from "#lib/backupStatus.helpers.ts";
+  import BackupDialog from "#lib/BackupDialog.svelte";
+  import { backupStore } from "#lib/remoteSync.svelte.ts";
+  import { exchangeMessages, isNewFailure, needsAttention } from "#lib/remoteSync.helpers.ts";
+  import { initialNoteSaveState, NoteSave, type LeaveOutcome, type Remap } from "#lib/noteSave.ts";
+  import { COLLAPSE_KEY, tree as treeView } from "#lib/tree.svelte.ts";
   import {
     noteStem,
     parentDir,
@@ -130,7 +130,7 @@
     remapPromoted,
     remapRenamed,
     samePath,
-  } from "$lib/vaultPaths.helpers";
+  } from "#lib/vaultPaths.helpers.ts";
 
   // The open folder, named by the id every command that works in it takes; and where it is on
   // disk, which is what the person is shown and what this device remembers it by.

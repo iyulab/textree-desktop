@@ -1,24 +1,24 @@
 <script lang="ts">
   import type { RootId } from "./ipc";
-  import { theme, type ThemeMode } from "$lib/theme.svelte";
+  import { theme, type ThemeMode } from "#lib/theme.svelte.ts";
   import {
     getAiConsent, setAiConsent, getGenerationConsent, setGenerationConsent,
-  } from "$lib/aiConsent";
+  } from "#lib/aiConsent.ts";
   import {
     prepareAiModel, prepareGeneration, stopHost, hostStatus, restartAiHost,
     testByoConnection, setByoApiKey, clearByoApiKey, hasByoApiKey, type HostStatus,
     type ByoConnectionTestResult,
     connectPublish, clearPublishToken, hasPublishToken,
-  } from "$lib/ipc";
+  } from "#lib/ipc.ts";
   import {
     computeAiSectionState, themeButtons, planEmbeddingToggle, byoTestLabel,
     presetDefaults, isValidByoUrlForPreset, isValidByoModel, byoProviderBadge, byoKeyRequired,
     byoBaseUrlOptional,
-  } from "$lib/settings.helpers";
+  } from "#lib/settings.helpers.ts";
   import {
     getByoConfig, setByoConfig, clearByoConfig, BYO_PRESETS, BYO_PRESET_IDS, type ByoConfig, type ByoPreset,
-  } from "$lib/byoConfig";
-  import BackupPanel from "$lib/BackupPanel.svelte";
+  } from "#lib/byoConfig.ts";
+  import BackupPanel from "#lib/BackupPanel.svelte";
 
   interface Props {
     root: RootId | null;

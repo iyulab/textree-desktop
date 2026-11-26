@@ -11,6 +11,9 @@
     "node": ">=22"
   },
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -50,8 +53,8 @@
   "devDependencies": {
     "@iyulab/tauri-kit-dev": "^0.14.0",
     "@playwright/test": "^1.60.0",
-    "@sveltejs/adapter-static": "^3.0.6",
-    "@sveltejs/kit": "^2.9.0",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "@tauri-apps/cli": "^2.12.3",
     "@types/node": "^26.6.2",
