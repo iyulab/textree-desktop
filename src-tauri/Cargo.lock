@@ -868,7 +868,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -4890,9 +4890,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-credentials"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2410102269ea57200ab784d317cfa662b3699d634c19d7ced3fbce8aa8242282"
+checksum = "c1457532c3ef5dae1d6697442f3f5f80670bf8b6000139fdabb3b229e396d2d6"
 dependencies = [
  "apple-native-keyring-store",
  "keyring-core",
@@ -4902,9 +4902,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-diagnostics"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2534643283aabcd0e1c5d0d5a08e978ddac1422acad4bda24967efc7045616de"
+checksum = "af9f8d0e950902df826cfe878e410541a283ccdeb214b35853cae7f82b2fdbe5"
 dependencies = [
  "getrandom 0.4.3",
  "libc",
@@ -4918,9 +4918,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-dialog"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0657ada70097dc4a38253058a12181f46eca2e3d0b696e3dc2ea598189e988b3"
+checksum = "33bd34221d841441bf4dc735d9830c6493121a5c279ca72db5fdd25709ebebf3"
 dependencies = [
  "serde",
  "serde_json",
@@ -4929,9 +4929,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-fs"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48b9eab7c913d5fd02fc41bd07aa45038402906c43299a55ee35c9bb956c15c4"
+checksum = "8f1eaa4b472010fe00a10f99db83912867fdcf87c2a6bbb24551a20555773ded"
 dependencies = [
  "dunce",
  "libc",
@@ -4941,9 +4941,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-sidecar"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7b5a0fe9f5dc0f7af419acf04536a7930ecbc396c48e8fd1bd70ad04f28f851"
+checksum = "d22c566c22afc844f4992f9834027af51f054a876786eb7f27a654913d069829"
 dependencies = [
  "getrandom 0.4.3",
  "libc",
@@ -4955,9 +4955,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-state"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb6f4f8c372a871a7e7dc9d58f1d1914808296bbdc9608f1b1f4355df180e039"
+checksum = "91bf5ded68042d4738ea0657b0aa9ce442844e6372b6769b408a4a5cdb080973"
 dependencies = [
  "getrandom 0.4.3",
  "serde",
@@ -4967,9 +4967,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-watch"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3ee60800e3ac0ede71967e537370a8f2bc2f553e5da8a68c72751842e7ab4bf"
+checksum = "7f24b13202fafeb6156ee3bf766c647f42056d801e38c2604d47d02ecb46447e"
 dependencies = [
  "notify",
  "tauri-kit-fs",
@@ -4977,9 +4977,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-webview"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73b67ebc891abcc3e905106d19d6249be5b18b65670a3c9580a66af3ca936458"
+checksum = "b67a0269741b6467331ffd467b4815d7d555d6c898683718618c6da07eb34e47"
 dependencies = [
  "block2",
  "objc2",
@@ -5274,7 +5274,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
