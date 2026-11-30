@@ -12,19 +12,24 @@
   import ChatMarkdown from './ChatMarkdown.svelte';
   import { parseChatMarkdown } from './chatMarkdown.helpers';
   import { answerEndNotice } from './ask.helpers';
+  import { citationKey, citationLabel, scopeTitle } from './chatScope.helpers';
 
   let {
     vault,
     tree,
     onOpenNote,
     onNewChat,
+    onAllFolders,
     onBack,
     onSaved,
   }: {
     vault: RootId;
     tree: TreeNode[];
-    onOpenNote: (path: string) => void;
+    /** Opens a cited note — in its own notes folder when the citation names one. */
+    onOpenNote: (path: string, folder?: RootId) => void;
     onNewChat: () => void;
+    /** Starts a chat over every notes folder in the sidebar; absent when that is not offered. */
+    onAllFolders?: () => void;
     onBack: () => void;
     onSaved: (path: string) => void;
   } = $props();
@@ -211,10 +216,16 @@
   {:else}
     <div class="chat-scopebar">
       <button class="chat-back" onclick={onBack} title="Back to note" aria-label="Back to note"><Icon name="file-text" /></button>
-      <span class="chat-chip" title={chatStore.scope.path ?? 'Whole vault'}>
+      <span class="chat-chip" title={scopeTitle(chatStore.scope)}>
         ◈ Scope: {chatStore.scope.label}
       </span>
-      <button class="chat-summarize" onclick={summarize} disabled={busy} aria-label="Summarize this scope">Summarize</button>
+      {#if chatStore.scope.kind !== 'all'}
+        <button class="chat-summarize" onclick={summarize} disabled={busy} aria-label="Summarize this scope">Summarize</button>
+      {/if}
+      {#if onAllFolders && chatStore.scope.kind !== 'all'}
+        <button class="chat-newchat" onclick={() => { saveError = null; onAllFolders(); }} disabled={busy}
+          title="A new chat that answers from every notes folder in the sidebar">All notes folders</button>
+      {/if}
       <button class="chat-newchat" onclick={handleNewChat}>New chat</button>
     </div>
 
@@ -269,10 +280,10 @@
           {/if}
           {#if turn.citations.length}
             <ul class="chat-citations">
-              {#each turn.citations as c (c.path)}
+              {#each turn.citations as c (citationKey(c))}
                 <li>
-                  <button class="chat-citation" onclick={() => onOpenNote(c.path)} title={c.path}>
-                    {c.path}
+                  <button class="chat-citation" onclick={() => onOpenNote(c.path, c.rootId)} title={c.path}>
+                    {citationLabel(c, chatStore.scope)}
                   </button>
                 </li>
               {/each}

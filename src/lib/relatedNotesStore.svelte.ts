@@ -43,7 +43,7 @@ class RelatedNotesStore {
     this.items = []; // clear stale results immediately; panel hides until new results arrive
     try {
       const query = noteBody.slice(0, 800); // lead chunk as the semantic query
-      const hits = await semanticSearch(vaultRoot, query, scopePath, 6);
+      const hits = await semanticSearch([vaultRoot], query, scopePath, 6);
       // Discard stale results: if a newer load() was started while this one was in-flight,
       // its generation will be higher — do not overwrite with our (now-stale) results.
       if (gen !== this._gen) return;

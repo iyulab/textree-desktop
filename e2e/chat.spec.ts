@@ -527,6 +527,69 @@ test.describe("host-present: chat streams answers, keeps multi-turn history", ()
   });
 });
 
+// ── HOST-PRESENT: a chat over every notes folder in the sidebar ─────────────
+
+test.describe("host-present: a chat over all notes folders answers from the other folder", () => {
+  test.skip(PROFILE !== "host", "Set TEXTREE_ASK_E2E=host + launch with TEXTREE_HOST_EXE.");
+
+  test.beforeAll(async () => {
+    ({ browser, page } = await connectToApp());
+  });
+
+  test.afterAll(async () => {
+    await browser?.close();
+  });
+
+  test("a citation of a note in the other folder names that folder and opens the note there", async () => {
+    test.setTimeout(5 * 60_000);
+    await pollHostReady(page, 5 * 60_000);
+    const work = createTempVault(ASK_VAULT_FILES);
+    const home = createTempVault({
+      "sourdough.md": [
+        "# Sourdough",
+        "",
+        "A sourdough starter is fed equal weights of flour and water once a day.",
+        "Kept at room temperature, its wild yeast and bacteria stay active and the bread rises.",
+        "",
+      ].join("\n"),
+    });
+    const homeLabel = home.split("/").pop()!;
+    try {
+      await loadVault(page, work);
+      const added = await page.evaluate(
+        (p) =>
+          (window as unknown as { __textreeTest: { addRoot: (p: string) => Promise<boolean> } }).__textreeTest.addRoot(p),
+        home,
+      );
+      expect(added).toBe(true);
+      await expect(page.getByRole("region", { name: new RegExp(homeLabel) })).toBeVisible();
+      await setGenerationConsent(page, true);
+      await page.getByRole("treeitem", { name: /glucose/i }).click();
+      await expect(page.locator(".cm-content")).toBeVisible({ timeout: 5_000 });
+
+      await enterChatMode(page);
+      const panel = page.locator('section[aria-label="Chat about your notes"]');
+      await panel.getByRole("button", { name: "All notes folders" }).click();
+      await expect(panel.locator(".chat-chip")).toContainText("All notes folders");
+      // A summary is of one folder's scope: not offered here.
+      await expect(panel.getByRole("button", { name: /Summarize/ })).toHaveCount(0);
+
+      await panel.getByRole("textbox", { name: /question/i }).fill("How often is a sourdough starter fed?");
+      await page.getByRole("button", { name: /Send question/i }).click();
+      const cited = panel.locator(".chat-citation").filter({ hasText: `${homeLabel} › sourdough.md` });
+      await expect(cited).toHaveCount(1, { timeout: 4 * 60_000 });
+
+      await cited.click();
+      await expect(page.locator(".cm-content")).toContainText("wild yeast", { timeout: 5_000 });
+    } finally {
+      await clearAiConsent(page);
+      await loadVault(page, work); // alone again, for the specs after this one
+      removeTempVault(work);
+      removeTempVault(home);
+    }
+  });
+});
+
 // ── HOST-PRESENT: Save to note (folder summary → new note) ──────────────────
 
 const SAVE_TO_NOTE_VAULT_FILES: Record<string, string> = {

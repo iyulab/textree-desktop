@@ -331,7 +331,7 @@ test("Use with AI, off: the folder's menu says so, and the app refuses AI reques
     await page.keyboard.press("Escape");
     const rootId = await rootIdOf(page, work);
     await expect(
-      tauriInvoke(page, "semantic_search", { rootId, query: "w", scope: null, limit: 5 }),
+      tauriInvoke(page, "semantic_search", { rootIds: [rootId], query: "w", scope: null, limit: 5 }),
     ).rejects.toThrow(/not used with AI/);
 
     await menu().click();

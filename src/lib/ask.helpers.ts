@@ -1,4 +1,4 @@
-import type { AnswerEnd, SemanticHit } from './ipc';
+import type { AnswerEnd, RootId, SemanticHit } from './ipc';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -6,6 +6,8 @@ export interface ChatMessage {
 }
 
 export interface Citation {
+  /** The notes folder of the cited note, when a search named it. */
+  rootId?: RootId;
   path: string;
   snippet: string;
 }
@@ -77,7 +79,7 @@ export function buildAskPrompt(question: string, hits: SemanticHit[]): ChatMessa
 }
 
 export function extractCitations(hits: SemanticHit[]): Citation[] {
-  return hits.map(h => ({ path: h.path, snippet: h.snippet }));
+  return hits.map(h => ({ rootId: h.rootId, path: h.path, snippet: h.snippet }));
 }
 
 export const DEFAULT_FILE_MAX_CHARS = 8000;

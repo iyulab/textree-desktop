@@ -195,7 +195,7 @@
     const vault = vaultRoot;
     const scope = scopePath;
     const t = setTimeout(() => {
-      void semanticSearch(vault, term, scope, 20)
+      void semanticSearch([vault], term, scope, 20)
         .then((hits) => {
           if (seq === searchSeq) {
             semanticHits = hits;

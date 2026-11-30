@@ -52,6 +52,11 @@ describe('ask.helpers', () => {
     expect(userContent).not.toContain('n7.md');
   });
 
+  it('extractCitations keeps the folder a hit came from', () => {
+    const [c] = extractCitations([{ rootId: 'r' as SemanticHit['rootId'], path: 'a.md', snippet: 's', score: 1 }]);
+    expect(c.rootId).toBe('r');
+  });
+
   it('extractCitations maps fed hits to clickable citations', () => {
     expect(extractCitations([hit('a.md'), hit('b.md')]))
       .toEqual([{ path: 'a.md', snippet: 'snippet of a.md' }, { path: 'b.md', snippet: 'snippet of b.md' }]);

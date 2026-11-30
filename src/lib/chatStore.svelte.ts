@@ -22,13 +22,9 @@ import {
 import { collectScopeNotes, budgetConcat, buildSummaryMessages } from './summary.helpers';
 import { buildSummaryNote, summaryNoteParent, summaryNoteBaseName } from './summaryNote.helpers';
 import { createNoteWithContent } from './ipc';
+import { scopeRoots, type ChatScope } from './chatScope.helpers';
 
-export type ChatScopeKind = 'file' | 'folder' | 'vault';
-export interface ChatScope {
-  kind: ChatScopeKind;
-  path: string | null; // file/folder path relative to the vault; null for whole-vault
-  label: string;
-}
+export type { ChatScope, ChatScopeKind } from './chatScope.helpers';
 export type ChatState =
   | 'idle' | 'searching' | 'generating' | 'done' | 'error' | 'empty' | 'preparing';
 
@@ -78,6 +74,7 @@ class ChatStore {
 
   /** Begin a fresh summary conversation pinned to the current scope; seed a synthetic summary turn. */
   async summarize(vault: RootId, tree: TreeNode[]) {
+    if (this.scope.kind === 'all') return; // a summary is of one notes folder's scope
     this.summaryTree = tree;
     const label = this.scope.label;
     this.startSession(this.scope); // clears turns + cancels any in-flight stream
@@ -95,6 +92,8 @@ class ChatStore {
    *  turn cannot be mistaken for the summary). Throws if there is no summary to save. */
   async saveSummaryToNote(vault: RootId, summaryText: string): Promise<string> {
     if (!this.summaryResult) throw new Error('No summary to save');
+    // A summary is of one notes folder's scope; a chat over all folders has none.
+    if (this.scope.kind === 'all') throw new Error('No summary to save');
     const parent = summaryNoteParent(this.scope.kind, this.scope.path);
     const name = summaryNoteBaseName(this.scope.label);
     const content = buildSummaryNote(
@@ -167,7 +166,7 @@ class ChatStore {
         const body = await readNote(vault, this.scope.path);
         ctx = selectContext(fileToContext(this.scope.path, body));
       } else {
-        ctx = selectContext(await semanticSearch(vault, q, this.scope.path, CONTEXT_LIMIT));
+        ctx = selectContext(await semanticSearch(scopeRoots(this.scope, vault), q, this.scope.path, CONTEXT_LIMIT));
       }
     } catch (e) {
       if (seq !== this.seq) return;
@@ -192,7 +191,7 @@ class ChatStore {
     const assistantIdx = this.turns.length;
     this.turns = [...this.turns, { role: 'assistant', text: '', citations: [] }];
     try {
-      await ask(vault, messages, ctx, this.scope.path, (e) => {
+      await ask(scopeRoots(this.scope, vault), messages, ctx, this.scope.path, (e) => {
         if (seq !== this.seq) return; // stale stream — discard
         // Mutate THROUGH the reactive proxy (this.turns[idx]); a captured local
         // ref to the pushed object is the un-proxied original and is NOT reactive.

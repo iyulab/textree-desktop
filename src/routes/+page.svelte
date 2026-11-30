@@ -81,6 +81,7 @@
   import RelatedNotes from "#lib/RelatedNotes.svelte";
   import ChatView from "#lib/ChatView.svelte";
   import { chatStore, type ChatScope } from "#lib/chatStore.svelte.ts";
+  import { allFoldersScope } from "#lib/chatScope.helpers.ts";
   import { aiHost } from "#lib/aiHost.svelte.ts";
   import { formatModelDownload } from "#lib/modelDownload.helpers.ts";
   import AddVersion from "#lib/AddVersion.svelte";
@@ -2026,10 +2027,21 @@
     chatStore.startSession(chatScopeFromSelection());
   }
 
-  /** Open a cited note and return to Note mode (natural reading flow). */
-  function openCitedNote(path: string) {
+  /** The chat scope over every notes folder in the sidebar, when it is offered (several folders, two or more used with AI). */
+  const allFolders = $derived(
+    allFoldersScope(
+      shown.map((f) => ({
+        root: f.root,
+        name: sidebarName({ path: f.path, label: listLabels[f.root] }),
+        usedWithAi: !keptFromAi.has(f.root),
+      })),
+    ),
+  );
+
+  /** Open a cited note — in its own notes folder — and return to Note mode (natural reading flow). */
+  function openCitedNote(path: string, folder?: RootId) {
     layout.setMode("note");
-    openFileFromPalette(path);
+    openFileFromPalette(path, folder);
   }
 
   /** Open a just-saved summary note in Note mode (refresh the tree so it appears in the sidebar). */
@@ -2044,7 +2056,8 @@
    *  Takes a node's path (file/command/content modes) or a note's `.md` path (semantic hits, a
    *  folder's own note among them) so all modes converge here. */
   function openFileFromPalette(path: string, folder?: RootId): void {
-    const state = (folder && folders.get(folder)) || here;
+    // A note of a folder no longer open is not looked for in another: the same path there is another note.
+    const state = folder ? folders.get(folder) : here;
     if (!state) return;
     const node = findNode(state.tree, path) ?? findNodeByNotePath(state.tree, path);
     if (!node) return;
@@ -2649,6 +2662,7 @@
         tree={tree}
         onOpenNote={openCitedNote}
         onNewChat={newChatFromSelection}
+        onAllFolders={allFolders ? () => chatStore.startSession(allFolders) : undefined}
         onBack={() => layout.setMode("note")}
         onSaved={openSavedNote}
       />

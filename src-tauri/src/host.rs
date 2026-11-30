@@ -575,7 +575,12 @@ pub fn resolve_host(app: &AppHandle) -> Option<String> {
 // ---------------------------------------------------------------------------
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
 pub struct SemanticHit {
+    /// The notes folder the hit is in (its id). The AI helper does not say it — a search sets it
+    /// for each folder it asks; a hit the frontend makes from a note it read leaves it empty.
+    #[serde(default)]
+    pub root_id: String,
     pub path: String,
     pub snippet: String,
     pub score: f32,
@@ -880,22 +885,121 @@ fn scope_within(vault: &str, scope: Option<String>) -> Result<String, String> {
 /// What a semantic search answers when the AI helper could not read the folder's index.
 pub const SEARCH_FAILED: &str = "The AI helper could not search this folder's notes.";
 
+/// What a semantic search over several folders answers when the AI helper could not read one of
+/// them: which one — a search that leaves a folder out is not passed off as the whole answer.
+pub fn search_failed_in(folder: &str) -> String {
+    let name = Path::new(folder)
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| folder.to_string());
+    format!("The AI helper could not search the notes in \u{201c}{name}\u{201d}.")
+}
+
 /// What AI requests about a folder kept from AI are answered with.
 pub const KEPT_FROM_AI: &str =
     "This notes folder is not used with AI. Turn on \"Use with AI\" in its menu in the sidebar.";
 
+/// What a search over several folders answers when every one of them is kept from AI.
+pub const ALL_KEPT_FROM_AI: &str =
+    "None of these notes folders is used with AI. Turn on \"Use with AI\" in a folder's menu in the sidebar.";
+
+/// A scope (a folder or note inside one notes folder) given with several folders.
+pub const SCOPE_NEEDS_ONE_FOLDER: &str =
+    "A scope inside a notes folder can only be searched in that folder.";
+
+/// The folders an AI request may use, of those it names (`(id, path, used with AI)`, in the
+/// sidebar's order). One folder kept from AI refuses the request, as before folders were several.
+/// Of several, those kept from AI are left out — the scope line says which — and only all of them
+/// kept refuses it. A scope narrows inside one folder, so it comes with exactly one.
+pub fn ai_folders(
+    folders: Vec<(String, String, bool)>,
+    scoped: bool,
+) -> Result<Vec<(String, String)>, String> {
+    if scoped && folders.len() != 1 {
+        return Err(SCOPE_NEEDS_ONE_FOLDER.into());
+    }
+    let several = folders.len() > 1;
+    let used: Vec<(String, String)> = folders
+        .into_iter()
+        .filter(|(_, _, ai)| *ai)
+        .map(|(id, path, _)| (id, path))
+        .collect();
+    match (used.is_empty(), several) {
+        (true, true) => Err(ALL_KEPT_FROM_AI.into()),
+        (true, false) => Err(KEPT_FROM_AI.into()),
+        _ => Ok(used),
+    }
+}
+
+/// Each folder's hits, tagged with the folder, in one list: best score first, at most `limit`
+/// ([`crate::search::merge_ranked`] — every folder's store scores with the same embedder).
+pub fn merge_semantic(lists: Vec<(String, Vec<SemanticHit>)>, limit: usize) -> Vec<SemanticHit> {
+    let scored = lists
+        .into_iter()
+        .map(|(id, hits)| (id, hits.into_iter().map(|h| (h.score, h)).collect()))
+        .collect();
+    crate::search::merge_ranked(scored, limit)
+        .into_iter()
+        .map(|(root_id, hit)| SemanticHit { root_id, ..hit })
+        .collect()
+}
+
+/// Resolves each id to its folder and whether it is used with AI.
+fn named_folders(root_ids: &[String]) -> Result<Vec<(String, String, bool)>, String> {
+    root_ids
+        .iter()
+        .map(|id| {
+            let path = crate::workspace::path_of(id)?;
+            let ai = crate::workspace_commands::used_with_ai(&path);
+            Ok((id.clone(), path, ai))
+        })
+        .collect()
+}
+
+/// One folder's semantic hits from the AI helper.
+fn search_folder(
+    endpoint: &Client,
+    vault: &str,
+    scope: Option<String>,
+    query: &str,
+    limit: u32,
+) -> Result<Vec<SemanticHit>, String> {
+    let scope = scope_within(vault, scope)?;
+    let payload = serde_json::json!({
+        "vaultPath": vault,
+        "query": query,
+        "scopePath": scope,
+        "limit": limit,
+    });
+    match endpoint
+        .within(Duration::from_secs(10))
+        .post_json("/search", &payload.to_string())
+    {
+        Ok(resp) if resp.is_success() => Ok(parse_search_response(&resp.body).unwrap_or_default()),
+        // The helper could not read the folder's index — said, not shown as "nothing found".
+        Ok(resp) if resp.status == 500 => Err(SEARCH_FAILED.into()),
+        Ok(resp) => Err(format!("http status: {}", resp.status)),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+/// Semantic search over the notes folders named (in the sidebar's order): each folder used with AI
+/// is asked at once, and the hits are put in one list, best first, at most `limit`, each naming its
+/// folder. `scope` narrows inside a single folder. One folder that cannot be searched fails the
+/// whole search, naming that folder.
 #[tauri::command]
 pub async fn semantic_search(
-    root_id: String,
+    root_ids: Vec<String>,
     query: String,
     scope: Option<String>,
     limit: u32,
     host: State<'_, Arc<HostHandle>>,
 ) -> Result<Vec<SemanticHit>, String> {
-    let vault = crate::workspace::path_of(&root_id)?;
-    if !crate::workspace_commands::used_with_ai(&vault) {
-        return Err(KEPT_FROM_AI.into());
+    if root_ids.is_empty() {
+        return Ok(Vec::new());
     }
+    let several = root_ids.len() > 1;
+    let asked = ai_folders(named_folders(&root_ids)?, scope.is_some())?;
     // Read cheap mutex fields before entering the blocking closure.
     let Some(endpoint) = host.endpoint() else {
         return Ok(Vec::new()); // host not up → empty, caller falls back / shows unavailable
@@ -904,25 +1008,31 @@ pub async fn semantic_search(
         return Ok(Vec::new());
     }
     tauri::async_runtime::spawn_blocking(move || {
-        let scope = scope_within(&vault, scope)?;
-        let payload = serde_json::json!({
-            "vaultPath": vault,
-            "query": query,
-            "scopePath": scope,
-            "limit": limit,
-        });
-        match endpoint
-            .within(Duration::from_secs(10))
-            .post_json("/search", &payload.to_string())
-        {
-            Ok(resp) if resp.is_success() => {
-                Ok(parse_search_response(&resp.body).unwrap_or_default())
-            }
-            // The helper could not read the folder's index — said, not shown as "nothing found".
-            Ok(resp) if resp.status == 500 => Err(SEARCH_FAILED.into()),
-            Ok(resp) => Err(format!("http status: {}", resp.status)),
-            Err(e) => Err(e.to_string()),
-        }
+        let lists = std::thread::scope(|s| {
+            let asking: Vec<_> = asked
+                .iter()
+                .map(|(_, vault)| {
+                    let (endpoint, scope, query) = (endpoint.clone(), scope.clone(), &query);
+                    s.spawn(move || search_folder(&endpoint, vault, scope, query, limit))
+                })
+                .collect();
+            asking
+                .into_iter()
+                .zip(&asked)
+                .map(|(asking, (id, vault))| {
+                    let hits = asking
+                        .join()
+                        .map_err(|_| SEARCH_FAILED.to_string())
+                        .and_then(|r| r);
+                    match hits {
+                        Ok(hits) => Ok((id.clone(), hits)),
+                        Err(e) if several && e == SEARCH_FAILED => Err(search_failed_in(vault)),
+                        Err(e) => Err(e),
+                    }
+                })
+                .collect::<Result<Vec<_>, String>>()
+        })?;
+        Ok(merge_semantic(lists, limit as usize))
     })
     .await
     .map_err(|e| e.to_string())?
@@ -1049,20 +1159,25 @@ pub fn parse_chat_line(line: &str) -> Option<ChatLine> {
 /// or the command returns `Err` (an IPC-level error, not an event).
 #[tauri::command]
 pub async fn ask(
-    root_id: String,
+    root_ids: Vec<String>,
     messages: Vec<ChatMessage>,
     citation_hits: Vec<SemanticHit>,
     scope: Option<String>,
     on_event: tauri::ipc::Channel<AskEvent>,
     host: State<'_, Arc<HostHandle>>,
 ) -> Result<(), String> {
-    let vault = crate::workspace::path_of(&root_id)?;
-    if !crate::workspace_commands::used_with_ai(&vault) {
-        let _ = on_event.send(AskEvent::Error {
-            message: KEPT_FROM_AI.into(),
-        });
-        return Ok(());
-    }
+    let asked = match ai_folders(named_folders(&root_ids)?, scope.is_some()) {
+        Ok(asked) => asked,
+        Err(message) => {
+            let _ = on_event.send(AskEvent::Error { message });
+            return Ok(());
+        }
+    };
+    // Only what came from folders used with AI goes to the model.
+    let citation_hits: Vec<SemanticHit> = citation_hits
+        .into_iter()
+        .filter(|h| h.root_id.is_empty() || asked.iter().any(|(id, _)| *id == h.root_id))
+        .collect();
     // Graceful degradation: host not up → inform the user, do not hard-error.
     let Some(endpoint) = host.endpoint() else {
         let _ = on_event.send(AskEvent::Error {
@@ -1077,7 +1192,7 @@ pub async fn ask(
         return Ok(());
     }
     // Security at the edge: a scope outside the vault is refused, as for `semantic_search`.
-    {
+    if let Some((_, vault)) = asked.first().filter(|_| scope.is_some()) {
         let vault = vault.clone();
         crate::commands::off_main(move || scope_within(&vault, scope).map(drop)).await?;
     }
@@ -1263,6 +1378,89 @@ mod tests {
         assert_eq!(hits.len(), 1);
         assert_eq!(hits[0].path, "a.md");
         assert!((hits[0].score - 0.9).abs() < 1e-6);
+    }
+
+    fn hit(path: &str, score: f32) -> SemanticHit {
+        SemanticHit {
+            root_id: String::new(),
+            path: path.into(),
+            snippet: String::new(),
+            score,
+        }
+    }
+
+    fn folder(id: &str, ai: bool) -> (String, String, bool) {
+        (id.into(), format!("/notes/{id}"), ai)
+    }
+
+    #[test]
+    fn semantic_hits_of_several_folders_are_one_list_by_score_each_naming_its_folder() {
+        let merged = merge_semantic(
+            vec![
+                ("a".into(), vec![hit("a1.md", 0.9), hit("a2.md", 0.4)]),
+                ("b".into(), vec![hit("b1.md", 0.7), hit("same.md", 0.4)]),
+            ],
+            3,
+        );
+        let got: Vec<(&str, &str)> = merged
+            .iter()
+            .map(|h| (h.root_id.as_str(), h.path.as_str()))
+            .collect();
+        // Equal scores keep the sidebar's order of folders.
+        assert_eq!(got, vec![("a", "a1.md"), ("b", "b1.md"), ("a", "a2.md")]);
+    }
+
+    #[test]
+    fn a_hit_the_frontend_makes_without_a_folder_reads_as_before() {
+        let h: SemanticHit =
+            serde_json::from_str(r#"{"path":"n.md","snippet":"s","score":1}"#).unwrap();
+        assert_eq!(h.root_id, "");
+        let out = serde_json::to_value(SemanticHit {
+            root_id: "r".into(),
+            ..h
+        })
+        .unwrap();
+        assert_eq!(out["rootId"], "r");
+    }
+
+    #[test]
+    fn of_several_folders_those_kept_from_ai_are_left_out() {
+        let asked = ai_folders(
+            vec![folder("a", true), folder("b", false), folder("c", true)],
+            false,
+        )
+        .unwrap();
+        let ids: Vec<&str> = asked.iter().map(|(id, _)| id.as_str()).collect();
+        assert_eq!(ids, vec!["a", "c"]);
+    }
+
+    #[test]
+    fn one_folder_kept_from_ai_is_refused_as_before() {
+        assert_eq!(
+            ai_folders(vec![folder("a", false)], false),
+            Err(KEPT_FROM_AI.to_string())
+        );
+        assert_eq!(
+            ai_folders(vec![folder("a", false), folder("b", false)], false),
+            Err(ALL_KEPT_FROM_AI.to_string())
+        );
+    }
+
+    #[test]
+    fn a_scope_comes_with_exactly_one_folder() {
+        assert!(ai_folders(vec![folder("a", true)], true).is_ok());
+        assert_eq!(
+            ai_folders(vec![folder("a", true), folder("b", true)], true),
+            Err(SCOPE_NEEDS_ONE_FOLDER.to_string())
+        );
+    }
+
+    #[test]
+    fn a_failed_folder_is_named_by_its_folder_name() {
+        assert_eq!(
+            search_failed_in("/notes/Work notes"),
+            "The AI helper could not search the notes in \u{201c}Work notes\u{201d}."
+        );
     }
 
     #[test]

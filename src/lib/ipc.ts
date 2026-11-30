@@ -685,6 +685,8 @@ export function hasPublishToken(): Promise<boolean> {
 // ── Semantic search (AI-sidecar) ──────────────────────────────────────────
 
 export interface SemanticHit {
+  /** The notes folder the hit is in — set by a search; absent on a hit made from a note read here. */
+  rootId?: RootId;
   /** Relative to the vault, `/`-separated. */
   path: string;
   snippet: string;
@@ -693,14 +695,19 @@ export interface SemanticHit {
 
 export type HostStatus = "starting" | "ready" | "unavailable";
 
+/**
+ * Semantic search over the notes folders given, in the sidebar's order: one list, best first, each
+ * hit naming its folder. Of several folders, those kept from AI are left out; `scopePath` narrows
+ * inside a single folder only.
+ */
 export async function semanticSearch(
-  rootId: RootId,
+  rootIds: RootId[],
   query: string,
   scopePath: string | null,
   limit = 20,
 ): Promise<SemanticHit[]> {
   return invoke<SemanticHit[]>("semantic_search", {
-    rootId,
+    rootIds,
     query,
     scope: scopePath,
     limit,
@@ -730,7 +737,7 @@ export type AskEvent =
   | { kind: 'error'; message: string };
 
 export function ask(
-  rootId: RootId,
+  rootIds: RootId[],
   messages: ChatMessage[],
   citationHits: SemanticHit[],
   scopePath: string | null,
@@ -738,7 +745,7 @@ export function ask(
 ): Promise<void> {
   const channel = new Channel<AskEvent>();
   channel.onmessage = onEvent;
-  return invoke<void>('ask', { rootId, messages, citationHits, scope: scopePath, onEvent: channel });
+  return invoke<void>('ask', { rootIds, messages, citationHits, scope: scopePath, onEvent: channel });
 }
 
 export function prepareGeneration(): Promise<void> {
