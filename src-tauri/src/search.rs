@@ -218,12 +218,10 @@ pub fn search_scored(
 /// The hits of several folders in one list: best score first, at most `limit`. Each folder's list
 /// is already best first; equal scores keep the folders' order (the order they were given in — the
 /// sidebar's), so the same query gives the same list. Every index scores with the same function
-/// over the same fields, so the scores are put side by side as they are.
-pub fn merge_ranked<K: Clone>(
-    lists: Vec<(K, Vec<(f32, SearchHit)>)>,
-    limit: usize,
-) -> Vec<(K, SearchHit)> {
-    let mut all: Vec<(f32, usize, usize, K, SearchHit)> = lists
+/// over the same fields, so the scores are put side by side as they are — as are the AI helper's
+/// semantic hits, which every folder's store scores with the same embedder and distance.
+pub fn merge_ranked<K: Clone, H>(lists: Vec<(K, Vec<(f32, H)>)>, limit: usize) -> Vec<(K, H)> {
+    let mut all: Vec<(f32, usize, usize, K, H)> = lists
         .into_iter()
         .enumerate()
         .flat_map(|(folder, (key, hits))| {
@@ -692,7 +690,7 @@ mod tests {
 
     #[test]
     fn a_folder_with_nothing_found_or_no_folders_adds_nothing() {
-        assert!(merge_ranked::<&str>(vec![], 5).is_empty());
+        assert!(merge_ranked::<&str, SearchHit>(vec![], 5).is_empty());
         let merged = merge_ranked(vec![("a", vec![]), ("b", vec![(1.0, hit("b1"))])], 5);
         assert_eq!(merged.len(), 1);
         assert_eq!(merged[0].0, "b");
