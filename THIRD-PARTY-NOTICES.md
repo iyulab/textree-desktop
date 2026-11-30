@@ -651,7 +651,7 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `Flux.Abstractions` | 0.27.0 | MIT | https://github.com/iyulab/flux-abstractions |
 | `FluxCurator` | 0.20.0 | MIT | https://github.com/iyulab/FluxCurator |
 | `FluxCurator.Core` | 0.20.0 | MIT | https://github.com/iyulab/FluxCurator |
-| `FluxFeed` | 0.59.1 | MIT | https://github.com/iyulab/FluxFeed |
+| `FluxFeed` | 0.59.2 | MIT | https://github.com/iyulab/FluxFeed |
 | `FluxGuard` | 0.27.0 | MIT | https://github.com/iyulab/FluxGuard |
 | `FluxGuard.Remote` | 0.27.0 | MIT | https://github.com/iyulab/FluxGuard |
 | `FluxImprover` | 0.25.0 | MIT | https://github.com/iyulab/FluxImprover |

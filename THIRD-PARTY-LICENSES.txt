@@ -19161,7 +19161,7 @@ Upstream: https://github.com/iyulab/FluxCurator
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-FluxFeed 0.59.1
+FluxFeed 0.59.2
 License: MIT
 Upstream: https://github.com/iyulab/FluxFeed
 

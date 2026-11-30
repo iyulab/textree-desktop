@@ -6,7 +6,7 @@
     <PackageVersion Include="FluxIndex.Core" Version="0.108.0" />
     <PackageVersion Include="FluxIndex.Storage.SQLite" Version="0.108.0" />
     <PackageVersion Include="FluxIndex.Providers.LMSupply" Version="0.108.0" />
-    <PackageVersion Include="FluxFeed" Version="0.59.1" />
+    <PackageVersion Include="FluxFeed" Version="0.59.2" />
     <PackageVersion Include="FileFlux" Version="0.71.0" />
     <PackageVersion Include="LMSupply.Embedder" Version="0.143.0" />
     <PackageVersion Include="LMSupply.Generator" Version="0.143.0" />
