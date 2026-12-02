@@ -40,7 +40,7 @@ libssh2 code is present in this distribution.
 
 ## Rust crates
 
-The 368 crates below are the normal-dependency closure of the binary, resolved for
+The 369 crates below are the normal-dependency closure of the binary, resolved for
 `x86_64-pc-windows-msvc`. Build-time and test-only dependencies are excluded because their code is not
 distributed.
 
@@ -204,7 +204,7 @@ distributed.
 | `murmurhash32` | 0.4.0 | MIT | https://github.com/quickwit-inc/murmurhash32 |
 | `new_debug_unreachable` | 1.0.6 | MIT | https://github.com/mbrubeck/rust-debug-unreachable |
 | `nom` | 7.1.3 | MIT | https://github.com/Geal/nom |
-| `notify` | 8.2.2 | CC0-1.0 | https://github.com/notify-rs/notify.git |
+| `notify` | 9.0.0 | CC0-1.0 | https://github.com/notify-rs/notify.git |
 | `notify-types` | 2.3.1 | MIT OR Apache-2.0 | https://github.com/notify-rs/notify.git |
 | `num-conv` | 0.2.2 | MIT OR Apache-2.0 | https://github.com/jhpratt/num-conv |
 | `num-traits` | 0.2.19 | MIT OR Apache-2.0 | https://github.com/rust-num/num-traits |
@@ -302,14 +302,14 @@ distributed.
 | `tao` | 0.37.3 | Apache-2.0 | https://github.com/tauri-apps/tao |
 | `tauri` | 2.12.7 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-codegen` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
-| `tauri-kit-credentials` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-diagnostics` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-dialog` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-fs` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-sidecar` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-state` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-watch` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-webview` | 0.35.0 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-credentials` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-diagnostics` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-dialog` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-fs` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-sidecar` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-state` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-watch` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-webview` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
 | `tauri-macros` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-plugin-dialog` | 2.8.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
 | `tauri-plugin-fs` | 2.7.1 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
@@ -397,6 +397,7 @@ distributed.
 | `winreg` | 0.56.0 | MIT | https://github.com/gentoo90/winreg-rs |
 | `writeable` | 0.6.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `wry` | 0.57.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/wry |
+| `xxhash-rust` | 0.8.21 | BSL-1.0 | https://github.com/DoumanAsh/xxhash-rust |
 | `yoke` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `yoke-derive` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `zerocopy` | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy |
@@ -706,9 +707,9 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `System.Management` | 7.0.2 | MIT | https://github.com/dotnet/runtime |
 | `System.Memory.Data` | 10.0.10 | MIT | https://github.com/dotnet/dotnet |
 | `System.Numerics.Tensors` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
-| `TauriKit.Diagnostics` | 0.34.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `TauriKit.Sidecar.Loopback` | 0.34.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `TauriKit.Sidecar.Loopback.AspNetCore` | 0.34.0 | MIT | https://github.com/iyulab/tauri-kit |
+| `TauriKit.Diagnostics` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `TauriKit.Sidecar.Loopback` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `TauriKit.Sidecar.Loopback.AspNetCore` | 0.35.2 | MIT | https://github.com/iyulab/tauri-kit |
 | `Tiktoken.Core` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
 | `Tiktoken.Encodings.Abstractions` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
 | `Tiktoken.Encodings.cl100k` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
