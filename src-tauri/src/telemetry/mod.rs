@@ -7,7 +7,8 @@
 //!   `registry.json` declares — an OS error number), appended to a file in the `reports` folder of
 //!   the app's log folder — exactly what would be sent, readable by the person — and sent from there
 //!   in the background. What could not go out yet stays for the next launch, so a panic is delivered
-//!   even though the process it ended cannot send it.
+//!   even though the process it ended cannot send it. What was recorded before a build first
+//!   sent anything is never sent (`forgo_before_sending`).
 //! - **`app.launch`** — one usage event per start, which is not a failure and so not a report.
 
 pub mod envelope;
@@ -17,7 +18,8 @@ use event::{EnvFacts, LaunchEvent};
 use std::path::Path;
 use std::sync::{LazyLock, OnceLock};
 use tauri_kit_diagnostics::{
-    adopt, tidy, FrameRule, Layer, Registry, Report, Reporter, Segment, Sink, MAX_STREAM_BYTES,
+    adopt, mark_sent, segments, tidy, FrameRule, Layer, Registry, Report, Reporter, Segment, Sink,
+    MAX_STREAM_BYTES,
 };
 
 /// The only switch for outbound telemetry. Absent/blank ⇒ disabled (dev, test, forks, and
@@ -72,7 +74,8 @@ pub fn reports_dir(log_dir: &Path) -> std::path::PathBuf {
 /// and never fails: telemetry that cannot work stays quiet.
 pub fn start(log_dir: &Path) {
     let dir = reports_dir(log_dir);
-    // An earlier release kept one `reports.jsonl`; what it had not sent still goes, once.
+    // An earlier release kept one `reports.jsonl`; it joins the folder (and, like everything there, is
+    // sent only if it was recorded after sending was first on).
     let _ = adopt(
         &dir,
         &log_dir.join("reports.jsonl"),
@@ -88,6 +91,11 @@ pub fn start(log_dir: &Path) {
     let Some(sink) = raw_connection().as_deref().and_then(Sink::parse) else {
         return;
     };
+    // What was recorded while nothing was sent stays on the device; a launch that cannot be sure
+    // of that sends nothing.
+    if forgo_before_sending(&dir).is_err() {
+        return;
+    }
     // Transparency: what is sent is named in the app's own log, rather than leaving unannounced.
     log::info!(
         "[telemetry] sending app.launch and the failures recorded in {}",
@@ -106,6 +114,29 @@ pub fn start(log_dir: &Path) {
             .send_json(serde_json::json!([body]));
         let _ = sink.send_pending(&agent, &REGISTRY, &dir);
     });
+}
+
+/// The file in the reports folder that says sending has been on since the time it holds.
+const SENDING_MARK: &str = "sending-since";
+
+/// On the first launch that sends, counts every report already in `dir` as sent without sending
+/// it: a failure recorded while this build sent nothing (an earlier release, or a build without a
+/// connection string) was recorded under the promise that nothing leaves, and it does not leave
+/// later because sending was turned on. Every later launch sends as usual. Returns whether this
+/// was that first launch; an error means `dir` could not be read or marked, and nothing should be
+/// sent.
+fn forgo_before_sending(dir: &Path) -> std::io::Result<bool> {
+    let mark = dir.join(SENDING_MARK);
+    if mark.exists() {
+        return Ok(false);
+    }
+    for segment in segments(dir)? {
+        let bytes = std::fs::read(&segment.file)?;
+        let whole = bytes.iter().rposition(|&b| b == b'\n').map_or(0, |i| i + 1);
+        mark_sent(&segment.sent, whole)?;
+    }
+    std::fs::write(&mark, now_secs().to_string())?;
+    Ok(true)
 }
 
 fn now_secs() -> u64 {
@@ -201,6 +232,44 @@ mod tests {
             lines.contains("\"VaultOpenFailed\"") && lines.contains("\"os_error_code\":\"5\""),
             "{lines}"
         );
+    }
+
+    /// Reports recorded before sending was first on are never sent; one recorded after is, and
+    /// the first launch's mark keeps later launches from forgoing anything.
+    #[test]
+    fn reports_recorded_before_sending_was_on_stay_on_the_device() {
+        let dir = tempfile::tempdir().unwrap();
+        let reports = dir.path().join("reports");
+        let earlier = Segment::open(&reports).unwrap();
+        Reporter::new(earlier.file())
+            .record(vault_open_failed_report(Some(2)))
+            .unwrap();
+        let unsent = |reports: &Path| -> usize {
+            segments(reports)
+                .unwrap()
+                .iter()
+                .map(|s| {
+                    tauri_kit_diagnostics::pending_reports(&REGISTRY, &s.file, &s.sent)
+                        .unwrap()
+                        .into_iter()
+                        .map(|p| p.items.len())
+                        .sum::<usize>()
+                })
+                .sum()
+        };
+        assert_eq!(unsent(&reports), 1);
+
+        assert!(
+            forgo_before_sending(&reports).unwrap(),
+            "the first launch that sends"
+        );
+        assert_eq!(unsent(&reports), 0, "recorded before sending was on");
+
+        Reporter::new(earlier.file())
+            .record(panic_report("src/lib.rs:1:1"))
+            .unwrap();
+        assert!(!forgo_before_sending(&reports).unwrap(), "only once");
+        assert_eq!(unsent(&reports), 1, "recorded after sending was on");
     }
 
     /// A report the AI helper writes (its own test writes the same line — `FailureReportsTests`)
