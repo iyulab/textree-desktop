@@ -75,6 +75,9 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Compiled into the app (src-tauri/src/telemetry). Without the secret it is empty, and the
+          # app sends nothing.
+          TEXTREE_TELEMETRY_CONNECTION: ${{ secrets.TEXTREE_TELEMETRY_CONNECTION }}
         with:
           projectPath: '.'
           tagName: ${{ github.ref_name }}

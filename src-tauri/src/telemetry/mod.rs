@@ -51,12 +51,21 @@ fn raw_connection() -> Option<String> {
     static CACHE: OnceLock<Option<String>> = OnceLock::new();
     CACHE
         .get_or_init(|| {
-            crate::dev_env::var(ENV_VAR)
-                .filter(|s| !s.trim().is_empty())
-                .or_else(|| option_env!("TEXTREE_TELEMETRY_CONNECTION").map(str::to_string))
-                .filter(|s| !s.trim().is_empty())
+            chosen(
+                crate::dev_env::var(ENV_VAR),
+                option_env!("TEXTREE_TELEMETRY_CONNECTION"),
+            )
         })
         .clone()
+}
+
+/// The first of the two that says anything. A release built without the secret embeds an empty
+/// string, not nothing — that is "off" as well.
+fn chosen(runtime: Option<String>, embedded: Option<&str>) -> Option<String> {
+    let said = |s: &String| !s.trim().is_empty();
+    runtime
+        .filter(said)
+        .or_else(|| embedded.map(str::to_string).filter(said))
 }
 
 /// The variable the AI helper is told its reports folder in — this process's own `reports`
@@ -177,6 +186,26 @@ pub fn record(report: Report) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_build_without_the_secret_sends_nothing() {
+        assert_eq!(chosen(None, None), None);
+        assert_eq!(chosen(None, Some("")), None);
+        assert_eq!(chosen(None, Some(" \n")), None);
+        assert_eq!(chosen(Some(String::new()), Some("")), None);
+    }
+
+    #[test]
+    fn a_blank_variable_does_not_hide_the_embedded_connection() {
+        assert_eq!(
+            chosen(Some(" ".into()), Some("built")).as_deref(),
+            Some("built")
+        );
+        assert_eq!(
+            chosen(Some("dev".into()), Some("built")).as_deref(),
+            Some("dev")
+        );
+    }
 
     #[test]
     fn a_panic_in_our_source_keeps_its_place_and_nothing_else() {
