@@ -25,7 +25,7 @@
  *   - Error:             [role="alert"]
  *   - Chat toggle:       Ctrl+Shift+M (global shortcut) or button[aria-label="Switch to chat"] in .title header
  */
-import { test, expect, type Browser, type Page } from "@playwright/test";
+import { test, expect, type Browser, type Locator, type Page } from "@playwright/test";
 import {
   connectToApp,
   loadVault,
@@ -132,6 +132,24 @@ async function enterChatMode(page: Page): Promise<void> {
   });
 }
 
+// ── Helper: ask until the answer cites what the question is about ──────────────
+
+/**
+ * A folder is indexed for the AI in the background when it opens (`reindex_vault`), so a question
+ * asked at once can find nothing yet ("No related notes found"). Ask again until `cited` shows —
+ * the same absorption the semantic spec gives the palette.
+ */
+async function askUntilCited(page: Page, panel: Locator, question: string, cited: Locator): Promise<void> {
+  const nothing = panel.getByText("No related notes found for this question.");
+  await expect(async () => {
+    await panel.getByRole("textbox", { name: /question/i }).fill(question);
+    await page.getByRole("button", { name: /Send question/i }).click();
+    await expect(nothing).toBeHidden({ timeout: 10_000 });
+    await expect(cited.first().or(nothing)).toBeVisible({ timeout: 4 * 60_000 });
+    await expect(cited.first()).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 4.5 * 60_000, intervals: [5_000] });
+}
+
 // ── HOST-PRESENT: multi-turn streaming + citations ───────────────────────────
 
 let browser: Browser;
@@ -176,31 +194,21 @@ test.describe("host-present: chat streams answers, keeps multi-turn history", ()
       const input = panel.getByRole("textbox", { name: /question/i });
       await expect(input).toBeVisible({ timeout: 5_000 });
 
-      // Turn 1.
-      await input.fill("What is photosynthesis?");
-      await page.getByRole("button", { name: /Send question/i }).click();
-      await expect(panel.locator(".chat-bubble")).not.toHaveCount(0, { timeout: 30_000 });
-      // Assistant bubble streams non-trivial text.
-      await expect
-        .poll(
-          async () =>
-            (await panel.locator(".chat-turn.assistant .chat-bubble").innerText()).trim().length,
-          { timeout: 4 * 60_000 },
-        )
-        .toBeGreaterThan(10);
-      await expect(panel.locator(".chat-citation")).not.toHaveCount(0, { timeout: 30_000 });
+      // Turn 1 — cited, so its notes were found; the answer streamed non-trivial text.
+      await askUntilCited(page, panel, "What is photosynthesis?", panel.locator(".chat-citation"));
+      const answers = panel.locator(".chat-turn.assistant .chat-bubble");
+      expect((await answers.last().innerText()).trim().length).toBeGreaterThan(10);
 
       const bubblesAfterTurn1 = await panel.locator(".chat-bubble").count();
+      const answersAfterTurn1 = await answers.count();
 
       // Turn 2 — a SECOND assistant response must stream in (not just the user bubble),
       // and prior bubbles must be retained (history accumulates, not replaced).
       await input.fill("And what is the by-product?");
       await page.getByRole("button", { name: /Send question/i }).click();
       await expect
-        .poll(async () => panel.locator(".chat-turn.assistant .chat-bubble").count(), {
-          timeout: 4 * 60_000,
-        })
-        .toBeGreaterThanOrEqual(2);
+        .poll(async () => answers.count(), { timeout: 4 * 60_000 })
+        .toBeGreaterThan(answersAfterTurn1);
       await expect(panel.locator(".chat-bubble").count()).resolves.toBeGreaterThan(
         bubblesAfterTurn1,
       );
@@ -507,10 +515,7 @@ test.describe("host-present: chat streams answers, keeps multi-turn history", ()
 
       await enterChatMode(page);
       const panel = page.locator('section[aria-label="Chat about your notes"]');
-      const input = panel.getByRole("textbox", { name: /question/i });
-      await input.fill("What is glucose?");
-      await page.getByRole("button", { name: /Send question/i }).click();
-      await expect(panel.locator(".chat-citation")).not.toHaveCount(0, { timeout: 4 * 60_000 });
+      await askUntilCited(page, panel, "What is glucose?", panel.locator(".chat-citation"));
 
       const first = panel.locator(".chat-citation").first();
       const citedPath = await first.getAttribute("title");
@@ -574,10 +579,9 @@ test.describe("host-present: a chat over all notes folders answers from the othe
       // A summary is of one folder's scope: not offered here.
       await expect(panel.getByRole("button", { name: /Summarize/ })).toHaveCount(0);
 
-      await panel.getByRole("textbox", { name: /question/i }).fill("How often is a sourdough starter fed?");
-      await page.getByRole("button", { name: /Send question/i }).click();
       const cited = panel.locator(".chat-citation").filter({ hasText: `${homeLabel} › sourdough.md` });
-      await expect(cited).toHaveCount(1, { timeout: 4 * 60_000 });
+      await askUntilCited(page, panel, "How often is a sourdough starter fed?", cited);
+      await expect(cited).toHaveCount(1);
 
       await cited.click();
       await expect(page.locator(".cm-content")).toContainText("wild yeast", { timeout: 5_000 });
