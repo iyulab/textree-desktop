@@ -1,6 +1,6 @@
 /*
  * Runs the E2E suite end to end: clears what an earlier session left running, starts the app
- * through the E2E launcher, waits until the app page is reachable over CDP, runs the specs, and
+ * through the E2E launcher, waits until the app page is loaded, runs the specs, and
  * stops the app again — whatever happened in between.
  *
  * Doing this by hand has two ways to go wrong that the specs cannot detect: an app from an earlier
@@ -22,6 +22,7 @@ import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync,
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { chromium } from "@playwright/test";
 import { CANOPY_CLI as ASSEMBLED_CANOPY } from "./canopy-stage.mjs";
 import { checkCanopy, describeCanopy } from "./sidecar-provenance.mjs";
 import { devServerListeners, killTree, runningDevApps } from "./dev-processes.mjs";
@@ -71,13 +72,26 @@ function clearLeftovers() {
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
+/**
+ * Whether the app page is loaded: the bridge the specs drive it through is there. The address alone
+ * does not say so — a page still waiting for the dev server's first answer is already listed under it,
+ * and on a slow machine the specs then start against a page that is not there yet.
+ */
 async function appPageUp(endpoint, fragment) {
+  let browser;
+  let timer;
   try {
-    const res = await fetch(`${endpoint}/json/list`, { signal: AbortSignal.timeout(2000) });
-    const targets = await res.json();
-    return targets.some((t) => typeof t.url === "string" && t.url.includes(fragment));
+    browser = await chromium.connectOverCDP(endpoint, { timeout: 5000 });
+    const page = browser.contexts().flatMap((c) => c.pages()).find((p) => p.url().includes(fragment));
+    if (!page) return false;
+    const loaded = page.evaluate(() => Boolean(window.__textreeTest)).catch(() => false);
+    const gaveUp = new Promise((done) => (timer = setTimeout(done, 5000, false)));
+    return await Promise.race([loaded, gaveUp]);
   } catch {
     return false;
+  } finally {
+    clearTimeout(timer);
+    await browser?.close().catch(() => {});
   }
 }
 
