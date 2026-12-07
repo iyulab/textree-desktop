@@ -7,6 +7,7 @@
   import { onMac } from "./platform";
   import { paletteListState, paletteStatusText, type ContentScope } from "./palette.helpers";
   import type { Command } from "./commands";
+  import { oncePerNote } from "./ask.helpers";
   import { semanticSearch, hostStatus, prepareAiModel, type FolderHit, type SemanticHit, type HostStatus } from "./ipc";
   import { resolveSemanticAiUi } from "./semanticAiUi.helpers";
   import { getAiConsent, setAiConsent } from "./aiConsent";
@@ -198,7 +199,7 @@
       void semanticSearch([vault], term, scope, 20)
         .then((hits) => {
           if (seq === searchSeq) {
-            semanticHits = hits;
+            semanticHits = oncePerNote(hits);
             searching = false;
           }
         })

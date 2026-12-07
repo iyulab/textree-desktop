@@ -154,6 +154,23 @@ public class VaultManagerForgetTests
         Assert.NotEmpty(await mgr.SearchAsync(vault, "refund", vault, 5));
     }
 
+    // The app's lists of notes show each once; what they are given is passages.
+    [Fact]
+    public async Task A_long_note_is_found_by_each_of_its_passages()
+    {
+        var (mgr, _) = await NewManagerAsync();
+        using var _ = mgr;
+        var vault = Directory.CreateTempSubdirectory("passages-vault-").FullName;
+        File.WriteAllText(Path.Combine(vault, "log.md"), "# Lighthouse log\n\n" + string.Join("\n\n",
+            Enumerable.Range(0, 200).Select(i => $"Entry {i}: the lighthouse keeper trimmed lamp {i * 7} in a wind of {i % 40} knots.")));
+        await mgr.ReindexAsync(vault);
+
+        var hits = await mgr.SearchAsync(vault, "lighthouse keeper", vault, 5);
+
+        Assert.True(hits.Count > 1);
+        Assert.All(hits, h => Assert.Equal("log.md", h.SourcePath));
+    }
+
     [Fact]
     public async Task Forgetting_a_folder_that_was_never_indexed_is_fine()
     {

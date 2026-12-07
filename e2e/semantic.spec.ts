@@ -19,6 +19,7 @@ import {
   removeTempVault,
   readVaultFile,
   expectOpenNote,
+  rootIdOf,
   tauriInvoke,
 } from "./helpers";
 
@@ -171,6 +172,38 @@ test.describe("host-present: semantic search wired end-to-end", () => {
 
       // Editor is open (some note loaded).
       await expect(page.locator(".cm-content")).toBeVisible({ timeout: 5_000 });
+    } finally {
+      await dismissPaletteIfOpen(page);
+      removeTempVault(vault);
+    }
+  });
+
+  test("a long note found by several of its passages is listed once", async () => {
+    test.setTimeout(3 * 60_000 + 30_000);
+    const entries = Array.from(
+      { length: 200 },
+      (_, i) => `Entry ${i}: the lighthouse keeper trimmed lamp ${i * 7} in a wind of ${i % 40} knots.`,
+    );
+    const vault = createTempVault({ "log.md": `# Lighthouse log\n\n${entries.join("\n\n")}\n` });
+    try {
+      await loadVault(page, vault);
+      await expect(page.getByRole("treeitem", { name: /log/i })).toBeVisible({ timeout: 5_000 });
+      const rootId = await rootIdOf(page, vault);
+      // Until the helper finds the note more than once, the list has nothing to repeat.
+      await expect(async () => {
+        const found = await tauriInvoke<unknown>(page, "semantic_search", {
+          rootIds: [rootId], query: "lighthouse keeper", scope: null, limit: 20,
+        });
+        expect(JSON.stringify(found).split('"log.md"').length - 1).toBeGreaterThan(1);
+      }).toPass({ timeout: 3 * 60_000 });
+
+      await page.keyboard.press("Control+p");
+      await page.getByTestId("palette-input").fill("?lighthouse keeper");
+      const items = page.getByTestId("palette-item");
+      await expect(items.first()).toContainText("log.md", { timeout: 15_000 });
+      await expect(items).toHaveCount(1);
+      await page.keyboard.press("Enter");
+      await expect(page.locator(".cm-content")).toContainText("Lighthouse log", { timeout: 5_000 });
     } finally {
       await dismissPaletteIfOpen(page);
       removeTempVault(vault);

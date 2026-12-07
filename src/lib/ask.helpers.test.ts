@@ -20,6 +20,26 @@ const hit2 = (path: string, snippet: string): SemanticHit => ({ path, snippet, s
 const u = (text: string): ChatTurn => ({ role: 'user', text, citations: [] });
 const a = (text: string): ChatTurn => ({ role: 'assistant', text, citations: [] });
 
+describe('a note found by several of its passages', () => {
+  const root = (r: string) => r as NonNullable<SemanticHit['rootId']>;
+
+  it('is cited once, by its best passage', () => {
+    const cited = extractCitations([hit2('long.md', 'best'), hit2('b.md', 'b'), hit2('long.md', 'next')]);
+    expect(cited.map((c) => [c.path, c.snippet])).toEqual([['long.md', 'best'], ['b.md', 'b']]);
+  });
+
+  it('is not taken for a note of the same path in another folder', () => {
+    const hits = [{ ...hit2('a.md', '1'), rootId: root('x') }, { ...hit2('a.md', '2'), rootId: root('y') }];
+    expect(extractCitations(hits)).toHaveLength(2);
+  });
+
+  it('still gives the model every passage', () => {
+    const [, user] = buildAskPrompt('q', [hit2('long.md', 'first passage'), hit2('long.md', 'second passage')]);
+    expect(user.content).toContain('first passage');
+    expect(user.content).toContain('second passage');
+  });
+});
+
 describe('ask.helpers', () => {
   it('hasUsableContext is false for empty hits', () => {
     expect(hasUsableContext([])).toBe(false);

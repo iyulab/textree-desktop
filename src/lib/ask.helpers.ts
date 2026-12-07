@@ -78,8 +78,23 @@ export function buildAskPrompt(question: string, hits: SemanticHit[]): ChatMessa
   return buildChatMessages([], question, hits);
 }
 
+/**
+ * The hits with each note once, by its best passage (hits come best first). A search finds passages,
+ * so a long note can come back several times; a list of notes, keyed by note, must not repeat one.
+ */
+export function oncePerNote(hits: SemanticHit[]): SemanticHit[] {
+  const seen = new Set<string>();
+  return hits.filter((h) => {
+    const note = `${h.rootId ?? ''}\u0000${h.path}`;
+    if (seen.has(note)) return false;
+    seen.add(note);
+    return true;
+  });
+}
+
+/** The notes an answer rests on, each once — the model is still given every passage found. */
 export function extractCitations(hits: SemanticHit[]): Citation[] {
-  return hits.map(h => ({ rootId: h.rootId, path: h.path, snippet: h.snippet }));
+  return oncePerNote(hits).map(h => ({ rootId: h.rootId, path: h.path, snippet: h.snippet }));
 }
 
 export const DEFAULT_FILE_MAX_CHARS = 8000;
