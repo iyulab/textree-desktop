@@ -17,8 +17,8 @@ const LAST_VAULT_KEY = "textree-last-vault";
 
 /**
  * The device's list of notes folders under the launcher's isolated home. Startup falls back to it
- * when nothing was opened last, so a fresh install is simulated only once it is gone too —
- * otherwise the folder an earlier spec opened is restored instead of the default vault.
+ * when nothing was opened last, or when the last one is gone, so both specs here start without it —
+ * otherwise a folder an earlier launch or spec left in the list opens instead.
  */
 const WORKSPACE_DIR = join(E2E_PERSONAL_BASE, ".textree", "workspace");
 
@@ -60,6 +60,8 @@ test("restore failure: offers a calm recovery prompt when the last vault cannot 
     ([key, path]) => localStorage.setItem(key, path),
     [LAST_VAULT_KEY, stalePath] as [string, string],
   );
+  // With another folder in the list startup opens that one; the prompt is for when there is none.
+  rmSync(WORKSPACE_DIR, { recursive: true, force: true });
   await page.reload();
 
   // The recovery prompt must render instead of a dead-end. It must NOT silently auto-create a
