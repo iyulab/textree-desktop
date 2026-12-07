@@ -48,6 +48,22 @@ export function hasUsableContext(hits: SemanticHit[]): boolean {
   return hits.length > 0;
 }
 
+/** What the chat says when nothing was found because `folders` notes folders are still being read. */
+export function stillReadingNotice(folders: number): string {
+  const what = folders === 1 ? 'this folder' : `${folders} folders`;
+  return `Still reading ${what} — ask again in a moment.`;
+}
+
+/**
+ * Puts the question that cannot be answered yet back in the composer, so asking again is one key —
+ * unless something else is already being typed there, which stays (and the question stays above).
+ */
+export function returnQuestion(turns: ChatTurn[], draft: string): { turns: ChatTurn[]; draft: string } {
+  const last = turns.at(-1);
+  if (last?.role !== 'user' || last.kind === 'summary' || draft.trim()) return { turns, draft };
+  return { turns: turns.slice(0, -1), draft: last.text };
+}
+
 export function selectContext(hits: SemanticHit[], maxHits = MAX_HITS): SemanticHit[] {
   return hits.slice(0, maxHits);
 }

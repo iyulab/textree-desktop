@@ -589,14 +589,32 @@ pub struct SemanticHit {
 #[derive(Deserialize)]
 struct SearchResponseDto {
     results: Vec<SemanticHit>,
-    #[allow(dead_code)]
     status: String,
 }
 
-pub fn parse_search_response(body: &str) -> Option<Vec<SemanticHit>> {
+/// What one folder answered: its hits, and whether it found nothing because its notes are still
+/// being read into the index.
+#[derive(Debug, Default, PartialEq)]
+pub struct FolderAnswer {
+    pub hits: Vec<SemanticHit>,
+    pub indexing: bool,
+}
+
+/// What a semantic search found, and the folders (their ids) that found nothing because they are
+/// still being read.
+#[derive(Debug, Default, Serialize, PartialEq)]
+pub struct SemanticResults {
+    pub hits: Vec<SemanticHit>,
+    pub indexing: Vec<String>,
+}
+
+pub fn parse_search_response(body: &str) -> Option<FolderAnswer> {
     serde_json::from_str::<SearchResponseDto>(body)
         .ok()
-        .map(|r| r.results)
+        .map(|r| FolderAnswer {
+            indexing: r.status == "indexing",
+            hits: r.results,
+        })
 }
 
 /// Payload returned by the `host_status` IPC command.
@@ -932,16 +950,23 @@ pub fn ai_folders(
 }
 
 /// Each folder's hits, tagged with the folder, in one list: best score first, at most `limit`
-/// ([`crate::search::merge_ranked`] — every folder's store scores with the same embedder).
-pub fn merge_semantic(lists: Vec<(String, Vec<SemanticHit>)>, limit: usize) -> Vec<SemanticHit> {
-    let scored = lists
-        .into_iter()
-        .map(|(id, hits)| (id, hits.into_iter().map(|h| (h.score, h)).collect()))
+/// ([`crate::search::merge_ranked`] — every folder's store scores with the same embedder), with the
+/// folders still being read beside it.
+pub fn merge_semantic(answers: Vec<(String, FolderAnswer)>, limit: usize) -> SemanticResults {
+    let indexing = answers
+        .iter()
+        .filter(|(_, answer)| answer.indexing)
+        .map(|(id, _)| id.clone())
         .collect();
-    crate::search::merge_ranked(scored, limit)
+    let scored = answers
+        .into_iter()
+        .map(|(id, answer)| (id, answer.hits.into_iter().map(|h| (h.score, h)).collect()))
+        .collect();
+    let hits = crate::search::merge_ranked(scored, limit)
         .into_iter()
         .map(|(root_id, hit)| SemanticHit { root_id, ..hit })
-        .collect()
+        .collect();
+    SemanticResults { hits, indexing }
 }
 
 /// Resolves each id to its folder and whether it is used with AI.
@@ -956,14 +981,14 @@ fn named_folders(root_ids: &[String]) -> Result<Vec<(String, String, bool)>, Str
         .collect()
 }
 
-/// One folder's semantic hits from the AI helper.
+/// One folder's answer from the AI helper.
 fn search_folder(
     endpoint: &Client,
     vault: &str,
     scope: Option<String>,
     query: &str,
     limit: u32,
-) -> Result<Vec<SemanticHit>, String> {
+) -> Result<FolderAnswer, String> {
     let scope = scope_within(vault, scope)?;
     let payload = serde_json::json!({
         "vaultPath": vault,
@@ -985,7 +1010,8 @@ fn search_folder(
 
 /// Semantic search over the notes folders named (in the sidebar's order): each folder used with AI
 /// is asked at once, and the hits are put in one list, best first, at most `limit`, each naming its
-/// folder. `scope` narrows inside a single folder. One folder that cannot be searched fails the
+/// folder; folders that found nothing because they are still being read are named beside the list.
+/// `scope` narrows inside a single folder. One folder that cannot be searched fails the
 /// whole search, naming that folder.
 #[tauri::command]
 pub async fn semantic_search(
@@ -994,21 +1020,21 @@ pub async fn semantic_search(
     scope: Option<String>,
     limit: u32,
     host: State<'_, Arc<HostHandle>>,
-) -> Result<Vec<SemanticHit>, String> {
+) -> Result<SemanticResults, String> {
     if root_ids.is_empty() {
-        return Ok(Vec::new());
+        return Ok(SemanticResults::default());
     }
     let several = root_ids.len() > 1;
     let asked = ai_folders(named_folders(&root_ids)?, scope.is_some())?;
     // Read cheap mutex fields before entering the blocking closure.
     let Some(endpoint) = host.endpoint() else {
-        return Ok(Vec::new()); // host not up → empty, caller falls back / shows unavailable
+        return Ok(SemanticResults::default()); // host not up → empty, caller falls back / shows unavailable
     };
     if !matches!(host.status(), HostStatus::Ready) {
-        return Ok(Vec::new());
+        return Ok(SemanticResults::default());
     }
     tauri::async_runtime::spawn_blocking(move || {
-        let lists = std::thread::scope(|s| {
+        let answers = std::thread::scope(|s| {
             let asking: Vec<_> = asked
                 .iter()
                 .map(|(_, vault)| {
@@ -1020,19 +1046,19 @@ pub async fn semantic_search(
                 .into_iter()
                 .zip(&asked)
                 .map(|(asking, (id, vault))| {
-                    let hits = asking
+                    let answer = asking
                         .join()
                         .map_err(|_| SEARCH_FAILED.to_string())
                         .and_then(|r| r);
-                    match hits {
-                        Ok(hits) => Ok((id.clone(), hits)),
+                    match answer {
+                        Ok(answer) => Ok((id.clone(), answer)),
                         Err(e) if several && e == SEARCH_FAILED => Err(search_failed_in(vault)),
                         Err(e) => Err(e),
                     }
                 })
                 .collect::<Result<Vec<_>, String>>()
         })?;
-        Ok(merge_semantic(lists, limit as usize))
+        Ok(merge_semantic(answers, limit as usize))
     })
     .await
     .map_err(|e| e.to_string())?
@@ -1374,7 +1400,8 @@ mod tests {
     #[test]
     fn parse_search_response_maps_hits() {
         let body = r#"{"results":[{"path":"a.md","snippet":"hello","score":0.9}],"status":"ok"}"#;
-        let hits = parse_search_response(body).unwrap();
+        let FolderAnswer { hits, indexing } = parse_search_response(body).unwrap();
+        assert!(!indexing);
         assert_eq!(hits.len(), 1);
         assert_eq!(hits[0].path, "a.md");
         assert!((hits[0].score - 0.9).abs() < 1e-6);
@@ -1393,16 +1420,47 @@ mod tests {
         (id.into(), format!("/notes/{id}"), ai)
     }
 
+    fn found(hits: Vec<SemanticHit>) -> FolderAnswer {
+        FolderAnswer {
+            hits,
+            indexing: false,
+        }
+    }
+
+    #[test]
+    fn folders_still_being_read_are_named_beside_the_hits_of_the_others() {
+        let reading = parse_search_response(r#"{"results":[],"status":"indexing"}"#).unwrap();
+        let merged = merge_semantic(
+            vec![
+                ("a".into(), found(vec![hit("a1.md", 0.9)])),
+                ("b".into(), reading),
+                ("c".into(), found(vec![])),
+            ],
+            5,
+        );
+        let out = serde_json::to_value(merged).unwrap();
+        assert_eq!(out["hits"][0]["path"], "a1.md");
+        assert_eq!(out["indexing"], serde_json::json!(["b"]));
+    }
+
     #[test]
     fn semantic_hits_of_several_folders_are_one_list_by_score_each_naming_its_folder() {
         let merged = merge_semantic(
             vec![
-                ("a".into(), vec![hit("a1.md", 0.9), hit("a2.md", 0.4)]),
-                ("b".into(), vec![hit("b1.md", 0.7), hit("same.md", 0.4)]),
+                (
+                    "a".into(),
+                    found(vec![hit("a1.md", 0.9), hit("a2.md", 0.4)]),
+                ),
+                (
+                    "b".into(),
+                    found(vec![hit("b1.md", 0.7), hit("same.md", 0.4)]),
+                ),
             ],
             3,
         );
+        assert!(merged.indexing.is_empty());
         let got: Vec<(&str, &str)> = merged
+            .hits
             .iter()
             .map(|h| (h.root_id.as_str(), h.path.as_str()))
             .collect();
@@ -1465,8 +1523,8 @@ mod tests {
 
     #[test]
     fn parse_search_response_empty_on_no_results() {
-        let hits = parse_search_response(r#"{"results":[],"status":"ok"}"#).unwrap();
-        assert!(hits.is_empty());
+        let answer = parse_search_response(r#"{"results":[],"status":"ok"}"#).unwrap();
+        assert_eq!(answer, FolderAnswer::default());
     }
 
     #[test]

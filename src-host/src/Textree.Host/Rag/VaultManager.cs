@@ -22,6 +22,8 @@ public sealed class VaultManager : IDisposable
     private readonly TextreeHostOptions _options;
     private readonly Lock _gate = new();
     private readonly Dictionary<string, FolderStore> _stores = new(StringComparer.OrdinalIgnoreCase);
+    // Folders whose notes are being read into their index, with how many reindexes are at it.
+    private readonly Dictionary<string, int> _reading = new(StringComparer.OrdinalIgnoreCase);
     private bool _disposed;
 
     public VaultManager(EmbedderSlot embedder, TextreeHostOptions options)
@@ -68,12 +70,56 @@ public sealed class VaultManager : IDisposable
     }
 
     /// <summary>
+    /// Whether the folder's notes are still being read into its index — until they are, a search that
+    /// finds nothing does not mean the notes hold nothing.
+    /// </summary>
+    public bool IsReading(string vaultPath)
+    {
+        var fullPath = Path.GetFullPath(vaultPath);
+        lock (_gate)
+            return _reading.ContainsKey(fullPath);
+    }
+
+    /// <summary>
+    /// Says the folder is being read, until the returned value is disposed. <see cref="ReindexAsync"/>
+    /// says it itself; a caller that starts one in the background says it first, so there is no moment
+    /// between accepting the work and starting it when the folder looks read.
+    /// </summary>
+    public IDisposable BeginReading(string vaultPath)
+    {
+        var fullPath = Path.GetFullPath(vaultPath);
+        lock (_gate)
+            _reading[fullPath] = _reading.GetValueOrDefault(fullPath) + 1;
+        return new Reading(this, fullPath);
+    }
+
+    private void EndReading(string fullPath)
+    {
+        lock (_gate)
+        {
+            if (_reading[fullPath] == 1) _reading.Remove(fullPath);
+            else _reading[fullPath]--;
+        }
+    }
+
+    private sealed class Reading(VaultManager owner, string fullPath) : IDisposable
+    {
+        private int _ended;
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref _ended, 1) == 0) owner.EndReading(fullPath);
+        }
+    }
+
+    /// <summary>
     /// Indexes every note of the folder. Stops (OperationCanceledException) when the folder's index is
     /// dropped meanwhile (<see cref="ForgetAsync"/>); work for other folders does not stop it.
     /// </summary>
     public async Task ReindexAsync(string vaultPath, CancellationToken ct = default)
     {
         var fullPath = Path.GetFullPath(vaultPath);
+        using var reading = BeginReading(fullPath);
         var store = await OpenAsync(fullPath, rebuild: true, ct);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, store.Lifetime.Token);
         foreach (var file in Directory.EnumerateFiles(fullPath, "*.md", SearchOption.AllDirectories))
