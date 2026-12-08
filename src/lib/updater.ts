@@ -10,7 +10,7 @@ export interface UpdateInfo {
 
 /**
  * Checks for an available update. Returns null when up to date or when the updater is
- * unavailable (e.g. dev build, non-Windows). Never throws to the caller — startup must
+ * unavailable (a development build, a platform without it). Never throws to the caller — startup must
  * proceed even if the update check fails (graceful degradation).
  */
 export async function checkForUpdate(): Promise<UpdateInfo | null> {
