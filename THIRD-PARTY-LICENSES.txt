@@ -5056,6 +5056,7 @@ Same license text as dirs 7.0.0.
 ------------------------------------------------------------------------------
 dispatch2 0.3.1
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10047,6 +10048,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-app-kit 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10055,6 +10057,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-core-foundation 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10063,6 +10066,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-core-graphics 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10071,6 +10075,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-core-services 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10087,6 +10092,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-exception-helper 0.1.1
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10103,6 +10109,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-io-surface 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10111,6 +10118,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-osa-kit 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10119,6 +10127,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-quartz-core 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 
@@ -10127,6 +10136,7 @@ Same license text as block2 0.6.2.
 ------------------------------------------------------------------------------
 objc2-web-kit 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
+Used under: MIT
 Upstream: https://github.com/madsmtm/objc2
 License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
 

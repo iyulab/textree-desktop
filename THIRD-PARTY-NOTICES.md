@@ -110,7 +110,7 @@ distributed.
 | `digest` | 0.11.3 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | `dirs` | 7.0.0 | MIT OR Apache-2.0 | https://codeberg.org/dirs/dirs-rs |
 | `dirs-sys` | 0.5.0 | MIT OR Apache-2.0 | https://github.com/dirs-dev/dirs-sys-rs |
-| `dispatch2` | 0.3.1 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
+| `dispatch2` | 0.3.1 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
 | `displaydoc` | 0.2.7 | MIT OR Apache-2.0 | https://github.com/yaahc/displaydoc |
 | `document-features` | 0.2.12 | MIT OR Apache-2.0 | https://github.com/slint-ui/document-features |
 | `dom_query` | 0.28.0 | MIT | https://github.com/niklak/dom_query |
@@ -227,17 +227,17 @@ distributed.
 | `num-conv` | 0.2.2 | MIT OR Apache-2.0 | https://github.com/jhpratt/num-conv |
 | `num-traits` | 0.2.19 | MIT OR Apache-2.0 | https://github.com/rust-num/num-traits |
 | `objc2` | 0.6.5 | MIT | https://github.com/madsmtm/objc2 |
-| `objc2-app-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
-| `objc2-core-foundation` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
-| `objc2-core-graphics` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
-| `objc2-core-services` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
+| `objc2-app-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-core-foundation` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-core-graphics` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-core-services` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
 | `objc2-encode` | 4.1.0 | MIT | https://github.com/madsmtm/objc2 |
-| `objc2-exception-helper` | 0.1.1 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
+| `objc2-exception-helper` | 0.1.1 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
 | `objc2-foundation` | 0.3.2 | MIT | https://github.com/madsmtm/objc2 |
-| `objc2-io-surface` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
-| `objc2-osa-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
-| `objc2-quartz-core` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
-| `objc2-web-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
+| `objc2-io-surface` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-osa-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-quartz-core` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-web-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
 | `once_cell` | 1.21.4 | MIT OR Apache-2.0 | https://github.com/matklad/once_cell |
 | `oneshot` | 0.1.13 | MIT OR Apache-2.0 | https://github.com/faern/oneshot |
 | `open` | 5.4.5 | MIT | https://github.com/Byron/open-rs |
