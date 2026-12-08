@@ -35,7 +35,7 @@ import {
   applyPinned,
   cargoPackages,
   needsReview as unaccepted,
-  noticesTable as table,
+  noticesTable,
   noticesText,
   npmPackages,
   nugetPackages,
@@ -117,6 +117,13 @@ if (needsReview.length) {
   for (const e of needsReview) console.error(`  ${e.name} ${e.version}: ${e.license}`);
 }
 
+// Pinned texts are applied before the tables are written: a pin that names the license chosen
+// among those a package offers shows in its row as well as in the license texts.
+const pinned = applyPinned([...rust, ...npm, ...renderer, ...host], { pins: PINS, dir: PINNED_TEXTS });
+const all = pinned.packages;
+const asPinned = new Map(all.map((p) => [`${p.name}@${p.version}`, p]));
+const table = (list) => noticesTable(list.map((p) => asPinned.get(`${p.name}@${p.version}`) ?? p));
+
 const body = [
   readFileSync(PRELUDE, "utf8").trimEnd(),
   "",
@@ -184,8 +191,6 @@ function missingTexts(packages) {
   };
 }
 
-const pinned = applyPinned([...rust, ...npm, ...renderer, ...host], { pins: PINS, dir: PINNED_TEXTS });
-const all = pinned.packages;
 const licenses = noticesText(all, { title: "Third-party licenses" });
 const gaps = missingTexts(all);
 
