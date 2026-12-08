@@ -1601,6 +1601,33 @@ DEALINGS IN THE SOFTWARE.
 block2 0.6.2
 License: MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 bon 3.10.3
@@ -5030,6 +5057,9 @@ Same license text as dirs 7.0.0.
 dispatch2 0.3.1
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 displaydoc 0.2.7
@@ -10010,61 +10040,97 @@ Same license text as bitflags 2.13.2.
 objc2 0.6.5
 License: MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-app-kit 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-core-foundation 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-core-graphics 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-core-services 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-encode 4.1.0
 License: MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-exception-helper 0.1.1
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-foundation 0.3.2
 License: MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-io-surface 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-osa-kit 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-quartz-core 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 objc2-web-kit 0.3.2
 License: Zlib OR Apache-2.0 OR MIT
 Upstream: https://github.com/madsmtm/objc2
+License text from: https://raw.githubusercontent.com/madsmtm/objc2/ee9a7ada2131f5944b8750428e265c15632f2a19/LICENSE-MIT.txt
+
+Same license text as block2 0.6.2.
 
 ------------------------------------------------------------------------------
 once_cell 1.21.4

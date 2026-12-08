@@ -759,5 +759,6 @@ The 74 NuGet packages below put code into the helper (runtime or native assets).
 | `Unpdf` | 0.55.0 | MIT | https://github.com/iyulab/unpdf |
 
 The license texts these components carry are reproduced in THIRD-PARTY-LICENSES.txt, next to this
-file. For a component that publishes without one, the text is taken from its source at the same
-version and its origin is named there; the few whose source has none either are listed by name.
+file. For a component that publishes without one, the text is taken from its source repository (at
+the same version, or from the later commit that added it) and its origin is named there; the few
+whose source has none either are listed by name.
