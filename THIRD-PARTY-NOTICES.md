@@ -682,7 +682,7 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `LMSupply.Reranker` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
 | `LMSupply.Text.Core` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
 | `Markdig` | 1.6.0 | BSD-2-Clause | https://github.com/xoofx/markdig |
-| `Microsoft.AspNetCore.App.Runtime.win-x64` | 10.0.15 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.AspNetCore.App.Runtime.win-x64` | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.Data.Sqlite.Core` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Abstractions` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
@@ -693,7 +693,7 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `Microsoft.ML.OnnxRuntime.Managed` | 1.31.1 | MIT | https://github.com/microsoft/onnxruntime |
 | `Microsoft.ML.OnnxRuntimeGenAI.Managed` | 0.19.0 | MIT | https://github.com/microsoft/onnxruntime-genai/ |
 | `Microsoft.ML.Tokenizers` | 3.0.0 | MIT | https://github.com/dotnet/machinelearning |
-| `Microsoft.NETCore.App.Runtime.win-x64` | 10.0.15 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.NETCore.App.Runtime.win-x64` | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
 | `Newtonsoft.Json` | 13.0.3 | MIT | https://github.com/JamesNK/Newtonsoft.Json |
 | `NTextCat` | 0.3.65 | MIT | https://github.com/ivanakcheurov/ntextcat |
 | `OpenAI` | 2.15.0 | MIT | https://github.com/openai/openai-dotnet |
