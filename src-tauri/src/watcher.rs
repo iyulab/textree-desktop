@@ -335,6 +335,22 @@ mod tests {
         seen
     }
 
+    /// Waits until what happened before the watch started has been told. macOS can still deliver
+    /// the creation of a repository made just before, and the rescan that record asks for comes
+    /// instead of the batch it arrives in - so a change made meanwhile is never named.
+    fn settle(rx: &mpsc::Receiver<Surface>, root: &Path) {
+        for n in 0..10 {
+            let marker = root.join(format!("settle-{n}.md"));
+            std::fs::write(&marker, "marker").unwrap();
+            let named = |s: &[Surface]| changed(s, &marker, ChangeKind::Modified);
+            let seen = until(rx, |s| named(s) || s.contains(&Surface::Rescan));
+            if named(&seen) {
+                return;
+            }
+        }
+        panic!("the watch never named a change");
+    }
+
     fn changed(seen: &[Surface], path: &Path, kind: ChangeKind) -> bool {
         let path = path.display().to_string();
         seen.iter().any(|s| matches!(s, Surface::Changed(c) if c.iter().any(|c| c.path == path && c.kind == kind)))
@@ -356,7 +372,7 @@ mod tests {
             },
         )
         .unwrap();
-        std::thread::sleep(Duration::from_millis(300));
+        settle(&rx, vault.path());
 
         // Ours: recorded before writing, never reported.
         let mine = vault.path().join("mine.md");
