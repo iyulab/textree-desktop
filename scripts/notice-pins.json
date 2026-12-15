@@ -11,9 +11,27 @@
       "sha256": "58d0d21c221a085b56fc3a5bdcc62a612149413df288d98d536ccbb221f249ac"
     }
   ],
-  "Microsoft.Data.Sqlite.Core@11.0.0": [
+  "Google.GenAI@2.2.0": [
     {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
+      "source": "https://raw.githubusercontent.com/googleapis/dotnet-genai/d388e083a6a4a7a9e4bcfa69a07090e66ed8e3bb/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    }
+  ],
+  "HtmlAgilityPack@1.13.1": [
+    {
+      "source": "https://raw.githubusercontent.com/zzzprojects/html-agility-pack/248dea385ee4ebe16b6bb8e8ec63836029d4b780/LICENSE",
+      "sha256": "601b80e87b30b47c7b5389d3077fda67a37e7cb6b200405e4524217989c1fe92"
+    }
+  ],
+  "Markdig@1.6.0": [
+    {
+      "source": "https://raw.githubusercontent.com/xoofx/markdig/8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f/license.txt",
+      "sha256": "7423242b4ae72bccdf19a06cd3c20790df8519a164a08f37b31cb4a40034d827"
+    }
+  ],
+  "Microsoft.Data.Sqlite.Core@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
       "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
     }
   ],
@@ -41,9 +59,111 @@
       "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
     }
   ],
+  "Microsoft.Extensions.AI.Abstractions@11.1.0": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/extensions/ec513f282588f3913b27da41b51bca01c333b3a7/LICENSE",
+      "sha256": "47f0ad8ba753eae5de6178291cd8f38bbb42d2368b177f8e11714ad17c701275"
+    }
+  ],
+  "Microsoft.Extensions.Caching.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Caching.Memory@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Configuration.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Configuration.Binder@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Configuration@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.DependencyInjection.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.DependencyInjection@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
   "Microsoft.Extensions.DependencyModel@10.0.14": [
     {
       "source": "https://raw.githubusercontent.com/dotnet/dotnet/0427b9abbead3fa64c6655eb4290c537397131fa/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Diagnostics.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.FileProviders.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Hosting.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Logging.Abstractions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Logging@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.ObjectPool@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Options.ConfigurationExtensions@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Options@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "Microsoft.Extensions.Primitives@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
       "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
     }
   ],
@@ -51,6 +171,12 @@
     {
       "source": "https://raw.githubusercontent.com/ivanakcheurov/ntextcat/1eb333ee76690a79a2eac1ecb45ff1377b1e2735/license.MIT",
       "sha256": "7c32af9d750f53c3d00051c2a3ebd87dbc1970c9cf7b3c4587f7e3a508add425"
+    }
+  ],
+  "OpenAI@2.15.0": [
+    {
+      "source": "https://raw.githubusercontent.com/openai/openai-dotnet/df2ac26b0f466aa022d5418833cdf70d86cfd40a/LICENSE",
+      "sha256": "5b1ac9960dc46756e316a2962c77fb8cbdee8fa87c9ab1825671235fac6a1f96"
     }
   ],
   "ownedbytes@0.9.0": [
@@ -115,6 +241,30 @@
     {
       "source": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/ed046114d5a30534e13294d94d78eb73de896ad4/NOTICE.TXT",
       "sha256": "5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9"
+    }
+  ],
+  "System.ClientModel@1.17.0": [
+    {
+      "source": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/589eb9e6a05aec55b5fed98d9465e28b1e85739d/LICENSE.txt",
+      "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
+    }
+  ],
+  "System.Diagnostics.DiagnosticSource@11.0.1": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/d203efbcc95e6e682202de9bfe890a1bfd20a3f9/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "System.Memory.Data@10.0.10": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/f7d90799ce4ef09a0bb257852a57248d2a8fb8dd/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+    }
+  ],
+  "System.Numerics.Tensors@11.0.0": [
+    {
+      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
     }
   ],
   "tantivy-bitpacker@0.27.0": [
@@ -193,156 +343,6 @@
     {
       "source": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
       "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
-    }
-  ],
-  "HtmlAgilityPack@1.13.1": [
-    {
-      "source": "https://raw.githubusercontent.com/zzzprojects/html-agility-pack/248dea385ee4ebe16b6bb8e8ec63836029d4b780/LICENSE",
-      "sha256": "601b80e87b30b47c7b5389d3077fda67a37e7cb6b200405e4524217989c1fe92"
-    }
-  ],
-  "Markdig@1.6.0": [
-    {
-      "source": "https://raw.githubusercontent.com/xoofx/markdig/8b4ffd59be3c5d7e80b5c097ec384e7c583ceb0f/license.txt",
-      "sha256": "7423242b4ae72bccdf19a06cd3c20790df8519a164a08f37b31cb4a40034d827"
-    }
-  ],
-  "System.ClientModel@1.17.0": [
-    {
-      "source": "https://raw.githubusercontent.com/Azure/azure-sdk-for-net/589eb9e6a05aec55b5fed98d9465e28b1e85739d/LICENSE.txt",
-      "sha256": "9b45236978bb5cd5de992021769e1eeaa79f0116d3b02cf8ba065a1ed603d5fa"
-    }
-  ],
-  "System.Memory.Data@10.0.10": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/f7d90799ce4ef09a0bb257852a57248d2a8fb8dd/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "OpenAI@2.15.0": [
-    {
-      "source": "https://raw.githubusercontent.com/openai/openai-dotnet/df2ac26b0f466aa022d5418833cdf70d86cfd40a/LICENSE",
-      "sha256": "5b1ac9960dc46756e316a2962c77fb8cbdee8fa87c9ab1825671235fac6a1f96"
-    }
-  ],
-  "Google.GenAI@2.2.0": [
-    {
-      "source": "https://raw.githubusercontent.com/googleapis/dotnet-genai/d388e083a6a4a7a9e4bcfa69a07090e66ed8e3bb/LICENSE",
-      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
-    }
-  ],
-  "Microsoft.Extensions.AI.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/extensions/c60d72e7973a90cd4e4300d9153e97b93315e4b7/LICENSE",
-      "sha256": "47f0ad8ba753eae5de6178291cd8f38bbb42d2368b177f8e11714ad17c701275"
-    }
-  ],
-  "Microsoft.Extensions.Caching.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Caching.Memory@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Configuration@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Configuration.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Configuration.Binder@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.DependencyInjection@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.DependencyInjection.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Diagnostics.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.FileProviders.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Hosting.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Logging@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Logging.Abstractions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.ObjectPool@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Options@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Options.ConfigurationExtensions@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "Microsoft.Extensions.Primitives@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "System.Diagnostics.DiagnosticSource@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
-    }
-  ],
-  "System.Numerics.Tensors@11.0.0": [
-    {
-      "source": "https://raw.githubusercontent.com/dotnet/dotnet/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f/LICENSE.TXT",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
     }
   ]
 }

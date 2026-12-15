@@ -302,14 +302,14 @@ distributed.
 | `tao` | 0.37.3 | Apache-2.0 | https://github.com/tauri-apps/tao |
 | `tauri` | 2.12.7 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-codegen` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
-| `tauri-kit-credentials` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-diagnostics` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-dialog` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-fs` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-sidecar` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-state` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-watch` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-webview` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-credentials` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-diagnostics` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-dialog` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-fs` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-sidecar` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-state` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-watch` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-webview` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
 | `tauri-macros` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-plugin-dialog` | 2.8.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
 | `tauri-plugin-fs` | 2.7.1 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
@@ -647,33 +647,33 @@ The 89 NuGet packages below put code into the helper (runtime or native assets).
 | `Anthropic` | 13.15.0 | Apache-2.0 | https://www.github.com/anthropics/anthropic-sdk-csharp |
 | `ChildProcessGuard` | 1.5.0 | MIT | https://github.com/iyulab/ChildProcessGuard |
 | `CsvHelper` | 34.1.0 | MS-PL OR Apache-2.0 | https://github.com/JoshClose/CsvHelper |
-| `FileFlux` | 0.72.0 | MIT | https://github.com/iyulab/FileFlux |
-| `FileFlux.Core` | 0.72.0 | MIT | https://github.com/iyulab/FileFlux |
+| `FileFlux` | 0.72.1 | MIT | https://github.com/iyulab/FileFlux |
+| `FileFlux.Core` | 0.72.1 | MIT | https://github.com/iyulab/FileFlux |
 | `Flux.Abstractions` | 0.27.0 | MIT | https://github.com/iyulab/flux-abstractions |
 | `FluxCurator` | 0.21.0 | MIT | https://github.com/iyulab/FluxCurator |
 | `FluxCurator.Core` | 0.21.0 | MIT | https://github.com/iyulab/FluxCurator |
-| `FluxFeed` | 0.61.0 | MIT | https://github.com/iyulab/FluxFeed |
+| `FluxFeed` | 0.61.1 | MIT | https://github.com/iyulab/FluxFeed |
 | `FluxGuard` | 0.28.0 | MIT | https://github.com/iyulab/FluxGuard |
 | `FluxGuard.Remote` | 0.28.0 | MIT | https://github.com/iyulab/FluxGuard |
 | `FluxImprover` | 0.26.0 | MIT | https://github.com/iyulab/FluxImprover |
-| `FluxIndex.Core` | 0.110.0 | MIT | https://github.com/iyulab/FluxIndex |
-| `FluxIndex.Providers.LMSupply` | 0.110.0 | MIT | https://github.com/iyulab/FluxIndex |
-| `FluxIndex.SDK` | 0.110.0 | MIT | https://github.com/iyulab/FluxIndex |
-| `FluxIndex.Storage.SQLite` | 0.110.0 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.Core` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.Providers.LMSupply` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.SDK` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.Storage.SQLite` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
 | `Google.Apis` | 1.69.0 | Apache-2.0 | https://github.com/googleapis/google-api-dotnet-client |
 | `Google.Apis.Auth` | 1.69.0 | Apache-2.0 | https://github.com/googleapis/google-api-dotnet-client |
 | `Google.Apis.Core` | 1.69.0 | Apache-2.0 | https://github.com/googleapis/google-api-dotnet-client |
 | `Google.GenAI` | 2.2.0 | Apache-2.0 | https://github.com/googleapis/dotnet-genai |
 | `HtmlAgilityPack` | 1.13.1 | MIT | https://github.com/zzzprojects/html-agility-pack/ |
-| `IronHive.Abstractions` | 0.83.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Extensions.AI` | 0.83.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.Anthropic` | 0.83.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.GoogleAI` | 0.83.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.OpenAI` | 0.83.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.OpenAI.Compatible` | 0.83.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronProw.Core` | 0.25.0 | MIT | https://github.com/iyulab/iron-prow |
-| `IronProw.IronHive` | 0.25.0 | MIT | https://github.com/iyulab/iron-prow |
-| `IronProw.LMSupply` | 0.25.0 | MIT | https://github.com/iyulab/iron-prow |
+| `IronHive.Abstractions` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Extensions.AI` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.Anthropic` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.GoogleAI` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.OpenAI` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.OpenAI.Compatible` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronProw.Core` | 0.25.1 | MIT | https://github.com/iyulab/iron-prow |
+| `IronProw.IronHive` | 0.25.1 | MIT | https://github.com/iyulab/iron-prow |
+| `IronProw.LMSupply` | 0.25.1 | MIT | https://github.com/iyulab/iron-prow |
 | `LMSupply.Core` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `LMSupply.Embedder` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `LMSupply.Generator` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
@@ -683,29 +683,29 @@ The 89 NuGet packages below put code into the helper (runtime or native assets).
 | `LMSupply.Text.Core` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `Markdig` | 1.6.0 | BSD-2-Clause | https://github.com/xoofx/markdig |
 | `Microsoft.AspNetCore.App.Runtime.win-x64` | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Data.Sqlite.Core` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Data.Sqlite.Core` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Abstractions` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Relational` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Sqlite.Core` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.AI.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/extensions |
-| `Microsoft.Extensions.Caching.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Caching.Memory` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Configuration` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Configuration.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Configuration.Binder` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.DependencyInjection` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.AI.Abstractions` | 11.1.0 | MIT | https://github.com/dotnet/extensions |
+| `Microsoft.Extensions.Caching.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Caching.Memory` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Configuration` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Configuration.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Configuration.Binder` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.DependencyInjection` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.Extensions.DependencyModel` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Diagnostics.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.FileProviders.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Hosting.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Logging` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Logging.Abstractions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.ObjectPool` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Options` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Options.ConfigurationExtensions` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Primitives` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Diagnostics.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.FileProviders.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Hosting.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Logging` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Logging.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.ObjectPool` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Options` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Options.ConfigurationExtensions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Extensions.Primitives` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.ML.OnnxRuntime.Managed` | 1.31.1 | MIT | https://github.com/microsoft/onnxruntime |
 | `Microsoft.ML.OnnxRuntimeGenAI.Managed` | 0.19.0 | MIT | https://github.com/microsoft/onnxruntime-genai/ |
 | `Microsoft.ML.Tokenizers` | 3.0.0 | MIT | https://github.com/dotnet/machinelearning |
@@ -720,7 +720,7 @@ The 89 NuGet packages below put code into the helper (runtime or native assets).
 | `SQLitePCLRaw.provider.e_sqlite3` | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 | `System.ClientModel` | 1.17.0 | MIT | https://github.com/Azure/azure-sdk-for-net |
 | `System.CodeDom` | 7.0.0 | MIT | https://github.com/dotnet/runtime |
-| `System.Diagnostics.DiagnosticSource` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
+| `System.Diagnostics.DiagnosticSource` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `System.Management` | 7.0.2 | MIT | https://github.com/dotnet/runtime |
 | `System.Memory.Data` | 10.0.10 | MIT | https://github.com/dotnet/dotnet |
 | `System.Numerics.Tensors` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
@@ -730,9 +730,9 @@ The 89 NuGet packages below put code into the helper (runtime or native assets).
 | `Tiktoken.Core` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
 | `Tiktoken.Encodings.Abstractions` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
 | `Tiktoken.Encodings.cl100k` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
-| `Undoc` | 0.29.0 | MIT | https://github.com/iyulab/undoc |
-| `Unhwp` | 0.24.1 | MIT | https://github.com/iyulab/unhwp |
-| `Unpdf` | 0.55.1 | MIT | https://github.com/iyulab/unpdf |
+| `Undoc` | 0.31.0 | MIT | https://github.com/iyulab/undoc |
+| `Unhwp` | 0.25.0 | MIT | https://github.com/iyulab/unhwp |
+| `Unpdf` | 0.57.0 | MIT | https://github.com/iyulab/unpdf |
 
 The license texts these components carry are reproduced in THIRD-PARTY-LICENSES.txt, next to this
 file. For a component that publishes without one, the text is taken from its source at the same
