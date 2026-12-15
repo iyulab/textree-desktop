@@ -640,7 +640,7 @@ The helper that indexes notes and runs local models is a self-contained .NET pro
 runtime ships inside it, as the runtime packs listed below, whose own third-party notices are
 reproduced in THIRD-PARTY-LICENSES.txt with the rest.
 
-The 89 NuGet packages below put code into the helper (runtime or native assets).
+The 72 NuGet packages below put code into the helper (runtime or native assets).
 
 | Component | Version | License | Upstream |
 | --- | --- | --- | --- |
@@ -682,34 +682,18 @@ The 89 NuGet packages below put code into the helper (runtime or native assets).
 | `LMSupply.Reranker` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `LMSupply.Text.Core` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `Markdig` | 1.6.0 | BSD-2-Clause | https://github.com/xoofx/markdig |
-| `Microsoft.AspNetCore.App.Runtime.win-x64` | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.AspNetCore.App.Runtime.win-x64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.Data.Sqlite.Core` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Abstractions` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Relational` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Sqlite.Core` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.Extensions.AI.Abstractions` | 11.1.0 | MIT | https://github.com/dotnet/extensions |
-| `Microsoft.Extensions.Caching.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Caching.Memory` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Configuration` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Configuration.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Configuration.Binder` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.DependencyInjection` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.DependencyInjection.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.Extensions.DependencyModel` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Diagnostics.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.FileProviders.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Hosting.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Logging` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Logging.Abstractions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.ObjectPool` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Options` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Options.ConfigurationExtensions` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.Primitives` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.ML.OnnxRuntime.Managed` | 1.31.1 | MIT | https://github.com/microsoft/onnxruntime |
 | `Microsoft.ML.OnnxRuntimeGenAI.Managed` | 0.19.0 | MIT | https://github.com/microsoft/onnxruntime-genai/ |
 | `Microsoft.ML.Tokenizers` | 3.0.0 | MIT | https://github.com/dotnet/machinelearning |
-| `Microsoft.NETCore.App.Runtime.win-x64` | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.NETCore.App.Runtime.win-x64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Newtonsoft.Json` | 13.0.3 | MIT | https://github.com/JamesNK/Newtonsoft.Json |
 | `NTextCat` | 0.3.65 | MIT | https://github.com/ivanakcheurov/ntextcat |
 | `OpenAI` | 2.15.0 | MIT | https://github.com/openai/openai-dotnet |
@@ -720,7 +704,6 @@ The 89 NuGet packages below put code into the helper (runtime or native assets).
 | `SQLitePCLRaw.provider.e_sqlite3` | 3.0.5 | Apache-2.0 | https://github.com/ericsink/SQLitePCL.raw |
 | `System.ClientModel` | 1.17.0 | MIT | https://github.com/Azure/azure-sdk-for-net |
 | `System.CodeDom` | 7.0.0 | MIT | https://github.com/dotnet/runtime |
-| `System.Diagnostics.DiagnosticSource` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `System.Management` | 7.0.2 | MIT | https://github.com/dotnet/runtime |
 | `System.Memory.Data` | 10.0.10 | MIT | https://github.com/dotnet/dotnet |
 | `System.Numerics.Tensors` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
