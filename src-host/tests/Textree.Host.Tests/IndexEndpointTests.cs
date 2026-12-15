@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.Extensions.DependencyInjection;
+using Textree.Host.Contracts;
 using Textree.Host.Rag;
 using Xunit;
 
@@ -52,6 +54,43 @@ public sealed class IndexEndpointTests
 
         Assert.Equal(HttpStatusCode.BadRequest, blank.StatusCode);
         Assert.Equal(HttpStatusCode.OK, never.StatusCode);
+    }
+
+    [Fact]
+    [Trait("Category", "Integration")]
+    public async Task Search_that_finds_nothing_says_whether_the_folder_is_still_being_read()
+    {
+        var vault = Directory.CreateTempSubdirectory("search-endpoint-tests-").FullName;
+        using var factory = new ChatEndpointTests.Factory(new NoopGenerator());
+        var client = factory.CreateClient();
+        var mgr = factory.Services.GetRequiredService<VaultManager>();
+        for (var i = 0; i < 600 && !mgr.EmbedderReady; i++) await Task.Delay(100);
+        Assert.True(mgr.EmbedderReady);
+
+        async Task<SearchResponse> Search()
+        {
+            var resp = await client.PostAsJsonAsync("/search",
+                new { vaultPath = vault, scopePath = vault, query = "refunds", limit = 5 });
+            return (await resp.Content.ReadFromJsonAsync<SearchResponse>())!;
+        }
+
+        using (mgr.BeginReading(vault))
+        {
+            Assert.Equal("indexing", (await Search()).Status);
+
+            // What is read already is answered from, however much is left.
+            var note = Path.Combine(vault, "note.md");
+            File.WriteAllText(note, "refunds are paid within thirty days");
+            await mgr.MemorizeAsync(vault, note);
+            var partly = await Search();
+            Assert.NotEmpty(partly.Results);
+            Assert.Equal("ok", partly.Status);
+            Assert.True(await mgr.ForgetAsync(vault));
+        }
+
+        var read = await Search();
+        Assert.Empty(read.Results);
+        Assert.Equal("ok", read.Status);
     }
 
     private sealed class NoopGenerator : ITextGenerator

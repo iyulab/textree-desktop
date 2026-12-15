@@ -16,6 +16,7 @@ import {
   hasUsableContext,
   pruneOrphanedAssistantTurn,
   resolveGenerationGate,
+  returnQuestion,
   selectContext,
   type ChatTurn,
 } from './ask.helpers';
@@ -26,7 +27,7 @@ import { scopeRoots, type ChatScope } from './chatScope.helpers';
 
 export type { ChatScope, ChatScopeKind } from './chatScope.helpers';
 export type ChatState =
-  | 'idle' | 'searching' | 'generating' | 'done' | 'error' | 'empty' | 'preparing';
+  | 'idle' | 'searching' | 'generating' | 'done' | 'error' | 'empty' | 'reading' | 'preparing';
 
 const CONTEXT_LIMIT = 5;
 
@@ -39,6 +40,8 @@ class ChatStore {
   started = $state(false);
   /** Active download snapshot while status === 'preparing'; null otherwise. */
   modelDownload = $state<DownloadSnapshot | null>(null);
+  /** How many of the folders asked are still being read, while status === 'reading'. */
+  foldersReading = $state(0);
 
   // Monotonic guard — each new run increments it; stale stream callbacks check
   // their captured seq against the current and discard if behind (askStore pattern).
@@ -159,6 +162,7 @@ class ChatStore {
     this.status = 'searching';
     const isSummary = lastUser?.kind === 'summary';
     let ctx: SemanticHit[];
+    let reading = 0;
     try {
       if (isSummary) {
         ctx = await this.retrieveSummaryContext(vault);
@@ -166,7 +170,9 @@ class ChatStore {
         const body = await readNote(vault, this.scope.path);
         ctx = selectContext(fileToContext(this.scope.path, body));
       } else {
-        ctx = selectContext(await semanticSearch(scopeRoots(this.scope, vault), q, this.scope.path, CONTEXT_LIMIT));
+        const found = await semanticSearch(scopeRoots(this.scope, vault), q, this.scope.path, CONTEXT_LIMIT);
+        ctx = selectContext(found.hits);
+        reading = found.indexing.length;
       }
     } catch (e) {
       if (seq !== this.seq) return;
@@ -176,6 +182,15 @@ class ChatStore {
     }
     if (seq !== this.seq) return;
 
+    if (!hasUsableContext(ctx) && reading > 0) {
+      // Not "nothing there" — not read yet. The question goes back to be asked again.
+      const back = returnQuestion(this.turns, this.draft);
+      this.turns = back.turns;
+      this.draft = back.draft;
+      this.foldersReading = reading;
+      this.status = 'reading';
+      return;
+    }
     if (!hasUsableContext(ctx)) {
       this.status = 'empty';
       return;

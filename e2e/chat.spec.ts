@@ -136,11 +136,12 @@ async function enterChatMode(page: Page): Promise<void> {
 
 /**
  * A folder is indexed for the AI in the background when it opens (`reindex_vault`), so a question
- * asked at once can find nothing yet ("No related notes found"). Ask again until `cited` shows —
+ * asked at once can find nothing yet ("Still reading this folder", or "No related notes found" before
+ * the AI helper has been told of the folder). Ask again until `cited` shows —
  * the same absorption the semantic spec gives the palette.
  */
 async function askUntilCited(page: Page, panel: Locator, question: string, cited: Locator): Promise<void> {
-  const nothing = panel.getByText("No related notes found for this question.");
+  const nothing = panel.getByText(/^(No related notes found for this question\.|Still reading .+ — ask again in a moment\.)$/);
   await expect(async () => {
     await panel.getByRole("textbox", { name: /question/i }).fill(question);
     await page.getByRole("button", { name: /Send question/i }).click();
@@ -525,6 +526,56 @@ test.describe("host-present: chat streams answers, keeps multi-turn history", ()
       await expect(page.locator(".cm-content")).toBeVisible({ timeout: 5_000 });
       const stem = citedPath!.replace(/\\/g, "/").split("/").pop()!.replace(/\.md$/, "");
       await expect(page.locator(".title")).toContainText(stem, { timeout: 5_000 });
+    } finally {
+      await clearAiConsent(page);
+      removeTempVault(vault);
+    }
+  });
+});
+
+// ── HOST-PRESENT: asking while the folder is still being read ───────────────
+
+test.describe("host-present: a question asked while the folder is being read", () => {
+  test.skip(PROFILE !== "host", "Set TEXTREE_ASK_E2E=host + launch with TEXTREE_HOST_EXE.");
+
+  test.beforeAll(async () => {
+    ({ browser, page } = await connectToApp());
+  });
+
+  test.afterAll(async () => {
+    await browser?.close();
+  });
+
+  test("says it is still reading, and one Enter asks the same question again", async () => {
+    test.setTimeout(10 * 60_000);
+    await pollHostReady(page, 5 * 60_000);
+    // One long note: nothing of the folder can be found until all of it is read.
+    const passages = Array.from(
+      { length: 2_500 },
+      (_, i) => `Entry ${i}: the lighthouse keeper trimmed lamp ${i * 7} and logged a wind of ${i % 40} knots.`,
+    );
+    const vault = createTempVault({ "lighthouse/log.md": `# Lighthouse log\n\n${passages.join("\n\n")}\n` });
+    try {
+      await setGenerationConsent(page, true);
+      await loadVault(page, vault);
+      // A chat about a folder searches the index; one about a note reads the note itself.
+      await page.getByRole("treeitem", { name: /lighthouse/i }).click();
+      await enterChatMode(page);
+      const panel = page.locator('section[aria-label="Chat about your notes"]');
+      await expect(panel.locator(".chat-chip")).toContainText("lighthouse");
+
+      const question = "What did the lighthouse keeper trim?";
+      const input = panel.getByRole("textbox", { name: /question/i });
+      await input.fill(question);
+      await input.press("Enter");
+      await expect(panel.getByText("Still reading this folder — ask again in a moment.")).toBeVisible({
+        timeout: 15_000,
+      });
+      await expect(input).toHaveValue(question);
+      await expect(panel.locator(".chat-turn")).toHaveCount(0);
+
+      await askUntilCited(page, panel, question, panel.locator(".chat-citation"));
+      await expect(panel.locator(".chat-turn.user")).toHaveCount(1);
     } finally {
       await clearAiConsent(page);
       removeTempVault(vault);
