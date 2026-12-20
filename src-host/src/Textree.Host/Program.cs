@@ -247,8 +247,10 @@ app.MapPost("/reindex", (ReindexRequest req) =>
     if (!mgr.EmbedderReady)
         return Results.Json(new { status = "warming" }, statusCode: StatusCodes.Status503ServiceUnavailable);
 
+    var reading = mgr.BeginReading(req.VaultPath);
     _ = Task.Run(async () =>
     {
+        using var _ = reading;
         try { await mgr.ReindexAsync(req.VaultPath, CancellationToken.None); }
         catch (OperationCanceledException)
         {
@@ -284,6 +286,8 @@ app.MapPost("/search", async (SearchRequest req, CancellationToken ct) =>
     if (!mgr.EmbedderReady)
         return Results.Ok(new SearchResponse([], "warming"));
 
+    // Asked before the search: a reindex that ends while it runs may have added the notes it missed.
+    var reading = mgr.IsReading(req.VaultPath);
     IReadOnlyList<SearchHit> hits;
     try
     {
@@ -299,7 +303,9 @@ app.MapPost("/search", async (SearchRequest req, CancellationToken ct) =>
     var results = hits
         .Select(h => new SearchHitDto(h.SourcePath, h.Snippet, h.Score))
         .ToList();
-    return Results.Ok(new SearchResponse(results, "ok"));
+    // Nothing found in a folder still being read is "not yet", not "nothing there".
+    var unread = results.Count == 0 && (reading || mgr.IsReading(req.VaultPath));
+    return Results.Ok(new SearchResponse(results, unread ? "indexing" : "ok"));
 });
 
 app.MapPost("/chat", async (ChatRequestDto req, ITextGenerator gen, HttpContext ctx, CancellationToken ct) =>

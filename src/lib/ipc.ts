@@ -693,11 +693,17 @@ export interface SemanticHit {
   score: number;
 }
 
+/** What a semantic search found, and the folders that found nothing because they are still being read. */
+export interface SemanticResults {
+  hits: SemanticHit[];
+  indexing: RootId[];
+}
+
 export type HostStatus = "starting" | "ready" | "unavailable";
 
 /**
  * Semantic search over the notes folders given, in the sidebar's order: one list, best first, each
- * hit naming its folder. Of several folders, those kept from AI are left out; `scopePath` narrows
+ * hit naming its folder, with the folders still being read beside it. Of several folders, those kept from AI are left out; `scopePath` narrows
  * inside a single folder only.
  */
 export async function semanticSearch(
@@ -705,8 +711,8 @@ export async function semanticSearch(
   query: string,
   scopePath: string | null,
   limit = 20,
-): Promise<SemanticHit[]> {
-  return invoke<SemanticHit[]>("semantic_search", {
+): Promise<SemanticResults> {
+  return invoke<SemanticResults>("semantic_search", {
     rootIds,
     query,
     scope: scopePath,

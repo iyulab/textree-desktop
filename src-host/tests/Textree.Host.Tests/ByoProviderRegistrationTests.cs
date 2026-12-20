@@ -18,10 +18,10 @@ public class ByoProviderRegistrationTests
     }
 
     [Theory]
-    [InlineData("openai", ProviderKind.Frontier)]
-    [InlineData("anthropic", ProviderKind.Frontier)]
-    [InlineData("gemini", ProviderKind.Frontier)]
-    [InlineData("grok", ProviderKind.Frontier)]
+    [InlineData("openai", ProviderKind.Cloud)]
+    [InlineData("anthropic", ProviderKind.Cloud)]
+    [InlineData("gemini", ProviderKind.Cloud)]
+    [InlineData("grok", ProviderKind.Cloud)]
     [InlineData("gpustack", ProviderKind.Lan)]
     [InlineData("ollama", ProviderKind.Lan)]
     [InlineData("custom", ProviderKind.Lan)]

@@ -117,7 +117,7 @@ published, and keeping your versions somewhere other than this computer.
 
 ## Building from source
 
-Requirements: Windows 10/11 (WebView2), Node 22+, Rust (stable), PowerShell 7, and the .NET 10
+Requirements: Windows 10/11 (WebView2), Node 22+, Rust (stable), PowerShell 7, and the .NET 11
 SDK (for the AI helper).
 
 ```bash

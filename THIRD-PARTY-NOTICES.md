@@ -38,6 +38,53 @@ libssh2 code is present in this distribution.
 | llhttp | MIT | https://github.com/nodejs/llhttp |
 | PCRE2 | BSD-3-Clause | https://github.com/PCRE2Project/pcre2 |
 
+## Icons
+
+Some line icons are copied or adapted from [Lucide](https://lucide.dev), which itself continues
+[Feather](https://feathericons.com).
+
+Lucide (ISC License):
+
+```text
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+Feather (MIT License):
+
+```text
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Rust crates
 
 The 408 crates below are the normal-dependency closure of the binary, resolved for
@@ -340,14 +387,14 @@ distributed.
 | `tar` | 0.4.46 | MIT OR Apache-2.0 | https://github.com/composefs/tar-rs |
 | `tauri` | 2.12.7 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-codegen` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
-| `tauri-kit-credentials` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-diagnostics` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-dialog` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-fs` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-sidecar` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-state` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-watch` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-webview` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-credentials` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-diagnostics` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-dialog` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-fs` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-sidecar` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-state` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-watch` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-webview` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
 | `tauri-macros` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-plugin-dialog` | 2.8.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
 | `tauri-plugin-fs` | 2.7.1 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
@@ -683,58 +730,58 @@ The 74 NuGet packages below put code into the helper (runtime or native assets).
 
 | Component | Version | License | Upstream |
 | --- | --- | --- | --- |
-| `Anthropic` | 13.11.0 | Apache-2.0 | https://www.github.com/anthropics/anthropic-sdk-csharp |
+| `Anthropic` | 13.15.0 | Apache-2.0 | https://www.github.com/anthropics/anthropic-sdk-csharp |
 | `ChildProcessGuard` | 1.5.0 | MIT | https://github.com/iyulab/ChildProcessGuard |
 | `CsvHelper` | 34.1.0 | MS-PL OR Apache-2.0 | https://github.com/JoshClose/CsvHelper |
-| `FileFlux` | 0.71.0 | MIT | https://github.com/iyulab/FileFlux |
-| `FileFlux.Core` | 0.71.0 | MIT | https://github.com/iyulab/FileFlux |
+| `FileFlux` | 0.72.1 | MIT | https://github.com/iyulab/FileFlux |
+| `FileFlux.Core` | 0.72.1 | MIT | https://github.com/iyulab/FileFlux |
 | `Flux.Abstractions` | 0.27.0 | MIT | https://github.com/iyulab/flux-abstractions |
-| `FluxCurator` | 0.20.0 | MIT | https://github.com/iyulab/FluxCurator |
-| `FluxCurator.Core` | 0.20.0 | MIT | https://github.com/iyulab/FluxCurator |
-| `FluxFeed` | 0.59.2 | MIT | https://github.com/iyulab/FluxFeed |
-| `FluxGuard` | 0.27.0 | MIT | https://github.com/iyulab/FluxGuard |
-| `FluxGuard.Remote` | 0.27.0 | MIT | https://github.com/iyulab/FluxGuard |
-| `FluxImprover` | 0.25.0 | MIT | https://github.com/iyulab/FluxImprover |
-| `FluxIndex.Core` | 0.108.0 | MIT | https://github.com/iyulab/FluxIndex |
-| `FluxIndex.Providers.LMSupply` | 0.108.0 | MIT | https://github.com/iyulab/FluxIndex |
-| `FluxIndex.SDK` | 0.108.0 | MIT | https://github.com/iyulab/FluxIndex |
-| `FluxIndex.Storage.SQLite` | 0.108.0 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxCurator` | 0.21.0 | MIT | https://github.com/iyulab/FluxCurator |
+| `FluxCurator.Core` | 0.21.0 | MIT | https://github.com/iyulab/FluxCurator |
+| `FluxFeed` | 0.61.1 | MIT | https://github.com/iyulab/FluxFeed |
+| `FluxGuard` | 0.28.0 | MIT | https://github.com/iyulab/FluxGuard |
+| `FluxGuard.Remote` | 0.28.0 | MIT | https://github.com/iyulab/FluxGuard |
+| `FluxImprover` | 0.26.0 | MIT | https://github.com/iyulab/FluxImprover |
+| `FluxIndex.Core` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.Providers.LMSupply` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.SDK` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
+| `FluxIndex.Storage.SQLite` | 0.110.1 | MIT | https://github.com/iyulab/FluxIndex |
 | `Google.Apis` | 1.69.0 | Apache-2.0 | https://github.com/googleapis/google-api-dotnet-client |
 | `Google.Apis.Auth` | 1.69.0 | Apache-2.0 | https://github.com/googleapis/google-api-dotnet-client |
 | `Google.Apis.Core` | 1.69.0 | Apache-2.0 | https://github.com/googleapis/google-api-dotnet-client |
 | `Google.GenAI` | 2.2.0 | Apache-2.0 | https://github.com/googleapis/dotnet-genai |
 | `HtmlAgilityPack` | 1.13.1 | MIT | https://github.com/zzzprojects/html-agility-pack/ |
-| `IronHive.Abstractions` | 0.79.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Extensions.AI` | 0.79.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.Anthropic` | 0.79.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.GoogleAI` | 0.79.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.OpenAI` | 0.79.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronHive.Providers.OpenAI.Compatible` | 0.79.0 | MIT | https://github.com/iyulab/ironhive |
-| `IronProw.Core` | 0.21.0 | MIT | https://github.com/iyulab/iron-prow |
-| `IronProw.IronHive` | 0.21.0 | MIT | https://github.com/iyulab/iron-prow |
-| `IronProw.LMSupply` | 0.21.0 | MIT | https://github.com/iyulab/iron-prow |
-| `LMSupply.Core` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
-| `LMSupply.Embedder` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
-| `LMSupply.Generator` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
-| `LMSupply.Generator.Onnx` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
-| `LMSupply.Llama` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
-| `LMSupply.Reranker` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
-| `LMSupply.Text.Core` | 0.143.0 | MIT | https://github.com/iyulab/lm-supply |
+| `IronHive.Abstractions` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Extensions.AI` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.Anthropic` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.GoogleAI` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.OpenAI` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronHive.Providers.OpenAI.Compatible` | 0.85.0 | MIT | https://github.com/iyulab/ironhive |
+| `IronProw.Core` | 0.25.1 | MIT | https://github.com/iyulab/iron-prow |
+| `IronProw.IronHive` | 0.25.1 | MIT | https://github.com/iyulab/iron-prow |
+| `IronProw.LMSupply` | 0.25.1 | MIT | https://github.com/iyulab/iron-prow |
+| `LMSupply.Core` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
+| `LMSupply.Embedder` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
+| `LMSupply.Generator` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
+| `LMSupply.Generator.Onnx` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
+| `LMSupply.Llama` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
+| `LMSupply.Reranker` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
+| `LMSupply.Text.Core` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `Markdig` | 1.6.0 | BSD-2-Clause | https://github.com/xoofx/markdig |
-| `Microsoft.AspNetCore.App.Runtime.osx-arm64` | 10.0.15 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.AspNetCore.App.Runtime.win-x64` | 10.0.15 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Data.Sqlite.Core` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.AspNetCore.App.Runtime.osx-arm64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.AspNetCore.App.Runtime.win-x64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.Data.Sqlite.Core` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Abstractions` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Relational` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore.Sqlite.Core` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.Extensions.AI.Abstractions` | 10.11.0 | MIT | https://github.com/dotnet/extensions |
+| `Microsoft.Extensions.AI.Abstractions` | 11.1.0 | MIT | https://github.com/dotnet/extensions |
 | `Microsoft.Extensions.DependencyModel` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.ML.OnnxRuntime.Managed` | 1.31.1 | MIT | https://github.com/microsoft/onnxruntime |
 | `Microsoft.ML.OnnxRuntimeGenAI.Managed` | 0.19.0 | MIT | https://github.com/microsoft/onnxruntime-genai/ |
 | `Microsoft.ML.Tokenizers` | 3.0.0 | MIT | https://github.com/dotnet/machinelearning |
-| `Microsoft.NETCore.App.Runtime.osx-arm64` | 10.0.15 | MIT | https://github.com/dotnet/dotnet |
-| `Microsoft.NETCore.App.Runtime.win-x64` | 10.0.15 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.NETCore.App.Runtime.osx-arm64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
+| `Microsoft.NETCore.App.Runtime.win-x64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Newtonsoft.Json` | 13.0.3 | MIT | https://github.com/JamesNK/Newtonsoft.Json |
 | `NTextCat` | 0.3.65 | MIT | https://github.com/ivanakcheurov/ntextcat |
 | `OpenAI` | 2.15.0 | MIT | https://github.com/openai/openai-dotnet |
@@ -747,16 +794,16 @@ The 74 NuGet packages below put code into the helper (runtime or native assets).
 | `System.CodeDom` | 7.0.0 | MIT | https://github.com/dotnet/runtime |
 | `System.Management` | 7.0.2 | MIT | https://github.com/dotnet/runtime |
 | `System.Memory.Data` | 10.0.10 | MIT | https://github.com/dotnet/dotnet |
-| `System.Numerics.Tensors` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
+| `System.Numerics.Tensors` | 11.0.0 | MIT | https://github.com/dotnet/dotnet |
 | `TauriKit.Diagnostics` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
 | `TauriKit.Sidecar.Loopback` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
 | `TauriKit.Sidecar.Loopback.AspNetCore` | 0.36.0 | MIT | https://github.com/iyulab/tauri-kit |
 | `Tiktoken.Core` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
 | `Tiktoken.Encodings.Abstractions` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
 | `Tiktoken.Encodings.cl100k` | 3.1.5 | MIT | https://github.com/tryAGI/Tiktoken |
-| `Undoc` | 0.28.0 | MIT | https://github.com/iyulab/undoc |
-| `Unhwp` | 0.24.0 | MIT | https://github.com/iyulab/unhwp |
-| `Unpdf` | 0.55.0 | MIT | https://github.com/iyulab/unpdf |
+| `Undoc` | 0.31.0 | MIT | https://github.com/iyulab/undoc |
+| `Unhwp` | 0.25.0 | MIT | https://github.com/iyulab/unhwp |
+| `Unpdf` | 0.57.0 | MIT | https://github.com/iyulab/unpdf |
 
 The license texts these components carry are reproduced in THIRD-PARTY-LICENSES.txt, next to this
 file. For a component that publishes without one, the text is taken from its source repository (at

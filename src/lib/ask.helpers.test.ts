@@ -11,6 +11,8 @@ import {
   pruneOrphanedAssistantTurn,
   dropTrailingAssistantTurn,
   answerEndNotice,
+  returnQuestion,
+  stillReadingNotice,
   type ChatTurn,
 } from './ask.helpers';
 import type { SemanticHit } from './ipc';
@@ -37,6 +39,24 @@ describe('a note found by several of its passages', () => {
     const [, user] = buildAskPrompt('q', [hit2('long.md', 'first passage'), hit2('long.md', 'second passage')]);
     expect(user.content).toContain('first passage');
     expect(user.content).toContain('second passage');
+  });
+});
+
+describe('a question asked while the folder is still being read', () => {
+  it('says so, for one folder and for several', () => {
+    expect(stillReadingNotice(1)).toBe('Still reading this folder — ask again in a moment.');
+    expect(stillReadingNotice(2)).toBe('Still reading 2 folders — ask again in a moment.');
+  });
+
+  it('goes back to the composer and leaves the conversation before it as it was', () => {
+    const answered: ChatTurn = { role: 'assistant', text: 'a', citations: [] };
+    const back = returnQuestion([u('first'), answered, u('second')], '');
+    expect(back).toEqual({ turns: [u('first'), answered], draft: 'second' });
+  });
+
+  it('never replaces what is already being typed', () => {
+    const turns = [u('asked')];
+    expect(returnQuestion(turns, 'typing')).toEqual({ turns, draft: 'typing' });
   });
 });
 

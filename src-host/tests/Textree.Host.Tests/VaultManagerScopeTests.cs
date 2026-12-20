@@ -180,6 +180,35 @@ public class VaultManagerForgetTests
     }
 
     [Fact]
+    public async Task A_folder_is_being_read_until_its_last_reindex_ends()
+    {
+        var (mgr, root) = await NewManagerAsync();
+        using var _ = mgr;
+        var vault = Directory.CreateTempSubdirectory("reading-vault-").FullName;
+        File.WriteAllText(Path.Combine(vault, "note.md"), "refunds are paid within thirty days");
+
+        var accepted = mgr.BeginReading(vault);
+        await mgr.ReindexAsync(vault);
+        Assert.True(mgr.IsReading(vault)); // another one is still at it
+        Assert.False(mgr.IsReading(root));
+        accepted.Dispose();
+        accepted.Dispose();
+        Assert.False(mgr.IsReading(vault));
+    }
+
+    [Fact]
+    public async Task A_reindex_that_fails_leaves_the_folder_no_longer_being_read()
+    {
+        var (mgr, root) = await NewManagerAsync();
+        using var _ = mgr;
+        var missing = Path.Combine(root, "missing");
+
+        await Assert.ThrowsAnyAsync<IOException>(() => mgr.ReindexAsync(missing));
+
+        Assert.False(mgr.IsReading(missing));
+    }
+
+    [Fact]
     public async Task A_reindex_running_when_its_folder_is_forgotten_stops_and_leaves_nothing()
     {
         var (mgr, root) = await NewManagerAsync();
@@ -193,6 +222,7 @@ public class VaultManagerForgetTests
         await mgr.ForgetAsync(vault);
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => running);
+        Assert.False(mgr.IsReading(vault));
         Assert.Empty(Kept(root, vault)); // one call, as the app makes it
 
     }

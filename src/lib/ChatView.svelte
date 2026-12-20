@@ -11,7 +11,7 @@
   import Icon from './Icon.svelte';
   import ChatMarkdown from './ChatMarkdown.svelte';
   import { parseChatMarkdown } from './chatMarkdown.helpers';
-  import { answerEndNotice } from './ask.helpers';
+  import { answerEndNotice, stillReadingNotice } from './ask.helpers';
   import { citationKey, citationLabel, scopeTitle } from './chatScope.helpers';
 
   let {
@@ -326,6 +326,8 @@
       <p class="chat-status" role="status">Generating answer…</p>
     {:else if chatStore.status === 'empty'}
       <p class="chat-status" role="status">No related notes found for this question.</p>
+    {:else if chatStore.status === 'reading'}
+      <p class="chat-status" role="status">{stillReadingNotice(chatStore.foldersReading)}</p>
     {:else if chatStore.status === 'error'}
       <p class="chat-error" role="alert">{chatStore.errorMessage}</p>
       <button class="chat-retry" type="button" onclick={retryGeneration}>Retry</button>
