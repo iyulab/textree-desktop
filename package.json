@@ -1,6 +1,6 @@
 {
   "name": "textree",
-  "version": "0.12.0",
+  "version": "0.12.99",
   "private": true,
   "description": "A local Markdown notes app: your notes stay plain files on your own disk, versioned underneath.",
   "repository": {

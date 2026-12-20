@@ -5318,7 +5318,7 @@ dependencies = [
 
 [[package]]
 name = "textree"
-version = "0.12.0"
+version = "0.12.99"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.3",
