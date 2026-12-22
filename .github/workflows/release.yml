@@ -98,3 +98,108 @@ jobs:
             if (Test-Path $env:CODE_SIGN_LOG) { Get-Content $env:CODE_SIGN_LOG }
             throw "the installer's signature is $($sig.Status)"
           }
+
+  # The macOS app (Apple silicon), built without any signing credential: the bundle is signed ad hoc
+  # and handed on as a tar archive, since an uploaded folder loses the modes and links a bundle needs.
+  macos-build:
+    if: github.ref_type == 'tag'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    environment: production
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.app.outputs.version }}
+      pubkey: ${{ steps.app.outputs.pubkey }}
+      tauri-cli: ${{ steps.app.outputs.tauri-cli }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The signing step looks for the draft `v<version>`, so a tag that says otherwise stops here.
+      - name: Read the version, the updater's public key and the Tauri CLI's version
+        id: app
+        run: |
+          version=$(jq -r .version src-tauri/tauri.conf.json)
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "the tag is $GITHUB_REF_NAME and the app is $version" >&2; exit 1; }
+          {
+            echo "version=$version"
+            echo "pubkey=$(jq -r .plugins.updater.pubkey src-tauri/tauri.conf.json)"
+            echo "tauri-cli=@tauri-apps/cli@$(jq -r '.packages["node_modules/@tauri-apps/cli"].version' package-lock.json)"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Assemble canopy sidecar
+        run: pwsh -NoProfile -File scripts/assemble-canopy-sidecar.ps1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Assemble host sidecar
+        run: pwsh -NoProfile -File scripts/assemble-host-sidecar.ps1
+
+      - name: Verify bundled sidecar publishes
+        run: cargo test --manifest-path src-tauri/Cargo.toml -- --ignored run_publish_via_assembled_sidecar
+
+      - name: Verify bundled host present
+        run: cargo test --manifest-path src-tauri/Cargo.toml -- --ignored run_host_present_via_assembled_sidecar
+
+      - name: Build the app
+        env:
+          TEXTREE_TELEMETRY_CONNECTION: ${{ secrets.TEXTREE_TELEMETRY_CONNECTION }}
+        run: npx tauri build --target aarch64-apple-darwin
+
+      # What each helper may do under the hardened runtime goes along, by the executable's name; the
+      # app itself needs nothing beyond the default.
+      - name: Stage for signing
+        run: |
+          mkdir -p macos-input/entitlements/nested
+          tar -cf macos-input/Textree.app.tar -C src-tauri/target/aarch64-apple-darwin/release/bundle/macos Textree.app
+          cp src-tauri/macos/*.entitlements macos-input/entitlements/nested/
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-bundle
+          path: macos-input
+          if-no-files-found: error
+          retention-days: 1
+
+  # Signed and notarized on the signing Mac, which attaches the disk image and the update archive to
+  # the draft the Windows job made.
+  macos-sign:
+    needs: [release, macos-build]
+    uses: iyulab/tauri-release/.github/workflows/macos-signed.yml@caa62f5894db31b4793b6ed1b78e234e8ab2c5fd
+    permissions: {}
+    secrets:
+      RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+    with:
+      version: ${{ needs.macos-build.outputs.version }}
+
+  # Adds macOS to the draft's latest.json, which installed apps read for updates.
+  macos-updater:
+    needs: [macos-build, macos-sign]
+    uses: iyulab/tauri-release/.github/workflows/macos-updater.yml@caa62f5894db31b4793b6ed1b78e234e8ab2c5fd
+    permissions:
+      contents: write
+    secrets:
+      updater-key: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      updater-key-password: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+    with:
+      version: ${{ needs.macos-build.outputs.version }}
+      updater-pubkey: ${{ needs.macos-build.outputs.pubkey }}
+      updater-environment: production
+      tauri-cli: ${{ needs.macos-build.outputs.tauri-cli }}

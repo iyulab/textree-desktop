@@ -51,7 +51,7 @@
     "katex": "0.18.9"
   },
   "devDependencies": {
-    "@iyulab/tauri-kit-dev": "^0.14.0",
+    "@iyulab/tauri-kit-dev": "^0.15.0",
     "@playwright/test": "^1.60.0",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.4.1",

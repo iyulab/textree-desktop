@@ -7,7 +7,7 @@
  *   node scripts/generate-third-party-notices.mjs
  *
  * Everything that ends up inside the installed application feeds it:
- *   - Rust: the normal-dependency closure of the binary, resolved for the release target. Build-
+ *   - Rust: the normal-dependency closure of the binary, resolved for each release target. Build-
  *     and dev-dependencies are excluded; they run during the build and are not distributed.
  *   - npm: the production-dependency closure, whose code is bundled into the web assets.
  *   - The publishing renderer, a bundled helper: the Node.js runtime it runs on and the npm
@@ -35,7 +35,7 @@ import {
   applyPinned,
   cargoPackages,
   needsReview as unaccepted,
-  noticesTable as table,
+  noticesTable,
   noticesText,
   npmPackages,
   nugetPackages,
@@ -46,7 +46,11 @@ import { CANOPY_STAGE } from "./canopy-stage.mjs";
 import { checkCanopy, describeCanopy } from "./sidecar-provenance.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TARGET = "x86_64-pc-windows-msvc";
+// One file covers every platform the app is released for: the same notices go into each bundle.
+const PLATFORMS = [
+  { target: "x86_64-pc-windows-msvc", rid: "win-x64" },
+  { target: "aarch64-apple-darwin", rid: "osx-arm64" },
+];
 const OUTPUT = join(ROOT, "THIRD-PARTY-NOTICES.md");
 const LICENSES_OUTPUT = join(ROOT, "THIRD-PARTY-LICENSES.txt");
 const MISSING_TEXTS = join(ROOT, "scripts", "notices-missing-texts.json");
@@ -58,9 +62,14 @@ const PINNED_TEXTS = join(ROOT, "scripts", "notice-texts");
 const PRELUDE = join(ROOT, "scripts", "third-party-notices-prelude.md");
 const RENDERER_LOCK = join(ROOT, "canopy-sidecar", "package-lock.json");
 const RENDERER_ASSEMBLY = join(ROOT, "scripts", "assemble-canopy-sidecar.ps1");
-// The helper ships self-contained for this runtime, so its .NET runtime packs are part of what ships.
+// The helper ships self-contained, so the .NET runtime packs of each platform are part of what ships.
 const HOST_PROJECT = join(ROOT, "src-host", "src", "Textree.Host", "Textree.Host.csproj");
-const HOST_PUBLISH = { RuntimeIdentifier: "win-x64", SelfContained: true };
+
+/** The packages of every platform, each once, in the order the single lists have. */
+function union(lists) {
+  const all = new Map(lists.flat().map((p) => [`${p.name}@${p.version}`, p]));
+  return [...all.values()].sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
+}
 
 /**
  * License expressions that are compatible with this application's GPL-3.0-only license: the
@@ -80,7 +89,7 @@ function rendererNodeVersion() {
   return m[1];
 }
 
-const rust = cargoPackages({ cwd: join(ROOT, "src-tauri"), target: TARGET });
+const rust = union(PLATFORMS.map(({ target }) => cargoPackages({ cwd: join(ROOT, "src-tauri"), target })));
 const npm = npmPackages({ lock: join(ROOT, "package-lock.json"), installedAt: ROOT });
 // The renderer's closure comes from its committed lock file; its license texts from the assembled
 // renderer, which therefore has to be the pinned release — an older stage would hand over another
@@ -96,7 +105,11 @@ const renderer = npmPackages({ lock: RENDERER_LOCK, installedAt: CANOPY_STAGE })
 const node = rendererNodeVersion();
 // Restores the helper as it is published before reading its graph, so the notices name the versions
 // the pins say, runtime packs included.
-const host = nugetPackages({ project: HOST_PROJECT, properties: HOST_PUBLISH });
+const host = union(
+  PLATFORMS.map(({ rid }) =>
+    nugetPackages({ project: HOST_PROJECT, properties: { RuntimeIdentifier: rid, SelfContained: true } }),
+  ),
+);
 
 const needsReview = unaccepted([...rust, ...npm, ...renderer, ...host], COMPATIBLE);
 if (needsReview.length) {
@@ -104,13 +117,20 @@ if (needsReview.length) {
   for (const e of needsReview) console.error(`  ${e.name} ${e.version}: ${e.license}`);
 }
 
+// Pinned texts are applied before the tables are written: a pin that names the license chosen
+// among those a package offers shows in its row as well as in the license texts.
+const pinned = applyPinned([...rust, ...npm, ...renderer, ...host], { pins: PINS, dir: PINNED_TEXTS });
+const all = pinned.packages;
+const asPinned = new Map(all.map((p) => [`${p.name}@${p.version}`, p]));
+const table = (list) => noticesTable(list.map((p) => asPinned.get(`${p.name}@${p.version}`) ?? p));
+
 const body = [
   readFileSync(PRELUDE, "utf8").trimEnd(),
   "",
   "## Rust crates",
   "",
   `The ${rust.length} crates below are the normal-dependency closure of the binary, resolved for`,
-  "`" + TARGET + "`. Build-time and test-only dependencies are excluded because their code is not",
+  PLATFORMS.map((p) => "`" + p.target + "`").join(" and ") + ". Build-time and test-only dependencies are excluded because their code is not",
   "distributed.",
   "",
   table(rust),
@@ -146,8 +166,9 @@ const body = [
   table(host),
   "",
   "The license texts these components carry are reproduced in THIRD-PARTY-LICENSES.txt, next to this",
-  "file. For a component that publishes without one, the text is taken from its source at the same",
-  "version and its origin is named there; the few whose source has none either are listed by name.",
+  "file. For a component that publishes without one, the text is taken from its source repository (at",
+  "the same version, or from the later commit that added it) and its origin is named there; the few",
+  "whose source has none either are listed by name.",
   "",
 ].join("\n");
 
@@ -170,8 +191,6 @@ function missingTexts(packages) {
   };
 }
 
-const pinned = applyPinned([...rust, ...npm, ...renderer, ...host], { pins: PINS, dir: PINNED_TEXTS });
-const all = pinned.packages;
 const licenses = noticesText(all, { title: "Third-party licenses" });
 const gaps = missingTexts(all);
 

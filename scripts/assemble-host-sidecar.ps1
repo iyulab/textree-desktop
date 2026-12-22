@@ -29,6 +29,7 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 $exe = if ($Rid.StartsWith("win-")) { "textree-host.exe" } else { "textree-host" }
 Copy-Item (Join-Path $publish $exe) (Join-Path $stage $exe)
+if ($IsMacOS -and $Rid.StartsWith("osx-")) { & (Join-Path $PSScriptRoot "sign-macos-sidecar.ps1") (Join-Path $stage $exe) }
 # Record which source this build came from, so `host:smoke --exe` can tell a stale build apart.
 & node (Join-Path $PSScriptRoot "sidecar-provenance.mjs") stamp host
 if ($LASTEXITCODE -ne 0) { throw "recording the sidecar's source failed ($LASTEXITCODE)" }

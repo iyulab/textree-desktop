@@ -117,7 +117,7 @@ pub fn run() {
             // Log startup here (after plugin init) so the logger is already wired.
             log::info!("textree starting (v{})", env!("CARGO_PKG_VERSION"));
             main_window::create(app)?;
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             app.handle()
                 .plugin(tauri_plugin_updater::Builder::new().build())?;
             // Spawn the local AI host when TEXTREE_HOST_EXE is set (development and test builds

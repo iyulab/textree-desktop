@@ -83,6 +83,8 @@ if (-not (Test-Path $nodeExe)) {
   Copy-Item (Join-Path $extract $inArchive) $nodeExe -Force
 }
 
+if ($IsMacOS) { & (Join-Path $PSScriptRoot 'sign-macos-sidecar.ps1') $nodeExe }
+
 # 5. Record which renderer this payload is (sidecar-provenance.mjs; the E2E run reports it).
 $stampArgs = @('stamp', 'canopy')
 if ($checkout) { $stampArgs += $checkout }

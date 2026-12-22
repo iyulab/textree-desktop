@@ -87,8 +87,8 @@ SOFTWARE.
 
 ## Rust crates
 
-The 369 crates below are the normal-dependency closure of the binary, resolved for
-`x86_64-pc-windows-msvc`. Build-time and test-only dependencies are excluded because their code is not
+The 408 crates below are the normal-dependency closure of the binary, resolved for
+`x86_64-pc-windows-msvc` and `aarch64-apple-darwin`. Build-time and test-only dependencies are excluded because their code is not
 distributed.
 
 | Component | Version | License | Upstream |
@@ -98,15 +98,18 @@ distributed.
 | `alloc-no-stdlib` | 3.0.0 | BSD-3-Clause | https://github.com/dropbox/rust-alloc-no-stdlib |
 | `alloc-stdlib` | 0.3.0 | BSD-3-Clause | https://github.com/dropbox/rust-alloc-no-stdlib |
 | `anyhow` | 1.0.105 | MIT OR Apache-2.0 | https://github.com/dtolnay/anyhow |
+| `apple-native-keyring-store` | 1.0.3 | MIT OR Apache-2.0 | https://github.com/open-source-cooperative/apple-native-keyring-store.git |
 | `arc-swap` | 1.9.5 | MIT OR Apache-2.0 | https://github.com/vorner/arc-swap |
 | `async-trait` | 0.1.92 | MIT OR Apache-2.0 | https://github.com/dtolnay/async-trait |
 | `atomic-waker` | 1.1.2 | Apache-2.0 OR MIT | https://github.com/smol-rs/atomic-waker |
+| `base64` | 0.21.7 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | `base64` | 0.23.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | `bit-set` | 0.8.0 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-set |
 | `bit-vec` | 0.8.0 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-vec |
 | `bitflags` | 2.13.2 | MIT OR Apache-2.0 | https://github.com/bitflags/bitflags |
 | `bitpacking` | 0.9.3 | MIT | https://github.com/quickwit-oss/bitpacking |
 | `block-buffer` | 0.12.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
+| `block2` | 0.6.2 | MIT | https://github.com/madsmtm/objc2 |
 | `bon` | 3.10.3 | MIT OR Apache-2.0 | https://github.com/elastio/bon |
 | `bon-macros` | 3.10.3 | MIT OR Apache-2.0 | https://github.com/elastio/bon |
 | `brotli` | 9.1.3 | BSD-3-Clause AND MIT | https://github.com/dropbox/rust-brotli |
@@ -127,6 +130,11 @@ distributed.
 | `constant_time_eq` | 0.6.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 | https://codeberg.org/cesarb/constant_time_eq |
 | `cookie` | 0.18.3 | MIT OR Apache-2.0 | https://github.com/SergioBenitez/cookie-rs |
 | `cookie_store` | 0.22.1 | MIT OR Apache-2.0 | https://github.com/pfernie/cookie_store |
+| `core-foundation` | 0.10.1 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs |
+| `core-foundation` | 0.9.4 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs |
+| `core-foundation-sys` | 0.8.7 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs |
+| `core-graphics` | 0.25.0 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs |
+| `core-graphics-types` | 0.2.0 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs |
 | `cpufeatures` | 0.3.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
 | `crc32fast` | 1.5.6 | MIT OR Apache-2.0 | https://github.com/srijs/rust-crc32fast |
 | `crossbeam-channel` | 0.5.17 | MIT OR Apache-2.0 | https://github.com/crossbeam-rs/crossbeam |
@@ -149,6 +157,7 @@ distributed.
 | `digest` | 0.11.3 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | `dirs` | 7.0.0 | MIT OR Apache-2.0 | https://codeberg.org/dirs/dirs-rs |
 | `dirs-sys` | 0.5.0 | MIT OR Apache-2.0 | https://github.com/dirs-dev/dirs-sys-rs |
+| `dispatch2` | 0.3.1 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
 | `displaydoc` | 0.2.7 | MIT OR Apache-2.0 | https://github.com/yaahc/displaydoc |
 | `document-features` | 0.2.12 | MIT OR Apache-2.0 | https://github.com/slint-ui/document-features |
 | `dom_query` | 0.28.0 | MIT | https://github.com/niklak/dom_query |
@@ -159,15 +168,21 @@ distributed.
 | `dunce` | 1.0.5 | CC0-1.0 OR MIT-0 OR Apache-2.0 | https://gitlab.com/kornelski/dunce |
 | `dyn-clone` | 1.0.20 | MIT OR Apache-2.0 | https://github.com/dtolnay/dyn-clone |
 | `either` | 1.19.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/either |
+| `embed_plist` | 1.2.2 | MIT OR Apache-2.0 | https://github.com/nvzqz/embed-plist-rs |
 | `equivalent` | 1.0.3 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/equivalent |
 | `erased-serde` | 0.4.11 | MIT OR Apache-2.0 | https://github.com/dtolnay/erased-serde |
+| `errno` | 0.3.15 | MIT OR Apache-2.0 | https://github.com/lambda-fairy/rust-errno |
 | `fastdivide` | 0.4.2 | zlib-acknowledgement OR MIT | https://github.com/fulmicoton/fastdivide |
 | `fastrand` | 2.5.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/fastrand |
 | `fdeflate` | 0.3.7 | MIT OR Apache-2.0 | https://github.com/image-rs/fdeflate |
 | `fern` | 0.7.1 | MIT | https://github.com/daboross/fern |
+| `filetime` | 0.2.30 | MIT/Apache-2.0 | https://github.com/alexcrichton/filetime |
 | `flate2` | 1.1.11 | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs |
 | `fnv` | 1.0.7 | Apache-2.0 / MIT | https://github.com/servo/rust-fnv |
 | `foldhash` | 0.2.0 | Zlib | https://github.com/orlp/foldhash |
+| `foreign-types` | 0.5.0 | MIT/Apache-2.0 | https://github.com/sfackler/foreign-types |
+| `foreign-types-macros` | 0.2.4 | MIT/Apache-2.0 | https://github.com/sfackler/foreign-types |
+| `foreign-types-shared` | 0.3.1 | MIT/Apache-2.0 | https://github.com/sfackler/foreign-types |
 | `form_urlencoded` | 1.2.3 | MIT OR Apache-2.0 | https://github.com/servo/rust-url |
 | `frostem` | 1.20260821.8 | BSD-3-Clause | https://github.com/Xuanwo/frostem |
 | `fs4` | 0.13.1 | MIT OR Apache-2.0 | https://github.com/al8n/fs4-rs |
@@ -197,6 +212,7 @@ distributed.
 | `hyper` | 1.13.0 | MIT | https://github.com/hyperium/hyper |
 | `hyper-rustls` | 0.27.10 | Apache-2.0 OR ISC OR MIT | https://github.com/rustls/hyper-rustls |
 | `hyper-util` | 0.1.21 | MIT | https://github.com/hyperium/hyper-util |
+| `iana-time-zone` | 0.1.65 | MIT OR Apache-2.0 | https://github.com/strawlab/iana-time-zone |
 | `ico` | 0.6.0 | MIT | https://github.com/mdsteele/rust-ico |
 | `icu_collections` | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `icu_locale_core` | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
@@ -250,16 +266,31 @@ distributed.
 | `muda` | 0.20.0 | Apache-2.0 OR MIT | https://github.com/tauri-apps/muda |
 | `murmurhash32` | 0.4.0 | MIT | https://github.com/quickwit-inc/murmurhash32 |
 | `new_debug_unreachable` | 1.0.6 | MIT | https://github.com/mbrubeck/rust-debug-unreachable |
+| `nix` | 0.32.0 | MIT | https://github.com/nix-rust/nix |
 | `nom` | 7.1.3 | MIT | https://github.com/Geal/nom |
 | `notify` | 9.0.0 | CC0-1.0 | https://github.com/notify-rs/notify.git |
 | `notify-types` | 2.3.1 | MIT OR Apache-2.0 | https://github.com/notify-rs/notify.git |
+| `num_threads` | 0.1.8 | MIT OR Apache-2.0 | https://github.com/jhpratt/num_threads |
 | `num-conv` | 0.2.2 | MIT OR Apache-2.0 | https://github.com/jhpratt/num-conv |
 | `num-traits` | 0.2.19 | MIT OR Apache-2.0 | https://github.com/rust-num/num-traits |
+| `objc2` | 0.6.5 | MIT | https://github.com/madsmtm/objc2 |
+| `objc2-app-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-core-foundation` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-core-graphics` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-core-services` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-encode` | 4.1.0 | MIT | https://github.com/madsmtm/objc2 |
+| `objc2-exception-helper` | 0.1.1 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-foundation` | 0.3.2 | MIT | https://github.com/madsmtm/objc2 |
+| `objc2-io-surface` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-osa-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-quartz-core` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
+| `objc2-web-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT (used under MIT) | https://github.com/madsmtm/objc2 |
 | `once_cell` | 1.21.4 | MIT OR Apache-2.0 | https://github.com/matklad/once_cell |
 | `oneshot` | 0.1.13 | MIT OR Apache-2.0 | https://github.com/faern/oneshot |
 | `open` | 5.4.5 | MIT | https://github.com/Byron/open-rs |
 | `option-ext` | 0.2.0 | MPL-2.0 | https://github.com/soc/option-ext.git |
 | `ordered-float` | 5.5.1 | MIT | https://github.com/reem/rust-ordered-float |
+| `osakit` | 0.3.1 | MIT OR Apache-2.0 | https://github.com/mdevils/rust-osakit |
 | `ownedbytes` | 0.9.0 | MIT | https://github.com/quickwit-oss/tantivy |
 | `parking_lot` | 0.12.5 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | `parking_lot_core` | 0.9.12 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
@@ -294,6 +325,7 @@ distributed.
 | `rfd` | 0.17.2 | MIT | https://github.com/PolyMeilex/rfd |
 | `ring` | 0.17.14 | Apache-2.0 AND ISC | https://github.com/briansmith/ring |
 | `rustc-hash` | 2.1.3 | Apache-2.0 OR MIT | https://github.com/rust-lang/rustc-hash |
+| `rustix` | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | https://github.com/bytecodealliance/rustix |
 | `rustls` | 0.23.46 | Apache-2.0 OR ISC OR MIT | https://github.com/rustls/rustls |
 | `rustls-pki-types` | 1.16.0 | MIT OR Apache-2.0 | https://github.com/rustls/pki-types |
 | `rustls-platform-verifier` | 0.7.1 | MIT OR Apache-2.0 | https://github.com/rustls/rustls-platform-verifier |
@@ -305,6 +337,8 @@ distributed.
 | `schemars` | 1.2.3 | MIT | https://github.com/GREsau/schemars |
 | `schemars_derive` | 0.8.22 | MIT | https://github.com/GREsau/schemars |
 | `scopeguard` | 1.2.0 | MIT OR Apache-2.0 | https://github.com/bluss/scopeguard |
+| `security-framework` | 3.7.0 | MIT OR Apache-2.0 | https://github.com/kornelski/rust-security-framework |
+| `security-framework-sys` | 2.17.0 | MIT OR Apache-2.0 | https://github.com/kornelski/rust-security-framework |
 | `selectors` | 0.38.0 | MPL-2.0 | https://github.com/servo/stylo |
 | `semver` | 1.0.28 | MIT OR Apache-2.0 | https://github.com/dtolnay/semver |
 | `serde` | 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde |
@@ -333,10 +367,13 @@ distributed.
 | `string_cache` | 0.9.0 | MIT OR Apache-2.0 | https://github.com/servo/string-cache |
 | `strsim` | 0.11.1 | MIT | https://github.com/rapidfuzz/strsim-rs |
 | `subtle` | 2.6.1 | BSD-3-Clause | https://github.com/dalek-cryptography/subtle |
+| `swift-rs` | 1.0.9 | MIT OR Apache-2.0 | https://github.com/Brendonovich/swift-rs |
 | `syn` | 2.0.119 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn |
 | `syn` | 3.0.10 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn |
 | `sync_wrapper` | 1.0.2 | Apache-2.0 | https://github.com/Actyx/sync_wrapper |
 | `synstructure` | 0.14.0 | MIT | https://github.com/mystor/synstructure |
+| `system-configuration` | 0.7.0 | MIT OR Apache-2.0 | https://github.com/mullvad/system-configuration-rs |
+| `system-configuration-sys` | 0.6.0 | MIT OR Apache-2.0 | https://github.com/mullvad/system-configuration-rs |
 | `tantivy` | 0.27.0 | MIT | https://github.com/quickwit-oss/tantivy |
 | `tantivy-bitpacker` | 0.27.0 | MIT | https://github.com/quickwit-oss/tantivy |
 | `tantivy-columnar` | 0.27.0 | MIT | https://github.com/quickwit-oss/tantivy |
@@ -347,6 +384,7 @@ distributed.
 | `tantivy-stacker` | 0.27.0 | MIT | https://github.com/quickwit-oss/tantivy |
 | `tantivy-tokenizer-api` | 0.7.0 | MIT | https://github.com/quickwit-oss/tantivy |
 | `tao` | 0.37.3 | Apache-2.0 | https://github.com/tauri-apps/tao |
+| `tar` | 0.4.46 | MIT OR Apache-2.0 | https://github.com/composefs/tar-rs |
 | `tauri` | 2.12.7 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-codegen` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-kit-credentials` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
@@ -444,6 +482,7 @@ distributed.
 | `winreg` | 0.56.0 | MIT | https://github.com/gentoo90/winreg-rs |
 | `writeable` | 0.6.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `wry` | 0.57.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/wry |
+| `xattr` | 1.7.0 | MIT OR Apache-2.0 | https://github.com/Stebalien/xattr |
 | `xxhash-rust` | 0.8.21 | BSL-1.0 | https://github.com/DoumanAsh/xxhash-rust |
 | `yoke` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `yoke-derive` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
@@ -681,7 +720,7 @@ The helper that indexes notes and runs local models is a self-contained .NET pro
 runtime ships inside it, as the runtime packs listed below, whose own third-party notices are
 reproduced in THIRD-PARTY-LICENSES.txt with the rest.
 
-The 72 NuGet packages below put code into the helper (runtime or native assets).
+The 74 NuGet packages below put code into the helper (runtime or native assets).
 
 | Component | Version | License | Upstream |
 | --- | --- | --- | --- |
@@ -723,6 +762,7 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `LMSupply.Reranker` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `LMSupply.Text.Core` | 0.144.0 | MIT | https://github.com/iyulab/lm-supply |
 | `Markdig` | 1.6.0 | BSD-2-Clause | https://github.com/xoofx/markdig |
+| `Microsoft.AspNetCore.App.Runtime.osx-arm64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.AspNetCore.App.Runtime.win-x64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.Data.Sqlite.Core` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.EntityFrameworkCore` | 10.0.14 | MIT | https://github.com/dotnet/dotnet |
@@ -734,6 +774,7 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `Microsoft.ML.OnnxRuntime.Managed` | 1.31.1 | MIT | https://github.com/microsoft/onnxruntime |
 | `Microsoft.ML.OnnxRuntimeGenAI.Managed` | 0.19.0 | MIT | https://github.com/microsoft/onnxruntime-genai/ |
 | `Microsoft.ML.Tokenizers` | 3.0.0 | MIT | https://github.com/dotnet/machinelearning |
+| `Microsoft.NETCore.App.Runtime.osx-arm64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Microsoft.NETCore.App.Runtime.win-x64` | 11.0.1 | MIT | https://github.com/dotnet/dotnet |
 | `Newtonsoft.Json` | 13.0.3 | MIT | https://github.com/JamesNK/Newtonsoft.Json |
 | `NTextCat` | 0.3.65 | MIT | https://github.com/ivanakcheurov/ntextcat |
@@ -759,5 +800,6 @@ The 72 NuGet packages below put code into the helper (runtime or native assets).
 | `Unpdf` | 0.57.0 | MIT | https://github.com/iyulab/unpdf |
 
 The license texts these components carry are reproduced in THIRD-PARTY-LICENSES.txt, next to this
-file. For a component that publishes without one, the text is taken from its source at the same
-version and its origin is named there; the few whose source has none either are listed by name.
+file. For a component that publishes without one, the text is taken from its source repository (at
+the same version, or from the later commit that added it) and its origin is named there; the few
+whose source has none either are listed by name.
