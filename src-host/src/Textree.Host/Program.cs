@@ -154,7 +154,7 @@ app.MapGet("/health", (ITextGenerator gen, ModelStatus modelStatus) =>
         s.Phase is ModelPhase.Downloading or ModelPhase.Loading
             ? new
             {
-                phase = s.Phase == ModelPhase.Loading ? "loading" : "downloading",
+                phase = s.Phase == ModelPhase.Loading || s.Finishing ? "loading" : "downloading",
                 overallPercent = s.OverallPercent,
                 bytesDownloaded = s.BytesDownloaded,
                 totalBytes = s.TotalBytes,

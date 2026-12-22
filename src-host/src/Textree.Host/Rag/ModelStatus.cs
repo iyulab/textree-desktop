@@ -8,6 +8,9 @@ public record ModelSnapshot(
     ModelPhase Phase, double OverallPercent, long BytesDownloaded,
     long TotalBytes, int FileIndex, int FileCount, string? Error)
 {
+    /// <summary>The model itself has arrived and only what it runs on is still being fetched.</summary>
+    public bool Finishing { get; init; }
+
     public static readonly ModelSnapshot Idle =
         new(ModelPhase.Idle, 0, 0, 0, 0, 0, null);
 }
@@ -39,6 +42,16 @@ public sealed class ModelStatus
     private static void Report(ref ModelSnapshot slot, DownloadProgress p)
     {
         var (done, total) = WholeDownloadBytes(p);
+        // One preparation can be several downloads in a row (the model, then its runtime). Once one has
+        // finished, a later one that is smaller or of unknown size is the end of the same preparation:
+        // the finished one stays, so the bar does not start over. A larger one is shown as its own.
+        var cur = Volatile.Read(ref slot);
+        if (cur.Phase == ModelPhase.Downloading && cur.OverallPercent >= 100
+            && p.OverallPercentComplete < 100 && total < cur.TotalBytes)
+        {
+            Volatile.Write(ref slot, cur with { Finishing = true });
+            return;
+        }
         Volatile.Write(ref slot, new ModelSnapshot(
             ModelPhase.Downloading, p.OverallPercentComplete, done,
             total, p.CurrentFileIndex, p.TotalFileCount, null));

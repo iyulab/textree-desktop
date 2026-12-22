@@ -72,6 +72,50 @@ public class ModelStatusTests
         Assert.Equal(progress.OverallPercentComplete, status.Generator.OverallPercent);
     }
 
+    private static DownloadProgress Bytes(long done, long total) =>
+        new() { FileName = "f", BytesDownloaded = done, TotalBytes = total };
+
+    [Theory]
+    [InlineData(10, 114)] // the runtime, smaller than the model
+    [InlineData(0, 0)]    // size not known yet
+    public void A_smaller_download_after_a_finished_one_does_not_start_the_bar_over(long done, long total)
+    {
+        var status = new ModelStatus();
+        status.GeneratorProgress.Report(Bytes(4_930, 4_930));
+        Assert.False(status.Generator.Finishing);
+
+        status.GeneratorProgress.Report(Bytes(done, total));
+
+        Assert.True(status.Generator.Finishing);
+        Assert.Equal(100, status.Generator.OverallPercent);
+        Assert.Equal(4_930, status.Generator.TotalBytes);
+    }
+
+    [Fact]
+    public void A_larger_download_after_a_finished_one_is_shown_as_its_own()
+    {
+        var status = new ModelStatus();
+        status.GeneratorProgress.Report(Bytes(114, 114));
+        status.GeneratorProgress.Report(Bytes(0, 0));
+        status.GeneratorProgress.Report(Bytes(493, 4_930));
+
+        Assert.False(status.Generator.Finishing);
+        Assert.Equal(4_930, status.Generator.TotalBytes);
+        Assert.Equal(10, status.Generator.OverallPercent, 1);
+    }
+
+    [Fact]
+    public void A_download_tried_again_after_an_error_starts_over()
+    {
+        var status = new ModelStatus();
+        status.GeneratorProgress.Report(Bytes(4_930, 4_930));
+        status.SetGeneratorError("failed");
+        status.GeneratorProgress.Report(Bytes(10, 114));
+
+        Assert.False(status.Generator.Finishing);
+        Assert.Equal(114, status.Generator.TotalBytes);
+    }
+
     [Fact]
     public void SetEmbedderError_moves_phase_to_error_with_message()
     {
