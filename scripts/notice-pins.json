@@ -89,12 +89,6 @@
       "sha256": "acacd14bebbffdb30d62443c282fb4da3e81915a9f69c63d5d745a029f44de8a"
     }
   ],
-  "rehype-katex@7.0.1": [
-    {
-      "source": "https://raw.githubusercontent.com/remarkjs/remark-math/88a9497e1ede93b958237c85edbf5651faeca7af/license",
-      "sha256": "cb992262f361a5359e6771c28740d33c7041e15332ae8537fae40538992591a9"
-    }
-  ],
   "remark-math@6.0.0": [
     {
       "source": "https://raw.githubusercontent.com/remarkjs/remark-math/d5d0660b150810a535bbb07eac6cc96a4510aa24/license",

@@ -539,11 +539,11 @@ Node.js runtime.
   components under their own licenses (V8, libuv, OpenSSL, ICU and others), reproduced in its
   license file: https://github.com/nodejs/node/blob/v22.12.0/LICENSE
 
-The 137 packages below are the renderer's production-dependency closure.
+The 131 packages below are the renderer's production-dependency closure.
 
 | Component | Version | License | Upstream |
 | --- | --- | --- | --- |
-| `@iyulab/canopy` | 0.28.4 | MIT | https://github.com/iyulab/canopy |
+| `@iyulab/canopy` | 0.28.5 | MIT | https://github.com/iyulab/canopy |
 | `@shikijs/core` | 4.4.3 | MIT | https://github.com/shikijs/shiki |
 | `@shikijs/engine-javascript` | 4.4.3 | MIT | https://github.com/shikijs/shiki |
 | `@shikijs/engine-oniguruma` | 4.4.3 | MIT | https://github.com/shikijs/shiki |
@@ -571,24 +571,20 @@ The 137 packages below are the renderer's production-dependency closure.
 | `decode-named-character-reference` | 1.3.0 | MIT | wooorm/decode-named-character-reference |
 | `dequal` | 2.0.3 | MIT | lukeed/dequal |
 | `devlop` | 1.1.0 | MIT | wooorm/devlop |
-| `entities` | 6.0.1 | BSD-2-Clause | git://github.com/fb55/entities |
+| `entities` | 9.0.0 | BSD-2-Clause | https://github.com/fb55/entities |
 | `escape-string-regexp` | 5.0.0 | MIT | sindresorhus/escape-string-regexp |
 | `extend` | 3.0.2 | MIT | https://github.com/justmoon/node-extend |
 | `get-east-asian-width` | 1.7.0 | MIT | sindresorhus/get-east-asian-width |
 | `github-slugger` | 2.0.0 | ISC | https://github.com/Flet/github-slugger |
-| `hast-util-from-dom` | 5.0.1 | ISC | syntax-tree/hast-util-from-dom |
-| `hast-util-from-html` | 2.0.3 | MIT | syntax-tree/hast-util-from-html |
-| `hast-util-from-html-isomorphic` | 2.0.0 | MIT | syntax-tree/hast-util-from-html-isomorphic |
+| `hast-util-from-html` | 2.1.0 | MIT | syntax-tree/hast-util-from-html |
 | `hast-util-from-parse5` | 8.0.3 | MIT | syntax-tree/hast-util-from-parse5 |
 | `hast-util-heading-rank` | 3.0.0 | MIT | syntax-tree/hast-util-heading-rank |
-| `hast-util-is-element` | 3.0.0 | MIT | syntax-tree/hast-util-is-element |
 | `hast-util-parse-selector` | 4.0.0 | MIT | syntax-tree/hast-util-parse-selector |
-| `hast-util-raw` | 9.1.0 | MIT | syntax-tree/hast-util-raw |
+| `hast-util-raw` | 9.2.2 | MIT | syntax-tree/hast-util-raw |
 | `hast-util-sanitize` | 5.0.2 | MIT | syntax-tree/hast-util-sanitize |
 | `hast-util-to-html` | 9.0.5 | MIT | syntax-tree/hast-util-to-html |
 | `hast-util-to-parse5` | 8.0.1 | MIT | syntax-tree/hast-util-to-parse5 |
 | `hast-util-to-string` | 3.0.1 | MIT | https://github.com/rehypejs/rehype-minify/tree/main/packages/hast-util-to-string |
-| `hast-util-to-text` | 4.0.2 | MIT | syntax-tree/hast-util-to-text |
 | `hast-util-whitespace` | 3.0.0 | MIT | syntax-tree/hast-util-whitespace |
 | `hastscript` | 9.0.1 | MIT | syntax-tree/hastscript |
 | `html-void-elements` | 3.0.0 | MIT | wooorm/html-void-elements |
@@ -645,12 +641,11 @@ The 137 packages below are the renderer's production-dependency closure.
 | `ms` | 2.1.3 | MIT | vercel/ms |
 | `oniguruma-parser` | 0.12.2 | MIT | https://github.com/slevithan/oniguruma-parser |
 | `oniguruma-to-es` | 4.3.6 | MIT | https://github.com/slevithan/oniguruma-to-es |
-| `parse5` | 7.3.0 | MIT | git://github.com/inikulin/parse5 |
+| `parse5` | 8.1.1 | MIT | git://github.com/inikulin/parse5 |
 | `property-information` | 7.2.0 | MIT | wooorm/property-information |
 | `regex` | 6.1.0 | MIT | https://github.com/slevithan/regex |
 | `regex-recursion` | 6.0.2 | MIT | https://github.com/slevithan/regex-recursion |
 | `regex-utilities` | 2.3.0 | MIT | https://github.com/slevithan/regex-utilities |
-| `rehype-katex` | 7.0.1 | MIT | https://github.com/remarkjs/remark-math/tree/main/packages/rehype-katex |
 | `rehype-raw` | 7.0.0 | MIT | rehypejs/rehype-raw |
 | `rehype-sanitize` | 6.0.0 | MIT | rehypejs/rehype-sanitize |
 | `rehype-slug` | 6.0.0 | MIT | rehypejs/rehype-slug |
@@ -667,7 +662,6 @@ The 137 packages below are the renderer's production-dependency closure.
 | `trim-lines` | 3.0.1 | MIT | wooorm/trim-lines |
 | `trough` | 2.2.0 | MIT | wooorm/trough |
 | `unified` | 11.0.5 | MIT | unifiedjs/unified |
-| `unist-util-find-after` | 5.0.0 | MIT | syntax-tree/unist-util-find-after |
 | `unist-util-is` | 6.0.1 | MIT | syntax-tree/unist-util-is |
 | `unist-util-position` | 5.0.0 | MIT | syntax-tree/unist-util-position |
 | `unist-util-remove-position` | 5.0.0 | MIT | syntax-tree/unist-util-remove-position |
