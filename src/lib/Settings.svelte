@@ -19,6 +19,8 @@
     getByoConfig, setByoConfig, clearByoConfig, BYO_PRESETS, BYO_PRESET_IDS, type ByoConfig, type ByoPreset,
   } from "#lib/byoConfig.ts";
   import BackupPanel from "#lib/BackupPanel.svelte";
+  import { diagnostics } from "#lib/diagnostics.svelte.ts";
+  import { diagnosticsLine, WHAT_IS_SENT } from "#lib/diagnostics.helpers.ts";
 
   interface Props {
     root: RootId | null;
@@ -56,6 +58,10 @@
   // triggering button) rather than letting a rejected restartAiHost/setByoApiKey promise
   // become an unhandled rejection visible only in devtools.
   let byoActionError = $state<string | null>(null);
+
+  $effect(() => {
+    void diagnostics.load();
+  });
 
   $effect(() => {
     void hasByoApiKey().then((v) => { byoHasStoredKey = v; });
@@ -383,6 +389,28 @@
         {/if}
         <p class="badge" role="status">Current: {byoProviderBadge(activeProvider)}</p>
       </details>
+    </section>
+
+    <section aria-label="Diagnostics" data-testid="settings-diagnostics">
+      <h3>Diagnostics</h3>
+      {#if diagnostics.now?.available}
+        <label class="toggle" class:disabled={diagnostics.busy}>
+          <!-- Shows what is kept, not what was clicked: a choice that could not be saved flips back. -->
+          <input
+            type="checkbox"
+            checked={diagnostics.now.send === true}
+            disabled={diagnostics.busy}
+            onchange={async (e) => {
+              const box = e.currentTarget;
+              await diagnostics.set(box.checked);
+              box.checked = diagnostics.now?.send === true;
+            }}
+          />
+          <span>Send diagnostics</span>
+        </label>
+        <p class="badge">{WHAT_IS_SENT} Details: textree.me/privacy</p>
+      {/if}
+      <p class="badge" role="status">{diagnostics.error ?? diagnosticsLine(diagnostics.now)}</p>
     </section>
   </div>
 </div>

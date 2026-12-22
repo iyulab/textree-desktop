@@ -1,6 +1,7 @@
 //! Content-free telemetry. Nothing leaves the device unless an official build carries a connection
-//! string, and what does leave carries no paths, file names, note titles, folder identifiers,
-//! search queries or content:
+//! string and the person, told what is sent, left it on ([`answer`]); a switch in Settings turns it
+//! off again. What does leave carries no paths, file names, note titles, folder identifiers, search
+//! queries, content or location:
 //!
 //! - **Failures** — a panic, a default folder that cannot be made — are `tauri-kit-diagnostics`
 //!   reports: built from an allowlist only (the kind of failure, our own source frames, the details
@@ -8,21 +9,23 @@
 //!   the app's log folder — exactly what would be sent, readable by the person — and sent from there
 //!   in the background. What could not go out yet stays for the next launch, so a panic is delivered
 //!   even though the process it ended cannot send it. What was recorded before a build first
-//!   sent anything is never sent (`forgo_before_sending`).
+//!   sent anything, or while the person had it turned off, is never sent (`forgo_before_sending`).
 //! - **`app.launch`** — one usage event per start, which is not a failure and so not a report.
 
+pub mod answer;
 pub mod envelope;
 pub mod event;
 
 use event::{EnvFacts, LaunchEvent};
-use std::path::Path;
-use std::sync::{LazyLock, OnceLock};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{LazyLock, Mutex, OnceLock};
 use tauri_kit_diagnostics::{
     adopt, mark_sent, segments, tidy, FrameRule, Layer, Registry, Report, Reporter, Segment, Sink,
     MAX_STREAM_BYTES,
 };
 
-/// The only switch for outbound telemetry. Absent/blank ⇒ disabled (dev, test, forks, and
+/// Whether this build can send at all. Absent/blank ⇒ disabled (dev, test, forks, and
 /// official builds whose CI has not injected the string yet).
 pub const ENV_VAR: &str = "TEXTREE_TELEMETRY_CONNECTION";
 
@@ -78,10 +81,43 @@ pub fn reports_dir(log_dir: &Path) -> std::path::PathBuf {
     log_dir.join("reports")
 }
 
-/// Starts recording failures into `log_dir`, and — when telemetry is on — sends in the background
-/// what earlier launches recorded and could not send, and this launch's `app.launch`. Never blocks
-/// and never fails: telemetry that cannot work stays quiet.
-pub fn start(log_dir: &Path) {
+/// Where this launch keeps what it needs to send, once [`start`] has run.
+struct Place {
+    reports: PathBuf,
+    answer: PathBuf,
+}
+static PLACE: OnceLock<Place> = OnceLock::new();
+
+/// Whether sending is allowed right now. Off until a yes is read or given, and off again at once
+/// when the person turns it off, so a send under way stops at its next step.
+static ALLOWED: AtomicBool = AtomicBool::new(false);
+
+/// Where this build would send, when it carries a connection string that names a place.
+fn sink() -> Option<Sink> {
+    let connection = raw_connection()?;
+    Sink::parse(&connection).or_else(|| loopback_sink(&connection))
+}
+
+/// In a development or test build, a connection string may also name a receiver on this machine
+/// over plain `http`, so a run can be watched without a real resource.
+fn loopback_sink(connection: &str) -> Option<Sink> {
+    if !cfg!(debug_assertions) {
+        return None;
+    }
+    let (plain, secure) = ("http://127.0.0.1:", "https://127.0.0.1:");
+    let mut sink = Sink::parse(&connection.replace(plain, secure))?;
+    sink.track_url = sink
+        .track_url
+        .strip_prefix(secure)
+        .map(|rest| format!("{plain}{rest}"))?;
+    Some(sink)
+}
+
+/// Starts recording failures into `log_dir`, and — when this build can send and the person has
+/// said yes (`answer` is where that is kept) — sends in the background what earlier launches
+/// recorded and could not send, and this launch's `app.launch`. Until they have answered, nothing
+/// is sent. Never blocks and never fails: telemetry that cannot work stays quiet.
+pub fn start(log_dir: &Path, answer: Option<PathBuf>) {
     let dir = reports_dir(log_dir);
     // An earlier release kept one `reports.jsonl`; it joins the folder (and, like everything there, is
     // sent only if it was recorded after sending was first on).
@@ -97,18 +133,48 @@ pub fn start(log_dir: &Path) {
         let _ = SEGMENT.set(segment);
     }
 
-    let Some(sink) = raw_connection().as_deref().and_then(Sink::parse) else {
-        return;
-    };
-    // What was recorded while nothing was sent stays on the device; a launch that cannot be sure
-    // of that sends nothing.
-    if forgo_before_sending(&dir).is_err() {
+    // Without a place to keep the answer there is no yes, so nothing is sent.
+    let Some(answer) = answer else { return };
+    let said = answer::read(&answer);
+    let place = PLACE.get_or_init(|| Place {
+        reports: dir,
+        answer,
+    });
+    if sink().is_some() && settle(&place.reports, said).unwrap_or(false) {
+        send_in_background(place);
+    }
+}
+
+/// Brings the reports folder in line with what the person said, and returns whether to send.
+///
+/// - Yes: what was recorded while nothing was to be sent is passed over, then sending goes on.
+/// - No: the mark goes, so a later yes passes over everything recorded until then.
+/// - No answer: nothing is sent, but failures recorded from here on may be, once they say yes —
+///   a first launch that goes wrong is what the reports are for.
+fn settle(reports: &Path, said: Option<bool>) -> std::io::Result<bool> {
+    if said == Some(false) {
+        match std::fs::remove_file(reports.join(SENDING_MARK)) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+            _ => return Ok(false),
+        }
+    }
+    forgo_before_sending(reports)?;
+    Ok(said == Some(true))
+}
+
+/// Sends this launch's `app.launch` and what is recorded and not yet sent. Once per launch: turned
+/// off and on again, the rest waits for the next one.
+fn send_in_background(place: &'static Place) {
+    static STARTED: AtomicBool = AtomicBool::new(false);
+    ALLOWED.store(true, Ordering::SeqCst);
+    let Some(sink) = sink() else { return };
+    if STARTED.swap(true, Ordering::SeqCst) {
         return;
     }
     // Transparency: what is sent is named in the app's own log, rather than leaving unannounced.
     log::info!(
         "[telemetry] sending app.launch and the failures recorded in {}",
-        dir.display()
+        place.reports.display()
     );
     let _ = std::thread::Builder::new().spawn(move || {
         let agent = Sink::agent();
@@ -118,21 +184,63 @@ pub fn start(log_dir: &Path) {
             &EnvFacts::current(),
             &envelope::format_rfc3339_utc(now_secs()),
         );
-        let _ = agent
-            .post(&sink.track_url)
-            .send_json(serde_json::json!([body]));
-        let _ = sink.send_pending(&agent, &REGISTRY, &dir);
+        if ALLOWED.load(Ordering::SeqCst) {
+            let _ = agent
+                .post(&sink.track_url)
+                .send_json(serde_json::json!([body]));
+        }
+        if ALLOWED.load(Ordering::SeqCst) {
+            let _ = sink.send_pending(&agent, &REGISTRY, &place.reports);
+        }
     });
+}
+
+/// Diagnostics as the screen shows them.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Diagnostics {
+    /// Whether this build can send any. When not, there is nothing to ask or to turn off.
+    pub available: bool,
+    /// What the person said; `None` until they have been told and answered.
+    pub send: Option<bool>,
+}
+
+pub fn diagnostics() -> Diagnostics {
+    Diagnostics {
+        available: sink().is_some() && PLACE.get().is_some(),
+        send: PLACE.get().and_then(|p| answer::read(&p.answer)),
+    }
+}
+
+/// Keeps the person's answer and acts on it at once: a yes starts sending, a no stops it. An error
+/// means the answer was not kept; after a no, this launch sends nothing more even so.
+pub fn set_diagnostics(send: bool) -> std::io::Result<Diagnostics> {
+    static TURN: Mutex<()> = Mutex::new(());
+    let _turn = TURN.lock().unwrap_or_else(|p| p.into_inner());
+    let place = PLACE
+        .get()
+        .ok_or_else(|| std::io::Error::other("diagnostics are not available"))?;
+    if !send {
+        ALLOWED.store(false, Ordering::SeqCst);
+    }
+    answer::write(&place.answer, send)?;
+    match settle(&place.reports, Some(send)) {
+        Ok(true) => send_in_background(place),
+        // Kept as a no already; the next launch brings the folder in line.
+        Ok(false) => {}
+        Err(_) if !send => {}
+        Err(e) => return Err(e),
+    }
+    Ok(diagnostics())
 }
 
 /// The file in the reports folder that says sending has been on since the time it holds.
 const SENDING_MARK: &str = "sending-since";
 
-/// On the first launch that sends, counts every report already in `dir` as sent without sending
-/// it: a failure recorded while this build sent nothing (an earlier release, or a build without a
-/// connection string) was recorded under the promise that nothing leaves, and it does not leave
-/// later because sending was turned on. Every later launch sends as usual. Returns whether this
-/// was that first launch; an error means `dir` could not be read or marked, and nothing should be
+/// When sending comes on, counts every report already in `dir` as sent without sending it: a
+/// failure recorded while nothing was sent (an earlier release, a build without a connection
+/// string, or while the person had it turned off) was recorded under the promise that nothing
+/// leaves, and it does not leave later because sending was turned on. While the mark stands, later
+/// launches send as usual. Returns whether this call was the one that passed over them; an error means `dir` could not be read or marked, and nothing should be
 /// sent.
 fn forgo_before_sending(dir: &Path) -> std::io::Result<bool> {
     let mark = dir.join(SENDING_MARK);
@@ -247,7 +355,7 @@ mod tests {
     #[test]
     fn after_start_a_failure_is_one_line_in_the_reports_file() {
         let dir = tempfile::tempdir().unwrap();
-        start(dir.path());
+        start(dir.path(), None);
         record(vault_open_failed_report(Some(5)));
         record(vault_open_failed_report(Some(5)));
         let segment = std::fs::read_dir(dir.path().join("reports"))
@@ -273,19 +381,6 @@ mod tests {
         Reporter::new(earlier.file())
             .record(vault_open_failed_report(Some(2)))
             .unwrap();
-        let unsent = |reports: &Path| -> usize {
-            segments(reports)
-                .unwrap()
-                .iter()
-                .map(|s| {
-                    tauri_kit_diagnostics::pending_reports(&REGISTRY, &s.file, &s.sent)
-                        .unwrap()
-                        .into_iter()
-                        .map(|p| p.items.len())
-                        .sum::<usize>()
-                })
-                .sum()
-        };
         assert_eq!(unsent(&reports), 1);
 
         assert!(
@@ -299,6 +394,70 @@ mod tests {
             .unwrap();
         assert!(!forgo_before_sending(&reports).unwrap(), "only once");
         assert_eq!(unsent(&reports), 1, "recorded after sending was on");
+    }
+
+    fn unsent(reports: &Path) -> usize {
+        segments(reports)
+            .unwrap()
+            .iter()
+            .flat_map(|s| {
+                tauri_kit_diagnostics::pending_reports(&REGISTRY, &s.file, &s.sent).unwrap()
+            })
+            .map(|p| p.items.len())
+            .sum()
+    }
+
+    /// Nothing goes out before the person has answered, yet what went wrong on that first launch
+    /// is there to send once they say yes.
+    #[test]
+    fn nothing_is_sent_before_an_answer_but_the_first_launch_s_failure_is_kept_for_a_yes() {
+        let dir = tempfile::tempdir().unwrap();
+        let segment = Segment::open(dir.path()).unwrap();
+        let reporter = Reporter::new(segment.file());
+        reporter.record(vault_open_failed_report(Some(2))).unwrap(); // an earlier build's
+
+        assert!(!settle(dir.path(), None).unwrap());
+        // A new launch's reporter: one launch records a failure of one kind and place once.
+        Reporter::new(segment.file())
+            .record(vault_open_failed_report(Some(5)))
+            .unwrap();
+        assert!(!settle(dir.path(), None).unwrap(), "still no answer");
+
+        assert!(settle(dir.path(), Some(true)).unwrap());
+        assert_eq!(
+            unsent(dir.path()),
+            1,
+            "this launch's, not the earlier one's"
+        );
+    }
+
+    /// Turned off, nothing is sent; what was recorded meanwhile is not sent when it is on again.
+    #[test]
+    fn what_was_recorded_while_off_is_never_sent() {
+        let dir = tempfile::tempdir().unwrap();
+        let segment = Segment::open(dir.path()).unwrap();
+        let reporter = Reporter::new(segment.file());
+        assert!(settle(dir.path(), Some(true)).unwrap());
+
+        assert!(!settle(dir.path(), Some(false)).unwrap());
+        assert!(!settle(dir.path(), Some(false)).unwrap(), "a later launch");
+        reporter.record(vault_open_failed_report(Some(5))).unwrap();
+
+        assert!(settle(dir.path(), Some(true)).unwrap());
+        assert_eq!(unsent(dir.path()), 0);
+        reporter.record(panic_report("src/lib.rs:1:1")).unwrap();
+        assert!(settle(dir.path(), Some(true)).unwrap(), "the next launch");
+        assert_eq!(unsent(dir.path()), 1, "recorded while on");
+    }
+
+    #[test]
+    fn a_receiver_on_this_machine_may_be_named_over_plain_http_only_there() {
+        let named = |e: &str| loopback_sink(&format!("InstrumentationKey=k;IngestionEndpoint={e}"));
+        assert_eq!(
+            named("http://127.0.0.1:9/").unwrap().track_url,
+            "http://127.0.0.1:9/v2.1/track"
+        );
+        assert!(named("http://example.com/").is_none());
     }
 
     /// A report the AI helper writes (its own test writes the same line — `FailureReportsTests`)

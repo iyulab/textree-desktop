@@ -15,7 +15,12 @@ pub fn launch_envelope(
         "name": "Microsoft.ApplicationInsights.Event",
         "time": timestamp,
         "iKey": instrumentation_key,
-        "tags": { "ai.cloud.role": "textree-desktop", "ai.application.ver": facts.app_version },
+        "tags": {
+            "ai.cloud.role": "textree-desktop",
+            "ai.application.ver": facts.app_version,
+            // Without it the service derives a location from the connection's address and stores it.
+            "ai.location.ip": "0.0.0.0",
+        },
         "data": {
             "baseType": "EventData",
             "baseData": {
@@ -86,6 +91,7 @@ mod tests {
         assert_eq!(props["appVersion"], "0.2.4");
         assert_eq!(props["os"], "windows");
         assert_eq!(props["arch"], "x86_64");
+        assert_eq!(env["tags"]["ai.location.ip"], "0.0.0.0", "no location");
     }
 
     /// Regression guard: no PII-shaped key may appear in the serialized envelope.

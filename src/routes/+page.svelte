@@ -108,6 +108,8 @@
   import { moveInArray, findFirstOpenableNote } from "#lib/nav.helpers.ts";
   import { checkForUpdate, type UpdateInfo } from "#lib/updater.ts";
   import UpdateBanner from "#lib/UpdateBanner.svelte";
+  import DiagnosticsNotice from "#lib/DiagnosticsNotice.svelte";
+  import { diagnostics } from "#lib/diagnostics.svelte.ts";
   import { detectSyncConflicts } from "#lib/syncConflict.helpers.ts";
   import { leaveRefusal } from "#lib/leaveRefusal.helpers.ts";
   import { buildFolderTable, type FolderTable } from "#lib/folderTable.helpers.ts";
@@ -2239,6 +2241,7 @@
       },
     });
 
+    void diagnostics.load();
     checkForUpdate().then((info) => {
       updateInfo = info;
     });
@@ -2556,6 +2559,7 @@
     {#if updateInfo}
       <UpdateBanner info={updateInfo} />
     {/if}
+    <DiagnosticsNotice />
     {#if publishing}
       <div class="publish-banner publishing" role="status" aria-busy="true">
         <span>{cloudConnecting ? "Connecting… (sign in in the browser window that opened)" : "Publishing…"}</span>

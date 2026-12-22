@@ -73,6 +73,22 @@ export async function workspaceSetAi(id: RootId, ai: boolean): Promise<Workspace
   return invoke<Workspace>("workspace_set_ai", { id, ai });
 }
 
+/** Diagnostics on this device. `available`: this build can send any. `send`: what the person said,
+ *  null until they have been told and answered — nothing is sent before that. */
+export interface Diagnostics {
+  available: boolean;
+  send: boolean | null;
+}
+
+export async function diagnosticsStatus(): Promise<Diagnostics> {
+  return invoke<Diagnostics>("diagnostics_status");
+}
+
+/** Keeps the person's answer; a no stops sending at once. */
+export async function setDiagnostics(send: boolean): Promise<Diagnostics> {
+  return invoke<Diagnostics>("set_diagnostics", { send });
+}
+
 /** What became of a located folder's settings: moved with it, none to move, or kept where they
  *  were because its new place already had its own (those are used — nothing is overwritten). */
 export type SettingsCarried = "moved" | "none" | "keptApart";

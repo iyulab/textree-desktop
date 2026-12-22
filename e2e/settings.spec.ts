@@ -62,6 +62,10 @@ test("opens Settings from the command palette and closes with Escape", async () 
   await expect(dialog.getByRole("region", { name: "Appearance" })).toBeVisible();
   await expect(dialog.getByRole("region", { name: "Vault" })).toBeVisible();
   await expect(dialog.getByRole("region", { name: "Local AI" })).toBeVisible();
+  // A test build carries no place to send to: it says so, and offers no switch that does nothing.
+  const diagnostics = dialog.getByRole("region", { name: "Diagnostics" });
+  await expect(diagnostics).toContainText("This build sends no diagnostics.");
+  await expect(diagnostics.getByRole("checkbox")).toHaveCount(0);
 
   await expect(dialog).toBeFocused();
   await page.keyboard.press("Escape");

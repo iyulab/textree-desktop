@@ -111,7 +111,10 @@ pub fn run() {
             {
                 use tauri::Manager;
                 if let Ok(log_dir) = app.path().app_log_dir() {
-                    telemetry::start(&log_dir);
+                    let answer = commands::personal_home()
+                        .ok()
+                        .map(|home| telemetry::answer::file_under(&home));
+                    telemetry::start(&log_dir, answer);
                 }
             }
             // Log startup here (after plugin init) so the logger is already wired.
@@ -149,6 +152,8 @@ pub fn run() {
             tree_commands::workspace_reorder,
             tree_commands::workspace_relabel,
             tree_commands::workspace_set_ai,
+            tree_commands::diagnostics_status,
+            tree_commands::set_diagnostics,
             tree_commands::workspace_relocate,
             commands::list_tree,
             commands::read_note,

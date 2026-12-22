@@ -629,6 +629,18 @@ pub async fn workspace_relocate(
     off_main(move || crate::workspace_commands::workspace_relocate(id, path)).await
 }
 
+/// Whether this build can send diagnostics, and what the person said about it.
+#[tauri::command]
+pub async fn diagnostics_status() -> Result<crate::telemetry::Diagnostics, String> {
+    off_main(|| Ok(crate::telemetry::diagnostics())).await
+}
+
+/// Keeps the person's answer about diagnostics and acts on it at once.
+#[tauri::command]
+pub async fn set_diagnostics(send: bool) -> Result<crate::telemetry::Diagnostics, String> {
+    off_main(move || crate::telemetry::set_diagnostics(send).map_err(|e| e.to_string())).await
+}
+
 /// Turns a notes folder's use with AI on or off (see [`crate::workspace_commands::workspace_set_ai`]).
 #[tauri::command]
 pub async fn workspace_set_ai(
