@@ -5,7 +5,7 @@
       "app"
     ],
     "macOS": {
-      "minimumSystemVersion": "13.0",
+      "minimumSystemVersion": "14.0",
       "signingIdentity": "-"
     },
     "createUpdaterArtifacts": false
