@@ -479,6 +479,16 @@ mod tests {
         );
     }
 
+    /// The notice on the first start says no location is sent. The service derives one from the
+    /// connection's address unless the item carries this tag, so a failure report must carry it too.
+    #[test]
+    fn a_failure_report_is_sent_without_a_location() {
+        let sink =
+            Sink::parse("InstrumentationKey=k;IngestionEndpoint=https://example.com/").unwrap();
+        let item = sink.envelope(&panic_report("src/lib.rs:1:1"));
+        assert_eq!(item["tags"]["ai.location.ip"], "0.0.0.0");
+    }
+
     /// Sends this launch's event and a recorded failure to a real Application Insights resource:
     /// `TEXTREE_TELEMETRY_CONNECTION=… cargo test --lib reaches_application_insights -- --ignored`.
     #[test]
