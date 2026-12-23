@@ -387,14 +387,14 @@ distributed.
 | `tar` | 0.4.46 | MIT OR Apache-2.0 | https://github.com/composefs/tar-rs |
 | `tauri` | 2.12.7 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-codegen` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
-| `tauri-kit-credentials` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-diagnostics` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-dialog` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-fs` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-sidecar` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-state` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-watch` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
-| `tauri-kit-webview` | 0.36.1 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-credentials` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-diagnostics` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-dialog` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-fs` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-sidecar` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-state` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-watch` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
+| `tauri-kit-webview` | 0.36.2 | MIT | https://github.com/iyulab/tauri-kit |
 | `tauri-macros` | 2.7.6 | Apache-2.0 OR MIT | https://github.com/tauri-apps/tauri |
 | `tauri-plugin-dialog` | 2.8.4 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |
 | `tauri-plugin-fs` | 2.7.1 | Apache-2.0 OR MIT | https://github.com/tauri-apps/plugins-workspace |

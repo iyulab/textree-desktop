@@ -998,7 +998,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1215,7 +1215,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3857,7 +3857,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3914,7 +3914,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4917,9 +4917,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-credentials"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "281b56d2a8530bcbe5849573cb82916c9fa95e8523c91e9d920e74a4d3869034"
+checksum = "d2f2a1e85e2fc23317bf961cf1c572ab5f81b8d86212b6ff00ca05fd65d05848"
 dependencies = [
  "apple-native-keyring-store",
  "keyring-core",
@@ -4929,9 +4929,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-diagnostics"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e4be4fc3f30b3672a1b505331588eb5d5955d41cdc23a0581672386f93a7ae8"
+checksum = "532122c7a54c6bbdbbecd19e6cf65b58e85f7acacb3af7e80a5e26eda1c39e17"
 dependencies = [
  "getrandom 0.4.3",
  "libc",
@@ -4945,9 +4945,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-dialog"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "612b5bc4daf2ce63b1cf68fee73b2667c9df71eef8095cb27f2ad53d1f4f1717"
+checksum = "063454e67939e0f943db03ba150cdbceff26eef72e891a18274c79e278d5fb62"
 dependencies = [
  "serde",
  "serde_json",
@@ -4956,9 +4956,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-fs"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4256ebc1f34affeff0a3f83efb484b63388b11e11fb76d9c070a2b44fa9eea1b"
+checksum = "cf8dafc19eeb11ab0836c1348b2dfbdd5d13a6706851e378aad3382a5b85b0b6"
 dependencies = [
  "dunce",
  "libc",
@@ -4968,9 +4968,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-sidecar"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "144411b832d50cbbc54d81ba05c6c1d9d0a933dcf91c7d240cb515b47b55cc1d"
+checksum = "ecb9b414addc5411cd1789d6baa0cbd43990a1d771840549ce0d0b697fffb3c0"
 dependencies = [
  "getrandom 0.4.3",
  "libc",
@@ -4982,9 +4982,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-state"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9f281dc31c62ee35e2792a62d7971f4ee3a0184c31fec9580cfba89e464c863"
+checksum = "a4e3eb3a405d34ad782f31283db8f704321aba780f1799de872f0362d4ea9c38"
 dependencies = [
  "getrandom 0.4.3",
  "serde",
@@ -4994,9 +4994,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-watch"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38c2f7698e6af72b5ffc374cf10b60062be8a5b8c3cdf409d17020cf9f798069"
+checksum = "ee9e952aaf9ae74e67a3a69801ce03beacab61dbcda1069db2f1d8d0e303f1bc"
 dependencies = [
  "notify",
  "tauri-kit-fs",
@@ -5004,9 +5004,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-kit-webview"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11d32b2ad7d0346990ea88231bfdd8dea1c05e156f3302e65205ab3f99e46760"
+checksum = "8fe2c9ab4ce36a2a67a7f19051a9cc0845f25fd77338b2c86bcf549770b7302a"
 dependencies = [
  "block2",
  "objc2",
@@ -5301,10 +5301,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6151,7 +6151,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6501,7 +6501,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10"
 dependencies = [
  "cfg-if",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

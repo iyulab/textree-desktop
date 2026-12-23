@@ -14694,7 +14694,7 @@ Same license text as fdeflate 0.3.7.
 Same license text as tauri 2.12.7.
 
 ------------------------------------------------------------------------------
-tauri-kit-credentials 0.36.1
+tauri-kit-credentials 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
@@ -14721,53 +14721,53 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-tauri-kit-diagnostics 0.36.1
+tauri-kit-diagnostics 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
-tauri-kit-dialog 0.36.1
+tauri-kit-dialog 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
-tauri-kit-fs 0.36.1
+tauri-kit-fs 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
-tauri-kit-sidecar 0.36.1
+tauri-kit-sidecar 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
-tauri-kit-state 0.36.1
+tauri-kit-state 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
-tauri-kit-watch 0.36.1
+tauri-kit-watch 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
-tauri-kit-webview 0.36.1
+tauri-kit-webview 0.36.2
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 tauri-macros 2.7.6
@@ -18547,7 +18547,7 @@ THE SOFTWARE.
 License: MIT
 Upstream: https://github.com/iyulab/canopy
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 # Third-party notices
 
@@ -20548,7 +20548,7 @@ Flux.Abstractions 0.27.0
 License: MIT
 Upstream: https://github.com/iyulab/flux-abstractions
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 FluxCurator 0.22.0
@@ -20569,21 +20569,21 @@ FluxFeed 0.62.1
 License: MIT
 Upstream: https://github.com/iyulab/FluxFeed
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 FluxGuard 0.32.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxGuard
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 FluxGuard.Remote 0.32.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxGuard
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 FluxImprover 0.26.1
@@ -20741,21 +20741,21 @@ IronProw.Core 0.25.7
 License: MIT
 Upstream: https://github.com/iyulab/iron-prow
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 IronProw.IronHive 0.25.7
 License: MIT
 Upstream: https://github.com/iyulab/iron-prow
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 IronProw.LMSupply 0.25.7
 License: MIT
 Upstream: https://github.com/iyulab/iron-prow
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 LMSupply.Core 0.145.0
@@ -41797,21 +41797,21 @@ TauriKit.Diagnostics 0.36.0
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 TauriKit.Sidecar.Loopback 0.36.0
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 TauriKit.Sidecar.Loopback.AspNetCore 0.36.0
 License: MIT
 Upstream: https://github.com/iyulab/tauri-kit
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 ------------------------------------------------------------------------------
 Tiktoken.Core 3.1.5
@@ -51923,7 +51923,7 @@ Unpdf 0.57.0
 License: MIT
 Upstream: https://github.com/iyulab/unpdf
 
-Same license text as tauri-kit-credentials 0.36.1.
+Same license text as tauri-kit-credentials 0.36.2.
 
 Third-party notices
 ===================
