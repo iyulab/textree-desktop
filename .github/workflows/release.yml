@@ -182,7 +182,7 @@ jobs:
   # the draft the Windows job made.
   macos-sign:
     needs: [release, macos-build]
-    uses: iyulab/tauri-release/.github/workflows/macos-signed.yml@caa62f5894db31b4793b6ed1b78e234e8ab2c5fd
+    uses: iyulab/tauri-release/.github/workflows/macos-signed.yml@4eb14ec34cd814aa2ef5c4e08782169dcfe934f7
     permissions: {}
     secrets:
       RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
@@ -192,7 +192,7 @@ jobs:
   # Adds macOS to the draft's latest.json, which installed apps read for updates.
   macos-updater:
     needs: [macos-build, macos-sign]
-    uses: iyulab/tauri-release/.github/workflows/macos-updater.yml@caa62f5894db31b4793b6ed1b78e234e8ab2c5fd
+    uses: iyulab/tauri-release/.github/workflows/macos-updater.yml@4eb14ec34cd814aa2ef5c4e08782169dcfe934f7
     permissions:
       contents: write
     secrets:
