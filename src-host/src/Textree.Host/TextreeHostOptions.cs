@@ -2,9 +2,9 @@ namespace Textree.Host;
 
 public sealed class TextreeHostOptions
 {
-    // "fast" = multilingual-e5-small (384d, ~470MB). Confirmed LMSupply preset alias
-    // (Filer FilerRagOptions: "fast"=e5-small/384d, "default"=e5-base/768d, "quality"=BGE-M3/1024d).
-    public string EmbeddingModel { get; set; } = "fast";
+    // Named, not a tier alias: a tier can be given another model later, while the vectors already
+    // stored in people's indexes belong to this one (384 dimensions, ~470 MB).
+    public string EmbeddingModel { get; set; } = "multilingual-e5-small";
 
     /// <summary>
     /// The environment variable that moves <see cref="IndexRoot"/> — for a test run, which must not

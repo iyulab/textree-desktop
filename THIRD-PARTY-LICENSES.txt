@@ -20173,7 +20173,7 @@ Upstream: wooorm/zwitch
 Same license text as comma-separated-tokens 2.0.3.
 
 ------------------------------------------------------------------------------
-Anthropic 13.15.0
+Anthropic 13.21.0
 License: Apache-2.0
 Upstream: https://www.github.com/anthropics/anthropic-sdk-csharp
 
@@ -20530,14 +20530,14 @@ To apply the Apache License to your work, attach the following boilerplate notic
    limitations under the License.
 
 ------------------------------------------------------------------------------
-FileFlux 0.72.1
+FileFlux 0.73.0
 License: MIT
 Upstream: https://github.com/iyulab/FileFlux
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-FileFlux.Core 0.72.1
+FileFlux.Core 0.73.0
 License: MIT
 Upstream: https://github.com/iyulab/FileFlux
 
@@ -20551,49 +20551,49 @@ Upstream: https://github.com/iyulab/flux-abstractions
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-FluxCurator 0.21.0
+FluxCurator 0.22.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxCurator
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-FluxCurator.Core 0.21.0
+FluxCurator.Core 0.22.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxCurator
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-FluxFeed 0.61.1
+FluxFeed 0.62.1
 License: MIT
 Upstream: https://github.com/iyulab/FluxFeed
 
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-FluxGuard 0.28.0
+FluxGuard 0.32.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxGuard
 
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-FluxGuard.Remote 0.28.0
+FluxGuard.Remote 0.32.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxGuard
 
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-FluxImprover 0.26.0
+FluxImprover 0.26.1
 License: MIT
 Upstream: https://github.com/iyulab/FluxImprover
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-FluxIndex.Core 0.110.1
+FluxIndex.Core 0.115.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxIndex
 
@@ -20620,25 +20620,25 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-FluxIndex.Providers.LMSupply 0.110.1
+FluxIndex.Providers.LMSupply 0.115.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxIndex
 
-Same license text as FluxIndex.Core 0.110.1.
+Same license text as FluxIndex.Core 0.115.0.
 
 ------------------------------------------------------------------------------
-FluxIndex.SDK 0.110.1
+FluxIndex.SDK 0.115.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxIndex
 
-Same license text as FluxIndex.Core 0.110.1.
+Same license text as FluxIndex.Core 0.115.0.
 
 ------------------------------------------------------------------------------
-FluxIndex.Storage.SQLite 0.110.1
+FluxIndex.Storage.SQLite 0.115.0
 License: MIT
 Upstream: https://github.com/iyulab/FluxIndex
 
-Same license text as FluxIndex.Core 0.110.1.
+Same license text as FluxIndex.Core 0.115.0.
 
 ------------------------------------------------------------------------------
 Google.Apis 1.69.0
@@ -20695,112 +20695,112 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-IronHive.Abstractions 0.85.0
+IronHive.Abstractions 0.87.0
 License: MIT
 Upstream: https://github.com/iyulab/ironhive
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-IronHive.Extensions.AI 0.85.0
+IronHive.Extensions.AI 0.87.0
 License: MIT
 Upstream: https://github.com/iyulab/ironhive
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-IronHive.Providers.Anthropic 0.85.0
+IronHive.Providers.Anthropic 0.87.0
 License: MIT
 Upstream: https://github.com/iyulab/ironhive
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-IronHive.Providers.GoogleAI 0.85.0
+IronHive.Providers.GoogleAI 0.87.0
 License: MIT
 Upstream: https://github.com/iyulab/ironhive
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-IronHive.Providers.OpenAI 0.85.0
+IronHive.Providers.OpenAI 0.87.0
 License: MIT
 Upstream: https://github.com/iyulab/ironhive
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-IronHive.Providers.OpenAI.Compatible 0.85.0
+IronHive.Providers.OpenAI.Compatible 0.87.0
 License: MIT
 Upstream: https://github.com/iyulab/ironhive
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-IronProw.Core 0.25.1
+IronProw.Core 0.25.7
 License: MIT
 Upstream: https://github.com/iyulab/iron-prow
 
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-IronProw.IronHive 0.25.1
+IronProw.IronHive 0.25.7
 License: MIT
 Upstream: https://github.com/iyulab/iron-prow
 
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-IronProw.LMSupply 0.25.1
+IronProw.LMSupply 0.25.7
 License: MIT
 Upstream: https://github.com/iyulab/iron-prow
 
 Same license text as tauri-kit-credentials 0.36.1.
 
 ------------------------------------------------------------------------------
-LMSupply.Core 0.144.0
+LMSupply.Core 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-LMSupply.Embedder 0.144.0
+LMSupply.Embedder 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-LMSupply.Generator 0.144.0
+LMSupply.Generator 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-LMSupply.Generator.Onnx 0.144.0
+LMSupply.Generator.Onnx 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-LMSupply.Llama 0.144.0
+LMSupply.Llama 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-LMSupply.Reranker 0.144.0
+LMSupply.Reranker 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
 Same license text as ChildProcessGuard 1.5.0.
 
 ------------------------------------------------------------------------------
-LMSupply.Text.Core 0.144.0
+LMSupply.Text.Core 0.145.0
 License: MIT
 Upstream: https://github.com/iyulab/lm-supply
 
@@ -46706,7 +46706,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ------------------------------------------------------------------------------
-Unhwp 0.25.0
+Unhwp 0.26.0
 License: MIT
 Upstream: https://github.com/iyulab/unhwp
 
@@ -46720,7 +46720,7 @@ Rust crates
 
 The native libraries, command-line tools and WebAssembly packages built from this
 repository link the crates below, for the targets they are published for.
-Generated from the Cargo.lock with SHA-256 cf1e4412b46fcfa7b70e667aaf6135309ed8c020be72b4099bc7c73f303c0079.
+Generated from the Cargo.lock with SHA-256 626a53df900da5a446e12007eba499da9203f3858e2ba7dcd9a7684cd8c52500.
 
 ------------------------------------------------------------------------
 Apache License 2.0 (Apache-2.0)
@@ -50518,7 +50518,7 @@ SOFTWARE.
 MIT License (MIT)
 
 Used by:
-  cfb 0.16.0
+  cfb 0.17.0
 
 MIT License
 
@@ -50693,10 +50693,10 @@ SOFTWARE.
 MIT License (MIT)
 
 Used by:
-  unhwp 0.25.0
-  unhwp 0.25.0
-  unhwp 0.25.0
-  unhwp-cli 0.25.0
+  unhwp 0.26.0
+  unhwp 0.26.0
+  unhwp 0.26.0
+  unhwp-cli 0.26.0
 
 MIT License
 
@@ -50754,7 +50754,7 @@ SOFTWARE.
 MIT License (MIT)
 
 Used by:
-  unhwp-wasm 0.25.0
+  unhwp-wasm 0.26.0
   windows-link 0.2.1
   windows-sys 0.61.2
 
@@ -50936,16 +50936,16 @@ Used by:
   itoa 1.0.19
   linux-raw-sys 0.12.1
   once_cell 1.21.4
-  pin-project-lite 0.2.17
+  pin-project-lite 0.2.19
   portable-atomic 1.15.0
   proc-macro2 1.0.107
   quote 1.0.47
   rustix 1.1.6
   semver 1.0.28
-  serde 1.0.229
-  serde_core 1.0.229
-  serde_derive 1.0.229
-  serde_json 1.0.154
+  serde 1.0.230
+  serde_core 1.0.230
+  serde_derive 1.0.230
+  serde_json 1.0.157
   syn 2.0.119
   syn 3.0.10
   thiserror-impl 2.0.21

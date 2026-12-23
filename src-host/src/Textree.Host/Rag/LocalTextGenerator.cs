@@ -48,8 +48,7 @@ namespace Textree.Host.Rag;
 /// </summary>
 public sealed class LocalTextGenerator : ITextGenerator, IAsyncDisposable
 {
-    // "phi-4-mini" = Microsoft Phi-4 Mini (MIT, ONNX). LMSupply resolves preset aliases the
-    // same way the embedder resolves "fast"/"default"/"quality". See header for why this is
+    // "phi-4-mini" = Microsoft Phi-4 Mini (MIT, ONNX). See header for why this is
     // pinned instead of "default" (which auto-selects a GGUF/llama-server backend on CPU).
     private const string ModelId = "phi-4-mini";
 

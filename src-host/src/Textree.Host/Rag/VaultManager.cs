@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using FileFlux;
 using FluxIndex.Core.Application.Interfaces;
 using FluxFeed.Domain.Enums;
@@ -184,9 +185,8 @@ public sealed class VaultManager : IDisposable
     }
 
     /// <summary>
-    /// The folder's store, built and opened once. Opening checks the vector table, so a table of the
-    /// same model at another width that holds vectors shows here, typed
-    /// (<see cref="SQLiteVecDimensionMismatchException"/>). With <paramref name="rebuild"/> (a write),
+    /// The folder's store, built and opened once. Opening checks that the vectors in it are this
+    /// model's (<see cref="MismatchAsync"/>); a search on one that is not fails. With <paramref name="rebuild"/> (a write),
     /// that index is removed and made again: it is derived from the notes and rebuilt from them, so
     /// dropping it loses nothing — while every write into it would fail. Callers on one folder open it
     /// one at a time, so a store just made again is not removed by a second caller.
@@ -203,12 +203,9 @@ public sealed class VaultManager : IDisposable
                 if (store.Opened) return store;
                 // Made again (or dropped) by a caller before this one: open what is there now.
                 if (!IsCurrent(fullPath, store)) continue;
-                try
+                if (await MismatchAsync(store, ct) is { } mismatch)
                 {
-                    await store.Provider.GetRequiredService<IVectorStore>().GetDistinctDocumentCountAsync(ct);
-                }
-                catch (SQLiteVecDimensionMismatchException) when (rebuild)
-                {
+                    if (!rebuild) ExceptionDispatchInfo.Throw(mismatch);
                     lock (_gate)
                     {
                         if (IsCurrent(fullPath, store))
@@ -217,7 +214,7 @@ public sealed class VaultManager : IDisposable
                     store.Lifetime.Cancel();
                     store.Dispose();
                     if (!RemoveFiles(fullPath))
-                        throw;
+                        ExceptionDispatchInfo.Throw(mismatch);
                     rebuild = false; // the store made next is new: a mismatch there is not this one
                     continue;
                 }
@@ -229,6 +226,26 @@ public sealed class VaultManager : IDisposable
                 store.Opening.Release();
             }
         }
+    }
+
+    // Why the store's vectors cannot be searched with this model — another width, or recorded under
+    // another model, whose vectors a search would silently pass over — or null when they can.
+    private async Task<Exception?> MismatchAsync(FolderStore store, CancellationToken ct)
+    {
+        var vectors = store.Provider.GetRequiredService<IVectorStore>();
+        try
+        {
+            await vectors.GetDistinctDocumentCountAsync(ct);
+        }
+        catch (SQLiteVecDimensionMismatchException ex)
+        {
+            return ex;
+        }
+        var ours = _embedder.Service.GetIdentity();
+        var recorded = await vectors.GetRecordedIdentityAsync(ct);
+        return recorded is null || recorded.Fingerprint == ours.Fingerprint
+            ? null
+            : new InvalidOperationException($"The index was made with the embedding model {recorded.Model}, not {ours.Model}.");
     }
 
     private bool IsCurrent(string fullPath, FolderStore store)

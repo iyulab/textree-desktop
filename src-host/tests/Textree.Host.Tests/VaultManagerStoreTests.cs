@@ -28,6 +28,15 @@ public class VaultManagerStoreTests
 
     private static string Db(string root, string vault) => Path.Combine(root, VaultHash.For(vault) + ".db");
 
+    private static long Count(string db, string sql)
+    {
+        using var c = new SqliteConnection($"Data Source={db};Pooling=False");
+        c.Open();
+        using var cmd = c.CreateCommand();
+        cmd.CommandText = sql;
+        return (long)cmd.ExecuteScalar()!;
+    }
+
     private static void Execute(string db, string sql)
     {
         SqliteConnection.ClearAllPools();
@@ -36,6 +45,29 @@ public class VaultManagerStoreTests
         using var cmd = c.CreateCommand();
         cmd.CommandText = sql;
         cmd.ExecuteNonQuery();
+    }
+
+    [Fact]
+    public async Task An_index_made_with_another_model_is_made_again()
+    {
+        var (first, root) = await NewManagerAsync();
+        var vault = Vault("refunds are paid within thirty days");
+        await first.ReindexAsync(vault);
+        first.Dispose();
+        // What a version with another model (or another name for it) left. The extra table shows
+        // whether the file was made again: one that was kept still has it.
+        Execute(Db(root, vault),
+            "UPDATE fluxindex_vector_identity SET identity_record = replace(identity_record, 'multilingual-e5-small', 'fast'); " +
+            "CREATE TABLE made_before (x)");
+
+        var (mgr, _) = await NewManagerAsync(root);
+        using var _ = mgr;
+        // Until then a search fails, rather than say the notes hold nothing on it.
+        await Assert.ThrowsAsync<InvalidOperationException>(() => mgr.SearchAsync(vault, "refund", vault, 5));
+        await mgr.ReindexAsync(vault);
+
+        Assert.NotEmpty(await mgr.SearchAsync(vault, "refund", vault, 5));
+        Assert.Equal(0, Count(Db(root, vault), "SELECT count(*) FROM sqlite_master WHERE name = 'made_before'"));
     }
 
     [Fact]
